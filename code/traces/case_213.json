@@ -1,0 +1,249 @@
+{
+ "case_id": "case_213",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Only scope_774 is eligible for booking.",
+   "Both ad_58 and ad_61 in scope_774 meet the secondary metric requirement of <= 12% failure rate.",
+   "ad_58 is the most efficient choice with a cost per outcome of 3.67."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_213",
+   "as_of": "2026-04-10",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_13\", \"brief\": \"# Fanout · Publish the first cross-post\\n\\n- **Campaign ID** `campaign_13`\\n\\n## What the campaign is about\\n\\nHelp small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first confirmed cross-post.\\n- **Qualifying outcome** One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\\n\\n## Budget\\n\\n- **Total budget** USD 560.\\n- **Testing a"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_774\", \"region\": \"US Eastern\", \"audience\": \"Small teams with a launch post saved in their workspace\", \"channel\": \"onboarding_after_channel_connection\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_58\", \"deliveries\": [\"delivery_1499\"], \"spend_usd\": 209.01, \"qualifying_outcomes\": 57, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.67, \"secondary\": \"30/309\", \"secondary_rate_pct\": 9.71, \"secondary_settles_on\": null, \"funnel\": {\"announcement_scheduled\": 309}, \"outcome_reports\": ["
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have identified the eligible scope (scope_774) and the performance data for the ads within it, allowing me to determine the most efficient ad based on cost per outcome and the secondary metric constraint.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_58",
+     "ad_61"
+    ],
+    "value_per_outcome": {
+     "ad_58": 3.67,
+     "ad_61": 6.33
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_775",
+     "scope_776"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Only scope_774 is eligible for booking.",
+     "Both ad_58 and ad_61 in scope_774 meet the secondary metric requirement of <= 12% failure rate.",
+     "ad_58 is the most efficient choice with a cost per outcome of 3.67."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Only scope_774 is eligible for booking.",
+     "Both ad_58 and ad_61 in scope_774 meet the secondary metric requirement of <= 12% failure rate.",
+     "ad_58 is the most efficient choice with a cost per outcome of 3.67."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_774"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_774",
+     "ad_id": "ad_58",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_774",
+     "ad_id": "ad_61",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_775",
+     "ad_id": "ad_58",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_775",
+     "ad_id": "ad_61",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_776",
+     "ad_id": "ad_58",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_776",
+     "ad_id": "ad_61",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_13",
+  "delivery_1499",
+  "delivery_1500",
+  "delivery_1501",
+  "delivery_1502",
+  "delivery_1503",
+  "delivery_1504",
+  "outcome-report_3154",
+  "outcome-report_3156",
+  "outcome-report_3158",
+  "outcome-report_3160",
+  "outcome-report_3162",
+  "outcome-report_3164",
+  "scope_774",
+  "scope_775",
+  "scope_776",
+  "secondary-report_1568",
+  "secondary-report_1569",
+  "secondary-report_1570",
+  "secondary-report_1571",
+  "secondary-report_1572",
+  "secondary-report_1573"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

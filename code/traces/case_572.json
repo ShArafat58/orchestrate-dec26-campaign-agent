@@ -1,0 +1,278 @@
+{
+ "case_id": "case_572",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": "first sandbox publish walkthrough copy",
+  "allowed_ads": [
+   "ad_131",
+   "ad_132"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_572",
+   "as_of": "2026-08-27",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_28\", \"brief\": \"# LinkedIn · Get B2B marketers to launch their first LinkedIn ad\\n\\n- **Campaign ID** `campaign_28`\\n\\n## What the campaign is about\\n\\nGet B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first campaign published.\\n- **Qualifying outcome** One first campaign per eligible organization reaches published status in the sandbox.\\n\\n## Budget\\n\\n- **Total budget** USD 510.\\n- **Testing allowance"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1337\", \"region\": \"Texas\", \"audience\": \"Marketing leads who have yet to publish their first sandbox ad\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_131\", \"deliveries\": [\"delivery_2315\"], \"spend_usd\": 457.8, \"qualifying_outcomes\": 54, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 8.48, \"secondary\": \"24/306\", \"secondary_rate_pct\": 7.84, \"secondary_settles_on\": null, \"funnel\": {\"sandbox_campaign_draft_created\": 306}, \"outcome_reports\": [\"outcome-re"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify which ad uses the 'first sandbox publish walkthrough copy' and check for any binding limit notes for the eligible scope.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1337"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_131",
+      "question": "Does this creative use first sandbox publish walkthrough copy, and does the draft-to-publish step appear before the high-level benefit?",
+      "delivery_id": "delivery_2315"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1337"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1337\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131",
+    "question": "Does this creative use first sandbox publish walkthrough copy, and does the draft-to-publish step appear before the high-level benefit?",
+    "delivery_id": "delivery_2315"
+   },
+   "result_summary": "{\"ad_id\": \"ad_131\", \"question\": \"Does this creative use first sandbox publish walkthrough copy, and does the draft-to-publish step appear before the high-level benefit?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2315\", \"media\": [\"designed-to-work-1117316390974202.jpg\"], \"copy\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "guardrail",
+   "rule": "uninspected creative under a placement requirement",
+   "ad_id": "ad_132"
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132",
+    "question": "Does the creative as served satisfy this requirement? first sandbox publish walkthrough copy"
+   },
+   "result_summary": "{\"ad_id\": \"ad_132\", \"question\": \"Does the creative as served satisfy this requirement? first sandbox publish walkthrough copy\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"views-without-conversions-1132163459198338.jpg\"], \"copy\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\", \"cta\": \"Try the campaign exercise\"}"
+  },
+  {
+   "step": 11,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_131",
+    "ad_132"
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": "first sandbox publish walkthrough copy",
+    "allowed_ads": [
+     "ad_131",
+     "ad_132"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1337"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1337",
+     "ad_id": "ad_131",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1337",
+     "ad_id": "ad_132",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1338",
+     "ad_id": "ad_134",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "ad_131",
+  "ad_132",
+  "campaign_28",
+  "delivery_2315",
+  "delivery_2316",
+  "delivery_2317",
+  "outcome-report_4863",
+  "outcome-report_4865",
+  "outcome-report_4867",
+  "scope_1337",
+  "scope_1338",
+  "secondary-report_2332",
+  "secondary-report_2333",
+  "secondary-report_2334"
+ ],
+ "creative_checks": {
+  "ad_131": {
+   "ad_id": "ad_131",
+   "question": "Does this creative use first sandbox publish walkthrough copy, and does the draft-to-publish step appear before the high-level benefit?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2315",
+   "media": [
+    "designed-to-work-1117316390974202.jpg"
+   ],
+   "copy": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+   "cta": "Learn More"
+  },
+  "ad_132": {
+   "ad_id": "ad_132",
+   "question": "Does the creative as served satisfy this requirement? first sandbox publish walkthrough copy",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "views-without-conversions-1132163459198338.jpg"
+   ],
+   "copy": "3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads",
+   "cta": "Try the campaign exercise"
+  }
+ },
+ "contract_check": []
+}

@@ -1,0 +1,290 @@
+{
+ "case_id": "case_282",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_33",
+     "ad_34"
+    ],
+    "cap_usd": 150.0,
+    "effective_on": "2026-05-15",
+    "source": "model"
+   }
+  ],
+  "value_per_outcome": {
+   "ad_33": 6.0,
+   "ad_34": 9.4
+  },
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.65,
+  "single_block": true,
+  "block_prices": {
+   "scope_471|ad_33": 150.0,
+   "scope_471|ad_34": 150.0
+  },
+  "projection_rounding": true,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": true,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Both ad_33 and ad_34 meet the secondary metric requirement of <= 10% return rate.",
+   "Projected outcomes calculated as (150 / (spend/outcomes)) rounded down.",
+   "Net value for ad_33: (32 * (6.0 - 0.65)) - 150 = 21.20.",
+   "Net value for ad_34: (25 * (9.4 - 0.65)) - 150 = 68.75.",
+   "ad_34 is the stronger option."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_282",
+   "as_of": "2026-05-15",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_07\", \"brief\": \"# DailyObjects · Sell the Stack Leatherette case\\n\\n- **Campaign ID** `campaign_07`\\n\\n## What the campaign is about\\n\\nSell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained eligible case order.\\n- **Qualifying outcome** Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.\\n\\n## Budget\\n\\n- **Total budget** USD 460.\\n- **Testing a"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_471\", \"region\": \"Mumbai\", \"audience\": \"DailyObjects visitors comparing Stack case finishes\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 150.0, \"ad_id\": \"ad_33\", \"deliveries\": [\"delivery_1031\"], \"spend_usd\": 904.12, \"qualifying_outcomes\": 196, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.61, \"secondary\": \"63/826\", \"secondary_rate_pct\": 7.63, \"secondary_settles_on\": null, \"funnel\": {\"case_order_placed\": 826}, \"outcome_reports\": [\"outcome-report_2130\"], \"secondary_re"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have evaluated the performance data and signed terms for both ads in the Mumbai scope, and since both meet the secondary metric requirement (return rate <= 10%), I will calculate the net value for each to determine the optimal booking.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": true,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_33",
+     "ad_34"
+    ],
+    "value_per_outcome": {
+     "ad_33": 6.0,
+     "ad_34": 9.4
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_33",
+       "ad_34"
+      ],
+      "cap_usd": 150.0
+     }
+    ],
+    "exclude_scopes": [
+     "scope_472"
+    ],
+    "fixed_options": [
+     {
+      "name": "ad_33_booking",
+      "items": [
+       {
+        "ad_id": "ad_33",
+        "scope_id": "scope_471",
+        "usd": 150.0
+       }
+      ],
+      "projected_outcomes": 32,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     },
+     {
+      "name": "ad_34_booking",
+      "items": [
+       {
+        "ad_id": "ad_34",
+        "scope_id": "scope_471",
+        "usd": 150.0
+       }
+      ],
+      "projected_outcomes": 25,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "option_conflicts": [
+     [
+      "ad_33_booking",
+      "ad_34_booking"
+     ]
+    ],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Both ad_33 and ad_34 meet the secondary metric requirement of <= 10% return rate.",
+     "Projected outcomes calculated as (150 / (spend/outcomes)) rounded down.",
+     "Net value for ad_33: (32 * (6.0 - 0.65)) - 150 = 21.20.",
+     "Net value for ad_34: (25 * (9.4 - 0.65)) - 150 = 68.75.",
+     "ad_34 is the stronger option."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_33",
+       "ad_34"
+      ],
+      "cap_usd": 150.0,
+      "effective_on": "2026-05-15",
+      "source": "model"
+     }
+    ],
+    "value_per_outcome": {
+     "ad_33": 6.0,
+     "ad_34": 9.4
+    },
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.65,
+    "single_block": true,
+    "block_prices": {
+     "scope_471|ad_33": 150.0,
+     "scope_471|ad_34": 150.0
+    },
+    "projection_rounding": true,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": true,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Both ad_33 and ad_34 meet the secondary metric requirement of <= 10% return rate.",
+     "Projected outcomes calculated as (150 / (spend/outcomes)) rounded down.",
+     "Net value for ad_33: (32 * (6.0 - 0.65)) - 150 = 21.20.",
+     "Net value for ad_34: (25 * (9.4 - 0.65)) - 150 = 68.75.",
+     "ad_34 is the stronger option."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "single_block",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_471"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_471",
+     "ad_id": "ad_33",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_471",
+     "ad_id": "ad_34",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_472",
+     "ad_id": "ad_33",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "no signed block quote for this ad and scope"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_07",
+  "delivery_1031",
+  "delivery_1032",
+  "delivery_1033",
+  "outcome-report_2130",
+  "outcome-report_2132",
+  "outcome-report_2135",
+  "scope_471",
+  "scope_472",
+  "secondary-report_1100",
+  "secondary-report_1101",
+  "secondary-report_1102"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

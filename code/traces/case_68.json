@@ -1,0 +1,281 @@
+{
+ "case_id": "case_68",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_1977",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": true,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "New Balance reference delivery_1977 measures in-store footwear sales and different goals, so it cannot serve as a direct benchmark for retained Air Monarch IV online orders.",
+   "Scope scope_1093 is ineligible and excluded from the buy.",
+   "Active eligible ads are ad_92 and ad_93 in scope_1092."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_68",
+   "as_of": "2026-09-27",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_20\", \"brief\": \"# Nike · Sell the Air Monarch IV on and off the field\\n\\n- **Campaign ID** `campaign_20`\\n\\n## What the campaign is about\\n\\nSell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Air Monarch IV order.\\n- **Qualifying outcome** One Air Monarch IV order paid, fulfilled and retained after the exercise return window.\\n\\n## Budget\\n\\n- **Total budget** USD 540.\\n- **Testing allowance** Up to USD 270 of the total.\\n- **De"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1092\", \"region\": \"California\", \"audience\": \"Air Monarch IV shoppers checking size availability\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_92\", \"deliveries\": [\"delivery_1974\"], \"spend_usd\": 885.82, \"qualifying_outcomes\": 195, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.54, \"secondary\": \"26/416\", \"secondary_rate_pct\": 6.25, \"secondary_settles_on\": null, \"funnel\": {\"air_monarch_order_placed\": 416}, \"outcome_reports\": [\"outcome-report_4148\"], \"s"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will get the brief and the reference delivery to inspect the benchmark match.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    },
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_1977"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_20\", \"brief\": \"# Nike · Sell the Air Monarch IV on and off the field\\n\\n- **Campaign ID** `campaign_20`\\n\\n## What the campaign is about\\n\\nSell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Air Monarch IV order.\\n- **Qualifying outcome** One Air Monarch IV order paid, fulfilled and retained after the exercise return window.\\n\\n## Budget\\n\\n- **Total budget** USD 540.\\n- **Testing allowance** Up to USD 270 of the total.\\n- **De"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_1977"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_1977\", \"scope_id\": \"scope_1091\", \"delivery_date\": \"2026-09-16\", \"impressions\": 42723, \"clicks\": 972, \"interactions\": 1269, \"video_starts\": null, \"spend_usd\": 603.54, \"ad_id\": \"ad_95\"}, \"ad_source\": \"peer\", \"brand\": \"New Balance\", \"ad_copy\": \"Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.\", \"scope\": {\"scope_id\": \"scope_1091\", \"case_id\": null, \"region\": \"California\", \"audience\": \"Air Monarch IV shoppers checking size availability\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I will get the peer ads details to suggest an idea and check if New Balance is a fair benchmark.",
+   "actions": [
+    {
+     "tool": "get_peer_ads",
+     "args": {}
+    },
+    {
+     "tool": "get_ad",
+     "args": {
+      "ad_id": "ad_95"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_peer_ads",
+   "args": {},
+   "result_summary": "{\"peer_ads\": []}"
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_ad",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result_summary": "{\"ad_id\": \"ad_95\", \"brand\": \"New Balance\", \"source\": \"peer\", \"copy\": \"Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.\", \"cta\": \"Get Directions\", \"media\": [\"holiday-footwear-in-store-29554070647538336.jpg\"]}"
+  },
+  {
+   "step": 10,
+   "kind": "model_turn",
+   "thought": "I have gathered the reference delivery and campaign details, and can now finish by providing the required JSON structure.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_92",
+     "ad_93"
+    ],
+    "value_per_outcome": {
+     "ad_92": 4.54,
+     "ad_93": 6.19
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1093"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "New Balance reference delivery_1977 measures in-store footwear sales and different goals, so it cannot serve as a direct benchmark for retained Air Monarch IV online orders.",
+     "Scope scope_1093 is ineligible and excluded from the buy.",
+     "Active eligible ads are ad_92 and ad_93 in scope_1092."
+    ]
+   }
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_1977",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": true,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "New Balance reference delivery_1977 measures in-store footwear sales and different goals, so it cannot serve as a direct benchmark for retained Air Monarch IV online orders.",
+     "Scope scope_1093 is ineligible and excluded from the buy.",
+     "Active eligible ads are ad_92 and ad_93 in scope_1092."
+    ]
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_1092"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1092",
+     "ad_id": "ad_92",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1092",
+     "ad_id": "ad_93",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1093",
+     "ad_id": "ad_93",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad_95",
+  "campaign_20",
+  "delivery_1974",
+  "delivery_1975",
+  "delivery_1976",
+  "delivery_1977",
+  "outcome-report_4148",
+  "outcome-report_4150",
+  "outcome-report_4152",
+  "scope_1092",
+  "scope_1093",
+  "secondary-report_2041",
+  "secondary-report_2042",
+  "secondary-report_2043"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

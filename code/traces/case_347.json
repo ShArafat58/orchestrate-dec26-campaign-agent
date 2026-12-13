@@ -1,0 +1,239 @@
+{
+ "case_id": "case_347",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_347",
+   "as_of": "2026-11-07",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_08\", \"brief\": \"# Apple · Get more shoppers to price a phone trade-in\\n\\n- **Campaign ID** `campaign_08`\\n\\n## What the campaign is about\\n\\nEncourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed eligible trade-in estimate.\\n- **Qualifying outcome** Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.\\n\\n## Budget\\n\\n- **Total budget** USD 780.\\n- **Te"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_158\", \"region\": \"California\", \"audience\": \"Phone owners checking an upgrade trade-in estimate\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_37\", \"deliveries\": [\"delivery_570\"], \"spend_usd\": 475.92, \"qualifying_outcomes\": 66, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.21, \"secondary\": \"28/399\", \"secondary_rate_pct\": 7.02, \"secondary_settles_on\": null, \"funnel\": {\"trade_in_estimate_started\": 449}, \"outcome_reports\": [\"outcome-report_1196\"], \""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to inspect the creative of ad_155 to confirm if the 'Check whether your Android model qualifies' text is the edit responsible for the performance improvement compared to ad_37, and then check the AB test results to confirm the performance difference.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_155",
+      "question": "Does the creative include the text 'Check whether your Android model qualifies'?"
+     }
+    },
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_347"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_155",
+    "question": "Does the creative include the text 'Check whether your Android model qualifies'?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_155\", \"question\": \"Does the creative include the text 'Check whether your Android model qualifies'?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"android-trade-in-1059952120380116.jpg\"], \"copy\": \"Check whether your Android model qualifies before starting an estimate.\\nSave on a new iPhone 18 Pro by trading in your Android phone.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_347"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_347\", \"design\": {\"changed_element\": \"This is the Apple control in California. The caption opens with “Save on a new iPhone 18 Pro by trading in your Android phone.” The button reads “Check trade-in value”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Check trade-in value” to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Apple control ran on Google display in California on 2026-10-20.\", \"rep"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_347"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_347\", \"design\": {\"changed_element\": \"This is the Apple control in California. The caption opens with “Save on a new iPhone 18 Pro by trading in your Android phone.” The button reads “Check trade-in value”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Check trade-in value” to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Apple control ran on Google display in California on 2026-10-20.\", \"rep"
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_155",
+     "scope": {
+      "scope_id": "scope_158"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_158",
+     "ad_id": "ad_37",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_158",
+     "ad_id": "ad_155",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_159",
+     "ad_id": "ad_38",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_347",
+  "ad_155",
+  "campaign_08",
+  "delivery_570",
+  "delivery_571",
+  "delivery_572",
+  "outcome-report_1196",
+  "outcome-report_1198",
+  "outcome-report_1200",
+  "scope_158",
+  "scope_159",
+  "secondary-report_661",
+  "secondary-report_662",
+  "secondary-report_663"
+ ],
+ "creative_checks": {
+  "ad_155": {
+   "ad_id": "ad_155",
+   "question": "Does the creative include the text 'Check whether your Android model qualifies'?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "android-trade-in-1059952120380116.jpg"
+   ],
+   "copy": "Check whether your Android model qualifies before starting an estimate.\nSave on a new iPhone 18 Pro by trading in your Android phone.",
+   "cta": "Learn More"
+  }
+ },
+ "contract_check": []
+}

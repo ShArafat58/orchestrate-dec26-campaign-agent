@@ -1,0 +1,197 @@
+{
+ "case_id": "case_327",
+ "constraints": {
+  "min_outcomes": 11,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_85 has pending outcomes and is ineligible for booking.",
+   "ad_86 has 13 confirmed outcomes, exceeding the 11-outcome minimum.",
+   "The limit note for ad-limit_104 is in force for ad_86."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_327",
+   "as_of": "2026-11-17",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_19\", \"brief\": \"# Flipkart · Turn a Flipkart app visit into a first order\\n\\n- **Campaign ID** `campaign_19`\\n\\n## What the campaign is about\\n\\nGet eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed first app order.\\n- **Qualifying outcome** The first paid, delivered eligible app order after an attributed ad click.\\n\\n## Budget\\n\\n- **Total budget** USD 670.\\n- **Testing allowance** Up to USD 330 of t"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_492\", \"region\": \"Hyderabad\", \"audience\": \"New app shoppers who saved an eligible clothing item\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_85\", \"deliveries\": [\"delivery_1064\"], \"spend_usd\": 82.23, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"8/113\", \"secondary_rate_pct\": 7.08, \"secondary_settles_on\": null, \"funnel\": {\"first_app_order_started\": 113}, \"outcome_reports\": [\"outcome-report_2206\"], \"sec"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have reviewed the evidence and confirmed that ad_86 has 13 confirmed outcomes, meeting the requirement of at least 11, while ad_85 has pending outcomes and cannot be used.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": 11,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_86"
+    ],
+    "value_per_outcome": {
+     "ad_86": 6.33
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_85 has pending outcomes and is ineligible for booking.",
+     "ad_86 has 13 confirmed outcomes, exceeding the 11-outcome minimum.",
+     "The limit note for ad-limit_104 is in force for ad_86."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": 11,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_85 has pending outcomes and is ineligible for booking.",
+     "ad_86 has 13 confirmed outcomes, exceeding the 11-outcome minimum.",
+     "The limit note for ad-limit_104 is in force for ad_86."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_492"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "verdicts": [
+    {
+     "scope_id": "scope_492",
+     "ad_id": "ad_85",
+     "fundable": false,
+     "reasons": [
+      "qualifying outcome is pending at the cutoff",
+      "fewer than 11 confirmed outcomes"
+     ],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_492",
+     "ad_id": "ad_86",
+     "fundable": true,
+     "reasons": [],
+     "cap": 60.0
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 9
+  }
+ ],
+ "viewed_sources": [
+  "campaign_19",
+  "delivery_1064",
+  "delivery_1065",
+  "outcome-report_2205",
+  "outcome-report_2206",
+  "scope_492",
+  "secondary-report_1133",
+  "secondary-report_1134"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

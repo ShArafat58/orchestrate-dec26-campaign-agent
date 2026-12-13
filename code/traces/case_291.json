@@ -1,0 +1,290 @@
+{
+ "case_id": "case_291",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_127",
+     "ad_128"
+    ],
+    "cap_usd": 160.0,
+    "effective_on": "2026-05-07",
+    "source": "model"
+   }
+  ],
+  "value_per_outcome": {
+   "ad_127": 5.2,
+   "ad_128": 7.55
+  },
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.65,
+  "single_block": true,
+  "block_prices": {
+   "scope_475|ad_127": 160.0,
+   "scope_475|ad_128": 160.0
+  },
+  "projection_rounding": true,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": true,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_127 secondary rate 7.69% <= 10% limit",
+   "ad_128 secondary rate 7.46% <= 10% limit",
+   "ad_127 net value: (46 * (5.20 - 0.65)) - 160 = 49.30",
+   "ad_128 net value: (36 * (7.55 - 0.65)) - 160 = 88.40",
+   "ad_128 is the optimal choice"
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_291",
+   "as_of": "2026-05-07",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_27\", \"brief\": \"# Hershey’s · Sell the new HERSHEY’S Creme Bars\\n\\n- **Campaign ID** `campaign_27`\\n\\n## What the campaign is about\\n\\nSell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained order containing a Creme Bar.\\n- **Qualifying outcome** Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\\n\\n## Budget\\n\\n- **Total budget** USD 620.\\n- **Testing "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_475\", \"region\": \"Northeast\", \"audience\": \"Shoppers browsing both featured Creme Bar flavors\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_127\", \"deliveries\": [\"delivery_1037\"], \"spend_usd\": 1059.52, \"qualifying_outcomes\": 308, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.44, \"secondary\": \"75/975\", \"secondary_rate_pct\": 7.69, \"secondary_settles_on\": null, \"funnel\": {\"featured_bar_order_placed\": 975}, \"outcome_reports\": [\"outcome-report_2143\"]"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have all the necessary data to calculate the net value for both ad options and determine the best reservation.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": true,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_127",
+     "ad_128"
+    ],
+    "value_per_outcome": {
+     "ad_127": 5.2,
+     "ad_128": 7.55
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_127",
+       "ad_128"
+      ],
+      "cap_usd": 160.0
+     }
+    ],
+    "exclude_scopes": [
+     "scope_476"
+    ],
+    "fixed_options": [
+     {
+      "name": "ad_127_reservation",
+      "items": [
+       {
+        "ad_id": "ad_127",
+        "scope_id": "scope_475",
+        "usd": 160.0
+       }
+      ],
+      "projected_outcomes": 46,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     },
+     {
+      "name": "ad_128_reservation",
+      "items": [
+       {
+        "ad_id": "ad_128",
+        "scope_id": "scope_475",
+        "usd": 160.0
+       }
+      ],
+      "projected_outcomes": 36,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "option_conflicts": [
+     [
+      "ad_127_reservation",
+      "ad_128_reservation"
+     ]
+    ],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_127 secondary rate 7.69% <= 10% limit",
+     "ad_128 secondary rate 7.46% <= 10% limit",
+     "ad_127 net value: (46 * (5.20 - 0.65)) - 160 = 49.30",
+     "ad_128 net value: (36 * (7.55 - 0.65)) - 160 = 88.40",
+     "ad_128 is the optimal choice"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_127",
+       "ad_128"
+      ],
+      "cap_usd": 160.0,
+      "effective_on": "2026-05-07",
+      "source": "model"
+     }
+    ],
+    "value_per_outcome": {
+     "ad_127": 5.2,
+     "ad_128": 7.55
+    },
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.65,
+    "single_block": true,
+    "block_prices": {
+     "scope_475|ad_127": 160.0,
+     "scope_475|ad_128": 160.0
+    },
+    "projection_rounding": true,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": true,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_127 secondary rate 7.69% <= 10% limit",
+     "ad_128 secondary rate 7.46% <= 10% limit",
+     "ad_127 net value: (46 * (5.20 - 0.65)) - 160 = 49.30",
+     "ad_128 net value: (36 * (7.55 - 0.65)) - 160 = 88.40",
+     "ad_128 is the optimal choice"
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "single_block",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_475"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_475",
+     "ad_id": "ad_127",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_475",
+     "ad_id": "ad_128",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_476",
+     "ad_id": "ad_127",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "no signed block quote for this ad and scope"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "campaign_27",
+  "delivery_1037",
+  "delivery_1038",
+  "delivery_1039",
+  "outcome-report_2143",
+  "outcome-report_2145",
+  "outcome-report_2148",
+  "scope_475",
+  "scope_476",
+  "secondary-report_1106",
+  "secondary-report_1107",
+  "secondary-report_1108"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

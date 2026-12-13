@@ -1,0 +1,334 @@
+{
+ "case_id": "case_91",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": "Is this ad text-only with no images or video?",
+  "allowed_ads": [
+   "ad_58",
+   "ad_61"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": 24.0,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad-limit_49 (signed on 2026-04-06) caps ad_58 at $83 in scope_313; ad-limit_48 is provisional and superseded."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_91",
+   "as_of": "2026-04-07",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_13\", \"brief\": \"# Fanout · Publish the first cross-post\\n\\n- **Campaign ID** `campaign_13`\\n\\n## What the campaign is about\\n\\nHelp small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first confirmed cross-post.\\n- **Qualifying outcome** One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\\n\\n## Budget\\n\\n- **Total budget** USD 560.\\n- **Testing a"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_313\", \"region\": \"US Eastern\", \"audience\": \"eligible small marketing workspaces\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 101.0, \"ad_id\": \"ad_58\", \"deliveries\": [\"delivery_789\"], \"spend_usd\": 109.0, \"qualifying_outcomes\": 26, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.19, \"secondary\": \"5/53\", \"secondary_rate_pct\": 9.43, \"secondary_settles_on\": null, \"funnel\": {\"announcement_scheduled\": 53}, \"outcome_reports\": [\"outcome-report_1577\"], \"secondary_reports\": ["
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will check the ad limits for scope_313 and scope_314 to ensure I understand all caps in force.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_313"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_314"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_313"
+   },
+   "result_summary": "{\"scope_id\": \"scope_313\", \"in_force_by_ad\": {\"ad_58\": \"ad-limit_49\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_48\", \"ad_id\": \"ad_58\", \"max_spend_usd\": 93.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-02\", \"reason\": \"Provisional clearance before the placement review.\"}, {\"limit_id\": \"ad-limit_49\", \"ad_id\": \"ad_58\", \"max_spend_usd\": 83.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-06\", \"reason\": \"Signed placement clearance for the current rollout.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_314"
+   },
+   "result_summary": "{\"scope_id\": \"scope_314\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I will inspect the creative for ad_58 and ad_61 to confirm they are text-only as requested by the prompt.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_58",
+      "question": "Is this ad text-only with no images or video?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_61",
+      "question": "Is this ad text-only with no images or video?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58",
+    "question": "Is this ad text-only with no images or video?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_58\", \"question\": \"Is this ad text-only with no images or video?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [], \"copy\": \"Schedule a test post\\nOpen on the calendar\", \"cta\": \"Schedule a test post\"}"
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61",
+    "question": "Is this ad text-only with no images or video?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_61\", \"question\": \"Is this ad text-only with no images or video?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [], \"copy\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\", \"cta\": \"Schedule a test post\"}"
+  },
+  {
+   "step": 10,
+   "kind": "model_turn",
+   "thought": "I have inspected the creative requirements and checked all applicable limits and performances for the rollout scopes.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": "Is this ad text-only with no images or video?",
+    "allowed_ads": [
+     "ad_58",
+     "ad_61"
+    ],
+    "value_per_outcome": {
+     "ad_58": 4.19,
+     "ad_61": 3.3
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": 24.0,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad-limit_49 (signed on 2026-04-06) caps ad_58 at $83 in scope_313; ad-limit_48 is provisional and superseded."
+    ]
+   }
+  },
+  {
+   "step": 12,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used model judgement",
+   "allowed": [
+    "ad_58",
+    "ad_61"
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": "Is this ad text-only with no images or video?",
+    "allowed_ads": [
+     "ad_58",
+     "ad_61"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": 24.0,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad-limit_49 (signed on 2026-04-06) caps ad_58 at $83 in scope_313; ad-limit_48 is provisional and superseded."
+    ]
+   }
+  },
+  {
+   "step": 14,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_313"
+     },
+     "allocation_usd": 83
+    },
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_314"
+     },
+     "allocation_usd": 64
+    }
+   ],
+   "unallocated": 27,
+   "verdicts": [
+    {
+     "scope_id": "scope_313",
+     "ad_id": "ad_58",
+     "fundable": true,
+     "reasons": [],
+     "cap": 83.0
+    },
+    {
+     "scope_id": "scope_313",
+     "ad_id": "ad_61",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 14.75% fails <= 12%"
+     ],
+     "cap": 101.0
+    },
+    {
+     "scope_id": "scope_314",
+     "ad_id": "ad_61",
+     "fundable": true,
+     "reasons": [],
+     "cap": 64.0
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_48",
+  "ad-limit_49",
+  "ad_58",
+  "ad_61",
+  "campaign_13",
+  "delivery_789",
+  "delivery_790",
+  "delivery_791",
+  "outcome-report_1577",
+  "outcome-report_1579",
+  "outcome-report_1581",
+  "scope_313",
+  "scope_314",
+  "secondary-report_858",
+  "secondary-report_859",
+  "secondary-report_860"
+ ],
+ "creative_checks": {
+  "ad_58": {
+   "ad_id": "ad_58",
+   "question": "Is this ad text-only with no images or video?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [],
+   "copy": "Schedule a test post\nOpen on the calendar",
+   "cta": "Schedule a test post"
+  },
+  "ad_61": {
+   "ad_id": "ad_61",
+   "question": "Is this ad text-only with no images or video?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [],
+   "copy": "Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist",
+   "cta": "Schedule a test post"
+  }
+ },
+ "contract_check": []
+}

@@ -1,0 +1,254 @@
+{
+ "case_id": "case_517",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2304",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_517",
+   "as_of": "2026-05-17",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_07\", \"brief\": \"# DailyObjects · Sell the Stack Leatherette case\\n\\n- **Campaign ID** `campaign_07`\\n\\n## What the campaign is about\\n\\nSell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained eligible case order.\\n- **Qualifying outcome** Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.\\n\\n## Budget\\n\\n- **Total budget** USD 460.\\n- **Testing a"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1327\", \"region\": \"Mumbai\", \"audience\": \"Compatible iPhone owners checking delivery by PIN code\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_33\", \"deliveries\": [\"delivery_2304\"], \"spend_usd\": 622.08, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": [], \"notes\": []}, {\"scope"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to evaluate if delivery_2304 is a usable benchmark by checking its definitions and also check for any active limits on the eligible scope.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2304"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1328"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2304"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2304\", \"scope_id\": \"scope_1327\", \"delivery_date\": \"2026-04-15\", \"impressions\": 150822, \"clicks\": 2781, \"interactions\": 4410, \"video_starts\": null, \"spend_usd\": 622.08, \"ad_id\": \"ad_33\"}, \"ad_source\": \"campaign\", \"brand\": \"DailyObjects\", \"ad_copy\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\", \"scope\": {\"scope_id\": \"scope_1327\", \"case_id\": \"case_517\", \"region\": \"Mumbai\", \"audience\": \"Compatible iPhone owners checking delivery by PIN code\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\":"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1328"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1328\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2304"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2304\", \"scope_id\": \"scope_1327\", \"delivery_date\": \"2026-04-15\", \"impressions\": 150822, \"clicks\": 2781, \"interactions\": 4410, \"video_starts\": null, \"spend_usd\": 622.08, \"ad_id\": \"ad_33\"}, \"ad_source\": \"campaign\", \"brand\": \"DailyObjects\", \"ad_copy\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\", \"scope\": {\"scope_id\": \"scope_1327\", \"case_id\": \"case_517\", \"region\": \"Mumbai\", \"audience\": \"Compatible iPhone owners checking delivery by PIN code\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\":"
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2304",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1328"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1327",
+     "ad_id": "ad_33",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1328",
+     "ad_id": "ad_33",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1328",
+     "ad_id": "ad_34",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1329",
+     "ad_id": "ad_34",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_33"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 14,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_33"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_07",
+  "delivery_2301",
+  "delivery_2302",
+  "delivery_2303",
+  "delivery_2304",
+  "outcome-report_4833",
+  "outcome-report_4835",
+  "outcome-report_4837",
+  "scope_1327",
+  "scope_1328",
+  "scope_1329",
+  "secondary-report_2320",
+  "secondary-report_2321",
+  "secondary-report_2322"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

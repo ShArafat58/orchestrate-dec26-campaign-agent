@@ -1,0 +1,268 @@
+{
+ "case_id": "case_399",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": 42.0,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_399",
+   "as_of": "2026-06-20",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_26\", \"brief\": \"# Bose · Sell the Bose Coastal Collection before it sells out\\n\\n- **Campaign ID** `campaign_26`\\n\\n## What the campaign is about\\n\\nSell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from eligible orders after returns and ad spend.\\n- **Qualifying outcome** A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\\n\\n## Budget\\n\\n- **Total budget** US"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_233\", \"region\": \"New York\", \"audience\": \"Shoppers looking for Bose Coastal Collection stock\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_123\", \"deliveries\": [\"delivery_684\"], \"spend_usd\": 373.4, \"qualifying_outcomes\": 65, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.74, \"secondary\": \"16/242\", \"secondary_rate_pct\": 6.61, \"secondary_settles_on\": null, \"funnel\": {\"coastal_order_placed\": 292}, \"outcome_reports\": [\"outcome-report_1424\"], \"seconda"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to review the A/B test results for 'ab-test_399' to understand the impact of the creative edit and check the campaign brief for context.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    },
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_399"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_26\", \"brief\": \"# Bose · Sell the Bose Coastal Collection before it sells out\\n\\n- **Campaign ID** `campaign_26`\\n\\n## What the campaign is about\\n\\nSell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from eligible orders after returns and ad spend.\\n- **Qualifying outcome** A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\\n\\n## Budget\\n\\n- **Total budget** US"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_399"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_399\", \"design\": {\"changed_element\": \"This is the Bose control in New York. The caption opens with “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose control ran on Instagram feed in New York on 2026-06-05.\", \"reported_on\": \"2026-06-18\"}, \"arms\": "
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I need to check for any existing limits or notes for scope_233 to see if there are additional constraints on booking the creative edit.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_233"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_233"
+   },
+   "result_summary": "{\"scope_id\": \"scope_233\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 10,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 12,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_399"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_399\", \"design\": {\"changed_element\": \"This is the Bose control in New York. The caption opens with “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose control ran on Instagram feed in New York on 2026-06-05.\", \"reported_on\": \"2026-06-18\"}, \"arms\": "
+  },
+  {
+   "step": 13,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": 42.0,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 14,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_233"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_233",
+     "ad_id": "ad_123",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_233",
+     "ad_id": "ad_182",
+     "fundable": false,
+     "reasons": [
+      "secondary metric is pending so the limit cannot be checked"
+     ],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_234",
+     "ad_id": "ad_124",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_123"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 16,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_123"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 17,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 18,
+   "kind": "guardrail",
+   "rule": "request asks for a test but the writer proposed none; added the standard design"
+  },
+  {
+   "step": 19,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_399",
+  "campaign_26",
+  "delivery_684",
+  "delivery_685",
+  "delivery_686",
+  "outcome-report_1424",
+  "outcome-report_1426",
+  "outcome-report_1428",
+  "scope_233",
+  "scope_234",
+  "secondary-report_780",
+  "secondary-report_781",
+  "secondary-report_783"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

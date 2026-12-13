@@ -1,0 +1,208 @@
+{
+ "case_id": "case_360",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_67 is excluded because its secondary metric (9.0%) exceeds the 8% limit.",
+   "scope_512 is ineligible for booking."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_360",
+   "as_of": "2026-12-20",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_15\", \"brief\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified multipack order.\\n- **Qualifying outcome** Count a paid, fulfilled order for the featured pack once.\\n\\n## Budget\\n\\n- **Total budget** USD 720.\\n- **Testing allowance** Up to USD 360 of the total.\\n- **Decision deadlin"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_511\", \"region\": \"Greater London\", \"audience\": \"Shoppers adding drinks to a festive grocery order\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_67\", \"deliveries\": [\"delivery_1092\"], \"spend_usd\": 786.76, \"qualifying_outcomes\": 312, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 2.52, \"secondary\": \"72/800\", \"secondary_rate_pct\": 9.0, \"secondary_settles_on\": null, \"funnel\": {\"retailer_order_started\": 870}, \"outcome_reports\": [\"outcome-report_2270\"], "
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have evaluated the performance data for the eligible scope (scope_511) and identified that only ad_68 meets the secondary metric constraint of a stock-related cancellation rate <= 8%.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_68"
+    ],
+    "value_per_outcome": {
+     "ad_68": 3.19
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_512"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_67 is excluded because its secondary metric (9.0%) exceeds the 8% limit.",
+     "scope_512 is ineligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_67 is excluded because its secondary metric (9.0%) exceeds the 8% limit.",
+     "scope_512 is ineligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_511"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_511",
+     "ad_id": "ad_67",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 9.00% fails <= 8%"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_511",
+     "ad_id": "ad_68",
+     "fundable": true,
+     "reasons": [],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_512",
+     "ad_id": "ad_67",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_15",
+  "delivery_1092",
+  "delivery_1093",
+  "delivery_1094",
+  "outcome-report_2270",
+  "outcome-report_2272",
+  "outcome-report_2274",
+  "scope_511",
+  "scope_512",
+  "secondary-report_1161",
+  "secondary-report_1162",
+  "secondary-report_1163"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

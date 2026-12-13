@@ -1,0 +1,206 @@
+{
+ "case_id": "case_361",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Only scope_513 is eligible for booking.",
+   "ad_86 is selected as it satisfies the secondary metric constraint of <= 10% failure rate."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_361",
+   "as_of": "2026-11-21",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_19\", \"brief\": \"# Flipkart · Turn a Flipkart app visit into a first order\\n\\n- **Campaign ID** `campaign_19`\\n\\n## What the campaign is about\\n\\nGet eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed first app order.\\n- **Qualifying outcome** The first paid, delivered eligible app order after an attributed ad click.\\n\\n## Budget\\n\\n- **Total budget** USD 670.\\n- **Testing allowance** Up to USD 330 of t"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_513\", \"region\": \"Hyderabad\", \"audience\": \"First-time Flipkart customers checking the offer against their postcode\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_85\", \"deliveries\": [\"delivery_1095\"], \"spend_usd\": 708.62, \"qualifying_outcomes\": 187, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.79, \"secondary\": \"87/870\", \"secondary_rate_pct\": 10.0, \"secondary_settles_on\": null, \"funnel\": {\"first_app_order_started\": 873}, \"outcome_reports\": [\"outcome"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have evaluated the performance data for the eligible scope (scope_513) and identified that ad_86 meets the secondary metric requirement (8% failure rate <= 10%), whereas ad_85 is at the limit (10% <= 10%), making ad_86 the optimal choice for the next $120 spend.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_86"
+    ],
+    "value_per_outcome": {
+     "ad_86": 5.37
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_514"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Only scope_513 is eligible for booking.",
+     "ad_86 is selected as it satisfies the secondary metric constraint of <= 10% failure rate."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Only scope_513 is eligible for booking.",
+     "ad_86 is selected as it satisfies the secondary metric constraint of <= 10% failure rate."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_513"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_513",
+     "ad_id": "ad_85",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_513",
+     "ad_id": "ad_86",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_514",
+     "ad_id": "ad_85",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_19",
+  "delivery_1095",
+  "delivery_1096",
+  "delivery_1097",
+  "outcome-report_2276",
+  "outcome-report_2278",
+  "outcome-report_2280",
+  "scope_513",
+  "scope_514",
+  "secondary-report_1164",
+  "secondary-report_1165",
+  "secondary-report_1166"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

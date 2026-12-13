@@ -1,0 +1,244 @@
+{
+ "case_id": "case_234",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Scope 788 is the only eligible scope with remaining budget capacity.",
+   "Ad 114 in scope 788 is the most efficient performer meeting the secondary metric requirement."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_234",
+   "as_of": "2026-02-07",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_24\", \"brief\": \"# Lovable · Get first-time builders to publish a working project\\n\\n- **Campaign ID** `campaign_24`\\n\\n## What the campaign is about\\n\\nHelp first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first published project.\\n- **Qualifying outcome** One first project published per builder, with the published URL and prescribed workflow verified.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to USD "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_787\", \"region\": \"Northeast\", \"audience\": \"First-time Lovable users checking whether their starter project works\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 0.0, \"ad_id\": \"ad_113\", \"deliveries\": [\"delivery_1522\"], \"spend_usd\": 1207.7, \"qualifying_outcomes\": 190, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.36, \"secondary\": \"40/620\", \"secondary_rate_pct\": 6.45, \"secondary_settles_on\": null, \"funnel\": {\"starter_project_created\": 620}, \"outcome_reports\": [\"outcome-"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have analyzed the performance data for the eligible scope (scope_788) and identified that ad_114 is the most efficient ad with a cost per outcome of 5.25 and a secondary metric rate of 6.67%, which is well within the 10% limit.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_114"
+    ],
+    "value_per_outcome": {
+     "ad_114": 5.25
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_787",
+     "scope_789"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Scope 788 is the only eligible scope with remaining budget capacity.",
+     "Ad 114 in scope 788 is the most efficient performer meeting the secondary metric requirement."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Scope 788 is the only eligible scope with remaining budget capacity.",
+     "Ad 114 in scope 788 is the most efficient performer meeting the secondary metric requirement."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_788"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_787",
+     "ad_id": "ad_113",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_787",
+     "ad_id": "ad_114",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_788",
+     "ad_id": "ad_113",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_788",
+     "ad_id": "ad_114",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_789",
+     "ad_id": "ad_113",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_789",
+     "ad_id": "ad_114",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 17
+  }
+ ],
+ "viewed_sources": [
+  "campaign_24",
+  "delivery_1522",
+  "delivery_1523",
+  "delivery_1524",
+  "delivery_1525",
+  "delivery_1526",
+  "delivery_1527",
+  "outcome-report_3201",
+  "outcome-report_3203",
+  "outcome-report_3205",
+  "outcome-report_3207",
+  "outcome-report_3209",
+  "outcome-report_3211",
+  "scope_787",
+  "scope_788",
+  "scope_789",
+  "secondary-report_1591",
+  "secondary-report_1592",
+  "secondary-report_1593",
+  "secondary-report_1594",
+  "secondary-report_1595",
+  "secondary-report_1596"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,256 @@
+{
+ "case_id": "case_83",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": "ad_75",
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_75 outcome report is pending until 2026-04-27, so its cohort does not have a settled count of zero at the cutoff.",
+   "ad_76 has an active limit in force of 77.0 USD.",
+   "scope_357 is ineligible for this buy."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_83",
+   "as_of": "2026-04-22",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_17\", \"brief\": \"# Renault · Get small fleets to a Kangoo test drive\\n\\n- **Campaign ID** `campaign_17`\\n\\n## What the campaign is about\\n\\nGet owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per attended eligible test drive.\\n- **Qualifying outcome** One attended test drive in the featured trim per eligible business.\\n\\n## Budget\\n\\n- **Total budget** USD 810.\\n- **Testing allowance** Up to USD 420 of the to"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_356\", \"region\": \"Greater London\", \"audience\": \"Local tradespeople browsing electric vans for their next lease\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_75\", \"deliveries\": [\"delivery_855\"], \"spend_usd\": 643.86, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"19/122\", \"secondary_rate_pct\": 15.57, \"secondary_settles_on\": null, \"funnel\": {\"test_drive_booked\": 122}, \"outcome_reports\": [\"outcome-repo"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I query performance for scope_356 to check the current cohort status for ad_75.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_356"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_356"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_356\", \"region\": \"Greater London\", \"audience\": \"Local tradespeople browsing electric vans for their next lease\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_75\", \"deliveries\": [\"delivery_855\"], \"spend_usd\": 643.86, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"19/122\", \"secondary_rate_pct\": 15.57, \"secondary_settles_on\": null, \"funnel\": {\"test_drive_booked\": 122}, \"outcome_reports\": [\"outcome-repo"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I will query the limits for scope_356 to check for any ad spending caps or other constraints.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_356"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_356"
+   },
+   "result_summary": "{\"scope_id\": \"scope_356\", \"in_force_by_ad\": {\"ad_76\": \"ad-limit_76\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_76\", \"ad_id\": \"ad_76\", \"max_spend_usd\": 77.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-21\", \"reason\": \"Current approved ceiling for this delivery line.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "I have verified the performance and limit status for the eligible scope and ads, and can now compile the finishing JSON.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_76"
+    ],
+    "value_per_outcome": {},
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_357"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_75 outcome report is pending until 2026-04-27, so its cohort does not have a settled count of zero at the cutoff.",
+     "ad_76 has an active limit in force of 77.0 USD.",
+     "scope_357 is ineligible for this buy."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": "ad_75",
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_75 outcome report is pending until 2026-04-27, so its cohort does not have a settled count of zero at the cutoff.",
+     "ad_76 has an active limit in force of 77.0 USD.",
+     "scope_357 is ineligible for this buy."
+    ]
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_356"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78,
+   "verdicts": [
+    {
+     "scope_id": "scope_356",
+     "ad_id": "ad_75",
+     "fundable": false,
+     "reasons": [
+      "qualifying outcome is pending at the cutoff"
+     ],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_356",
+     "ad_id": "ad_76",
+     "fundable": true,
+     "reasons": [],
+     "cap": 77.0
+    },
+    {
+     "scope_id": "scope_357",
+     "ad_id": "ad_75",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_76",
+  "campaign_17",
+  "delivery_855",
+  "delivery_856",
+  "delivery_857",
+  "outcome-report_1723",
+  "outcome-report_1724",
+  "outcome-report_1727",
+  "scope_356",
+  "scope_357",
+  "secondary-report_924",
+  "secondary-report_925",
+  "secondary-report_926"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

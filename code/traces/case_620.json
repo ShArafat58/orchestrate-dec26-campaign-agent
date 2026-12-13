@@ -1,0 +1,250 @@
+{
+ "case_id": "case_620",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_620",
+   "as_of": "2026-09-16",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_14\", \"brief\": \"# DraftKings · Get football fans through their first app session\\n\\n- **Campaign ID** `campaign_14`\\n\\n## What the campaign is about\\n\\nGet eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per eligible first app open.\\n- **Qualifying outcome** One attributed first app open after an eligible new install.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to U"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1068\", \"region\": \"designated area A\", \"audience\": \"Eligible adults exploring their first fantasy football app\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 70.0, \"ad_id\": \"ad_63\", \"deliveries\": [\"delivery_1942\"], \"spend_usd\": 700.8, \"qualifying_outcomes\": 72, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 9.73, \"secondary\": \"8/312\", \"secondary_rate_pct\": 2.56, \"secondary_settles_on\": null, \"funnel\": {\"eligible_app_install\": 312}, \"outcome_reports\": [\"outcome-report_408"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to identify which creative is being credited by the performance deck and determine the available budget for each approved market.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_14\", \"brief\": \"# DraftKings · Get football fans through their first app session\\n\\n- **Campaign ID** `campaign_14`\\n\\n## What the campaign is about\\n\\nGet eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per eligible first app open.\\n- **Qualifying outcome** One attributed first app open after an eligible new install.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to U"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I will check the limits for both scopes to confirm the available room and any specific constraints before finalizing the budget allocation for the best-performing creative.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1068"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1069"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1068"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1068\", \"in_force_by_ad\": {\"ad_63\": \"ad-limit_473\", \"ad_64\": \"ad-limit_474\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_473\", \"ad_id\": \"ad_63\", \"max_spend_usd\": 70.0, \"remaining_capacity\": null, \"effective_on\": \"2026-09-15\", \"reason\": \"Placement approval for this variant and segment.\"}, {\"limit_id\": \"ad-limit_474\", \"ad_id\": \"ad_64\", \"max_spend_usd\": 70.0, \"remaining_capacity\": null, \"effective_on\": \"2026-09-15\", \"reason\": \"Placement approval for this variant and segment.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1069"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1069\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 10,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1068"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1069"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 35,
+   "verdicts": [
+    {
+     "scope_id": "scope_1068",
+     "ad_id": "ad_63",
+     "fundable": true,
+     "reasons": [],
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_1068",
+     "ad_id": "ad_64",
+     "fundable": true,
+     "reasons": [],
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_1069",
+     "ad_id": "ad_64",
+     "fundable": true,
+     "reasons": [],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_64"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_473",
+  "ad-limit_474",
+  "campaign_14",
+  "delivery_1942",
+  "delivery_1943",
+  "delivery_1944",
+  "outcome-report_4082",
+  "outcome-report_4084",
+  "outcome-report_4086",
+  "scope_1068",
+  "scope_1069",
+  "secondary-report_2011",
+  "secondary-report_2012",
+  "secondary-report_2013"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

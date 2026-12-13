@@ -1,0 +1,234 @@
+{
+ "case_id": "case_263",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": "ad_58",
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": "2026-04-10",
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_58 in scope_459 has zero confirmed outcomes (pending status), so a follow-up creative test is recommended per the account note.",
+   "ad_61 is the only eligible ad with confirmed performance.",
+   "scope_460 is ineligible."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_263",
+   "as_of": "2026-04-07",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_13\", \"brief\": \"# Fanout · Publish the first cross-post\\n\\n- **Campaign ID** `campaign_13`\\n\\n## What the campaign is about\\n\\nHelp small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first confirmed cross-post.\\n- **Qualifying outcome** One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\\n\\n## Budget\\n\\n- **Total budget** USD 560.\\n- **Testing a"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_459\", \"region\": \"US Eastern\", \"audience\": \"Small teams with a launch post saved in their workspace\", \"channel\": \"publishing_checklist\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_58\", \"deliveries\": [\"delivery_1013\"], \"spend_usd\": 265.16, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"26/252\", \"secondary_rate_pct\": 10.32, \"secondary_settles_on\": null, \"funnel\": {\"announcement_scheduled\": 252}, \"outcome_reports\": [\"outcome-report_2"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to check the performance of ad_58 in scope_459 to see if the qualifying outcomes are zero, as per the account note, before recommending a follow-up test.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_459"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_459"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_459\", \"region\": \"US Eastern\", \"audience\": \"Small teams with a launch post saved in their workspace\", \"channel\": \"publishing_checklist\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_58\", \"deliveries\": [\"delivery_1013\"], \"spend_usd\": 265.16, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"26/252\", \"secondary_rate_pct\": 10.32, \"secondary_settles_on\": null, \"funnel\": {\"announcement_scheduled\": 252}, \"outcome_reports\": [\"outcome-report_2"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The current cohort for ad_58 in scope_459 has a pending outcome status with no confirmed outcomes yet, satisfying the condition to recommend a follow-up creative test.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_61"
+    ],
+    "value_per_outcome": {
+     "ad_61": 7.16
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_460"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": "2026-04-10",
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_58 in scope_459 has zero confirmed outcomes (pending status), so a follow-up creative test is recommended per the account note.",
+     "ad_61 is the only eligible ad with confirmed performance.",
+     "scope_460 is ineligible."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": "ad_58",
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": "2026-04-10",
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_58 in scope_459 has zero confirmed outcomes (pending status), so a follow-up creative test is recommended per the account note.",
+     "ad_61 is the only eligible ad with confirmed performance.",
+     "scope_460 is ineligible."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_459"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68,
+   "verdicts": [
+    {
+     "scope_id": "scope_459",
+     "ad_id": "ad_58",
+     "fundable": false,
+     "reasons": [
+      "qualifying outcome is pending at the cutoff"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_459",
+     "ad_id": "ad_61",
+     "fundable": true,
+     "reasons": [],
+     "cap": 67.0
+    },
+    {
+     "scope_id": "scope_460",
+     "ad_id": "ad_58",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_13",
+  "delivery_1013",
+  "delivery_1014",
+  "delivery_1015",
+  "outcome-report_2089",
+  "outcome-report_2090",
+  "outcome-report_2093",
+  "scope_459",
+  "scope_460",
+  "secondary-report_1082",
+  "secondary-report_1083",
+  "secondary-report_1084"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

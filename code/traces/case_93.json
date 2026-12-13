@@ -1,0 +1,297 @@
+{
+ "case_id": "case_93",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_214",
+   "ad_215"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_214": "The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+   "ad_215": "The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_93",
+   "as_of": "2026-11-06",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_08\", \"brief\": \"# Apple · Get more shoppers to price a phone trade-in\\n\\n- **Campaign ID** `campaign_08`\\n\\n## What the campaign is about\\n\\nEncourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed eligible trade-in estimate.\\n- **Qualifying outcome** Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.\\n\\n## Budget\\n\\n- **Total budget** USD 780.\\n- **Te"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1108\", \"region\": \"California\", \"audience\": \"Android owners looking up which phones qualify for trade-in\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_214\", \"deliveries\": [\"delivery_1998\"], \"spend_usd\": 703.52, \"qualifying_outcomes\": 74, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 9.51, \"secondary\": \"24/504\", \"secondary_rate_pct\": 4.76, \"secondary_settles_on\": null, \"funnel\": {\"trade_in_estimate_started\": 504}, \"outcome_reports\": [\"outcome-repor"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "Inspect the creative for ad_214 and ad_215 to check if they use the dark device hero or silver front-and-back render, and retrieve the completed A/B test results.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_214",
+      "question": "Does the ad image show a dark device hero rather than a silver-device front-and-back render?",
+      "delivery_id": "delivery_1998"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_215",
+      "question": "Does the ad image show a dark device hero rather than a silver-device front-and-back render?",
+      "delivery_id": "delivery_1999"
+     }
+    },
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_93"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_214",
+    "question": "Does the ad image show a dark device hero rather than a silver-device front-and-back render?",
+    "delivery_id": "delivery_1998"
+   },
+   "result_summary": "{\"ad_id\": \"ad_214\", \"question\": \"Does the ad image show a dark device hero rather than a silver-device front-and-back render?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_1998\", \"media\": [\"android-trade-in-1059952120380116.jpg\"], \"copy\": \"Check your current phone model and condition for an eligible trade-in estimate.\", \"cta\": \"Check trade-in value\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_215",
+    "question": "Does the ad image show a dark device hero rather than a silver-device front-and-back render?",
+    "delivery_id": "delivery_1999"
+   },
+   "result_summary": "{\"ad_id\": \"ad_215\", \"question\": \"Does the ad image show a dark device hero rather than a silver-device front-and-back render?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_1999\", \"media\": [\"iphone-trade-in-1446205074020714.jpg\"], \"copy\": \"Check your current phone model and condition for an eligible trade-in estimate.\", \"cta\": \"Check trade-in value\"}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_93"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_93\", \"design\": {\"changed_element\": \"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"reported_on\": \"2026-11-05\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_1998\", \"ad_id\": \"ad_214\", \"scope_id\": \"scope_1108\", \"region\": \"California\", \"audience\": \"Android owners looking up which phones qualify for trade-in\", \"scope_eligible\": 1, \"date\": \"2026-10"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_93"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_93\", \"design\": {\"changed_element\": \"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"reported_on\": \"2026-11-05\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_1998\", \"ad_id\": \"ad_214\", \"scope_id\": \"scope_1108\", \"region\": \"California\", \"audience\": \"Android owners looking up which phones qualify for trade-in\", \"scope_eligible\": 1, \"date\": \"2026-10"
+  },
+  {
+   "step": 11,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_214",
+    "ad_215"
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_214",
+     "ad_215"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_214": "The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+     "ad_215": "The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_215",
+     "scope": {
+      "scope_id": "scope_1108"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1108",
+     "ad_id": "ad_214",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1108",
+     "ad_id": "ad_215",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1109",
+     "ad_id": "ad_40",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_93",
+  "ad_214",
+  "ad_215",
+  "campaign_08",
+  "delivery_1998",
+  "delivery_1999",
+  "delivery_2000",
+  "outcome-report_4202",
+  "outcome-report_5262",
+  "outcome-report_5263",
+  "scope_1108",
+  "scope_1109",
+  "secondary-report_2062",
+  "secondary-report_2063",
+  "secondary-report_2064"
+ ],
+ "creative_checks": {
+  "ad_214": {
+   "ad_id": "ad_214",
+   "question": "Does the ad image show a dark device hero rather than a silver-device front-and-back render?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_1998",
+   "media": [
+    "android-trade-in-1059952120380116.jpg"
+   ],
+   "copy": "Check your current phone model and condition for an eligible trade-in estimate.",
+   "cta": "Check trade-in value"
+  },
+  "ad_215": {
+   "ad_id": "ad_215",
+   "question": "Does the ad image show a dark device hero rather than a silver-device front-and-back render?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_1999",
+   "media": [
+    "iphone-trade-in-1446205074020714.jpg"
+   ],
+   "copy": "Check your current phone model and condition for an eligible trade-in estimate.",
+   "cta": "Check trade-in value"
+  }
+ },
+ "contract_check": []
+}

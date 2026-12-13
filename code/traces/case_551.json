@@ -1,0 +1,211 @@
+{
+ "case_id": "case_551",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_551",
+   "as_of": "2026-10-10",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_29\", \"brief\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified agent-change review.\\n- **Qualifying outcome** Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\\n\\n## Budget\\n\\n- **Total budget** USD 660"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_613\", \"region\": \"Northeast\", \"audience\": \"Developers reviewing how to run the starter repo tests\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Linux\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_1248\"], \"spend_usd\": 307.74, \"qualifying_outcomes\": 66, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.66, \"secondary\": \"26/200\", \"secondary_rate_pct\": 13.0, \"secondary_settles_on\": null, \"funnel\": {\"starter_review_opened\": 250}, \"outcome_reports\": [\"outcome-report_2618\"]"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to check the limits for scope_613 to see if there are any active constraints on the secondary metric.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_613"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_613"
+   },
+   "result_summary": "{\"scope_id\": \"scope_613\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_613"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_613",
+     "ad_id": "ad_135",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 13.00% fails <= 12%"
+     ],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_613",
+     "ad_id": "ad_136",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_614",
+     "ad_id": "ad_135",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_136"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_29",
+  "delivery_1248",
+  "delivery_1249",
+  "delivery_1250",
+  "outcome-report_2618",
+  "outcome-report_2620",
+  "outcome-report_2622",
+  "scope_613",
+  "scope_614",
+  "secondary-report_1317",
+  "secondary-report_1318",
+  "secondary-report_1319"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

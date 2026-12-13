@@ -1,0 +1,229 @@
+{
+ "case_id": "case_492",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": 42.0,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_492",
+   "as_of": "2026-06-18",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_26\", \"brief\": \"# Bose · Sell the Bose Coastal Collection before it sells out\\n\\n- **Campaign ID** `campaign_26`\\n\\n## What the campaign is about\\n\\nSell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from eligible orders after returns and ad spend.\\n- **Qualifying outcome** A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\\n\\n## Budget\\n\\n- **Total budget** US"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_966\", \"region\": \"New York\", \"audience\": \"Audio shoppers checking whether the Coastal finish can ship locally\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_123\", \"deliveries\": [\"delivery_1787\"], \"spend_usd\": 943.32, \"qualifying_outcomes\": 276, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.42, \"secondary\": \"24/504\", \"secondary_rate_pct\": 4.76, \"secondary_settles_on\": null, \"funnel\": {\"coastal_order_placed\": 504}, \"outcome_reports\": [\"outcome-"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to clarify the meaning of the limits for ad_123 and ad_124, specifically whether the max_spend_usd in the limit_in_force refers to total spend or additional capacity, especially for the 'Approved local backup capacity' note.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_966"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_967"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_966"
+   },
+   "result_summary": "{\"scope_id\": \"scope_966\", \"in_force_by_ad\": {\"ad_123\": \"ad-limit_387\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_386\", \"ad_id\": \"ad_123\", \"max_spend_usd\": 155.0, \"remaining_capacity\": null, \"effective_on\": \"2026-06-12\", \"reason\": \"Provisional allocation before review of stock and contribution by Coastal Collection SKU.\"}, {\"limit_id\": \"ad-limit_387\", \"ad_id\": \"ad_123\", \"max_spend_usd\": 0.0, \"remaining_capacity\": 0, \"effective_on\": \"2026-06-17\", \"reason\": \"Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.\"}], \"not"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_967"
+   },
+   "result_summary": "{\"scope_id\": \"scope_967\", \"in_force_by_ad\": {\"ad_124\": \"ad-limit_389\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_389\", \"ad_id\": \"ad_124\", \"max_spend_usd\": 77.0, \"remaining_capacity\": null, \"effective_on\": \"2026-06-17\", \"reason\": \"Approved local backup capacity.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I need to verify the current performance and spend for the available ads to determine the remaining capacity under the active limits.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_966\", \"region\": \"New York\", \"audience\": \"Audio shoppers checking whether the Coastal finish can ship locally\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_123\", \"deliveries\": [\"delivery_1787\"], \"spend_usd\": 943.32, \"qualifying_outcomes\": 276, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.42, \"secondary\": \"24/504\", \"secondary_rate_pct\": 4.76, \"secondary_settles_on\": null, \"funnel\": {\"coastal_order_placed\": 504}, \"outcome_reports\": [\"outcome-"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 10,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": 42.0,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_967"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78,
+   "verdicts": [
+    {
+     "scope_id": "scope_966",
+     "ad_id": "ad_123",
+     "fundable": false,
+     "reasons": [
+      "ad-limit_387 leaves no spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_967",
+     "ad_id": "ad_124",
+     "fundable": true,
+     "reasons": [],
+     "cap": 77.0
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_386",
+  "ad-limit_387",
+  "ad-limit_389",
+  "campaign_26",
+  "delivery_1787",
+  "delivery_1788",
+  "outcome-report_3754",
+  "outcome-report_3756",
+  "scope_966",
+  "scope_967",
+  "secondary-report_1856",
+  "secondary-report_1857"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

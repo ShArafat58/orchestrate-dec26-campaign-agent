@@ -1,0 +1,253 @@
+{
+ "case_id": "case_161",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Ad 92 meets the return rate limit (9.35% <= 10%), whereas Ad 173 exceeds it (10.46%). Therefore, Ad 92 goes live.",
+   "The A/B test supports that adding size messaging (Ad 173) improves raw conversion efficiency (cost per outcome of $5.65 vs $9.83), but carries an increased return rate that violates the secondary constraint."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_161",
+   "as_of": "2026-09-26",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_20\", \"brief\": \"# Nike · Sell the Air Monarch IV on and off the field\\n\\n- **Campaign ID** `campaign_20`\\n\\n## What the campaign is about\\n\\nSell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Air Monarch IV order.\\n- **Qualifying outcome** One Air Monarch IV order paid, fulfilled and retained after the exercise return window.\\n\\n## Budget\\n\\n- **Total budget** USD 540.\\n- **Testing allowance** Up to USD 270 of the total.\\n- **De"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_208\", \"region\": \"California\", \"audience\": \"People shopping for Air Monarch IV everyday trainers\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_92\", \"deliveries\": [\"delivery_647\"], \"spend_usd\": 638.85, \"qualifying_outcomes\": 65, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 9.83, \"secondary\": \"50/535\", \"secondary_rate_pct\": 9.35, \"secondary_settles_on\": null, \"funnel\": {\"air_monarch_order_placed\": 1033}, \"outcome_reports\": [\"outcome-report_1350\"],"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will retrieve the A/B test details for comparison ID ab-test_161 to evaluate the Nike size message performance.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_161"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_161"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_161\", \"design\": {\"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"reported_on\": \"2026-09-26\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_647\", \"ad_id\": \"ad_92\", \"scope_id\": \"scope_208\", \"region\": \"California\", \"audience\": \"People shopping for Air Monarch IV everyday trainers\", \"scope_eligible\": 1, \"date\": \"2"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I have all necessary details from the evidence and the completed A/S test to format the final JSON response.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "constraint",
+   "rule": "scope closed by request",
+   "scope_id": "scope_210"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_92"
+    ],
+    "value_per_outcome": {},
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_209",
+     "scope_210"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Ad 92 meets the return rate limit (9.35% <= 10%), whereas Ad 173 exceeds it (10.46%). Therefore, Ad 92 goes live.",
+     "The A/B test supports that adding size messaging (Ad 173) improves raw conversion efficiency (cost per outcome of $5.65 vs $9.83), but carries an increased return rate that violates the secondary constraint."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Ad 92 meets the return rate limit (9.35% <= 10%), whereas Ad 173 exceeds it (10.46%). Therefore, Ad 92 goes live.",
+     "The A/B test supports that adding size messaging (Ad 173) improves raw conversion efficiency (cost per outcome of $5.65 vs $9.83), but carries an increased return rate that violates the secondary constraint."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_208"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_208",
+     "ad_id": "ad_92",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_208",
+     "ad_id": "ad_173",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 10.46% fails <= 10%"
+     ],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_209",
+     "ad_id": "ad_93",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_92"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 13,
+   "kind": "guardrail",
+   "rule": "request asks for a test but the writer proposed none; added the standard design"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_161",
+  "campaign_20",
+  "delivery_647",
+  "delivery_648",
+  "delivery_649",
+  "delivery_650",
+  "outcome-report_1350",
+  "outcome-report_1352",
+  "outcome-report_1356",
+  "outcome-report_5217",
+  "scope_208",
+  "scope_209",
+  "secondary-report_2500",
+  "secondary-report_741",
+  "secondary-report_742",
+  "secondary-report_744"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

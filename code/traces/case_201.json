@@ -1,0 +1,214 @@
+{
+ "case_id": "case_201",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_41 in scope_760 is the only ad with a signed limit note in force at the cutoff.",
+   "ad_42 in scope_760 and scope_761 are excluded because scope_761 lacks a limit note and ad_42 in scope_760 is less efficient than ad_41.",
+   "All ads meet the secondary metric requirement of <= 10% return rate."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_201",
+   "as_of": "2026-03-25",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_09\", \"brief\": \"# Samsung · Make the Galaxy switch feel easier\\n\\n- **Campaign ID** `campaign_09`\\n\\n## What the campaign is about\\n\\nIncrease Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Fold8 switcher order.\\n- **Qualifying outcome** Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_760\", \"region\": \"California\", \"audience\": \"Fold8 shoppers who opened the Smart Switch guide\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 80.0, \"ad_id\": \"ad_41\", \"deliveries\": [\"delivery_1476\"], \"spend_usd\": 1242.56, \"qualifying_outcomes\": 224, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.55, \"secondary\": \"84/1190\", \"secondary_rate_pct\": 7.06, \"secondary_settles_on\": null, \"funnel\": {\"featured_fold8_order_placed\": 1190}, \"outcome_reports\": [\"outcome-report_3105\"],"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have reviewed the performance data and the scope caps; ad_41 in scope_760 is the only eligible ad that meets the secondary metric requirement (return rate <= 10%) and has an approved limit in force.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_41"
+    ],
+    "value_per_outcome": {
+     "ad_41": 5.55
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_761"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_41 in scope_760 is the only ad with a signed limit note in force at the cutoff.",
+     "ad_42 in scope_760 and scope_761 are excluded because scope_761 lacks a limit note and ad_42 in scope_760 is less efficient than ad_41.",
+     "All ads meet the secondary metric requirement of <= 10% return rate."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_41 in scope_760 is the only ad with a signed limit note in force at the cutoff.",
+     "ad_42 in scope_760 and scope_761 are excluded because scope_761 lacks a limit note and ad_42 in scope_760 is less efficient than ad_41.",
+     "All ads meet the secondary metric requirement of <= 10% return rate."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_760"
+     },
+     "allocation_usd": 80
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_761"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 45,
+   "verdicts": [
+    {
+     "scope_id": "scope_760",
+     "ad_id": "ad_41",
+     "fundable": true,
+     "reasons": [],
+     "cap": 80.0
+    },
+    {
+     "scope_id": "scope_760",
+     "ad_id": "ad_42",
+     "fundable": true,
+     "reasons": [],
+     "cap": 80.0
+    },
+    {
+     "scope_id": "scope_761",
+     "ad_id": "ad_42",
+     "fundable": true,
+     "reasons": [],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "campaign_09",
+  "delivery_1476",
+  "delivery_1477",
+  "delivery_1478",
+  "outcome-report_3105",
+  "outcome-report_3107",
+  "outcome-report_3109",
+  "scope_760",
+  "scope_761",
+  "secondary-report_1545",
+  "secondary-report_1546",
+  "secondary-report_1547"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,193 @@
+{
+ "case_id": "case_586",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": true,
+  "block_prices": {
+   "scope_638|ad_75": 139.0,
+   "scope_638|ad_76": 73.0
+  },
+  "projection_rounding": true,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": true,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_586",
+   "as_of": "2026-04-24",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_17\", \"brief\": \"# Renault · Get small fleets to a Kangoo test drive\\n\\n- **Campaign ID** `campaign_17`\\n\\n## What the campaign is about\\n\\nGet owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per attended eligible test drive.\\n- **Qualifying outcome** One attended test drive in the featured trim per eligible business.\\n\\n## Budget\\n\\n- **Total budget** USD 810.\\n- **Testing allowance** Up to USD 420 of the to"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_638\", \"region\": \"Greater London\", \"audience\": \"Small fleet buyers who opened a participating dealer page\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_75\", \"deliveries\": [\"delivery_1287\"], \"spend_usd\": 454.8, \"qualifying_outcomes\": 96, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.74, \"secondary\": \"65/415\", \"secondary_rate_pct\": 15.66, \"secondary_settles_on\": null, \"funnel\": {\"test_drive_booked\": 415}, \"outcome_reports\": [\"outcome-report_2708\""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 6,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 7,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": true,
+    "block_prices": {
+     "scope_638|ad_75": 139.0,
+     "scope_638|ad_76": 73.0
+    },
+    "projection_rounding": true,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": true,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 8,
+   "kind": "plan",
+   "mode": "single_block",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_638"
+     },
+     "allocation_usd": 139
+    }
+   ],
+   "unallocated": 16,
+   "verdicts": [
+    {
+     "scope_id": "scope_638",
+     "ad_id": "ad_75",
+     "fundable": true,
+     "reasons": [],
+     "cap": 139.0
+    },
+    {
+     "scope_id": "scope_638",
+     "ad_id": "ad_76",
+     "fundable": true,
+     "reasons": [],
+     "cap": 73.0
+    },
+    {
+     "scope_id": "scope_639",
+     "ad_id": "ad_75",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "no signed block quote for this ad and scope"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_75"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_17",
+  "delivery_1287",
+  "delivery_1288",
+  "delivery_1289",
+  "outcome-report_2707",
+  "outcome-report_2708",
+  "outcome-report_2710",
+  "scope_638",
+  "scope_639",
+  "secondary-report_1356",
+  "secondary-report_1357",
+  "secondary-report_1358"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

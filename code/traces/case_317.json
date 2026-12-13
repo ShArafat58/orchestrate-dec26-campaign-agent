@@ -1,0 +1,309 @@
+{
+ "case_id": "case_317",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": "Check all four devices before you start switching your household.",
+  "allowed_ads": [
+   "ad_151"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The A/B test ab-test_317 confirms ad_151 outperformed ad_28 in the Dallas-Fort Worth scope.",
+   "Only scope_148 is eligible for booking."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_317",
+   "as_of": "2026-03-14",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_06\", \"brief\": \"# AT&T · Switch the whole household\\n\\n- **Campaign ID** `campaign_06`\\n\\n## What the campaign is about\\n\\nGet households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activatio"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_148\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Households checking whether four unlocked phones can switch\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 145.0, \"ad_id\": \"ad_28\", \"deliveries\": [\"delivery_555\"], \"spend_usd\": 475.56, \"qualifying_outcomes\": 52, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 9.15, \"secondary\": \"24/280\", \"secondary_rate_pct\": 8.57, \"secondary_settles_on\": null, \"funnel\": {\"household_switch_started\": 314}, \"outcome_reports\": [\"outcome-r"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify if the creative edit in ad_151 is the cause of the performance improvement compared to ad_28 by inspecting the A/B test results.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_317"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_317"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_317\", \"design\": {\"changed_element\": \"This is the AT&T control in Dallas–Fort Worth. The caption opens with “Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The AT&T control ran on Instagram feed in Dallas–Fort Worth on 2026-02-27.\", \"reported_on\""
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The A/B test confirms that adding the opening line 'Check all four devices before you start switching your household.' to the ad copy significantly improved performance, and ad_151 is the eligible ad containing this creative edit.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": "Check all four devices before you start switching your household.",
+    "allowed_ads": [
+     "ad_151"
+    ],
+    "value_per_outcome": {
+     "ad_151": 4.4
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_149"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "The A/B test ab-test_317 confirms ad_151 outperformed ad_28 in the Dallas-Fort Worth scope.",
+     "Only scope_148 is eligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "guardrail",
+   "rule": "uninspected creative under a placement requirement",
+   "ad_id": "ad_151"
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_151",
+    "question": "Does the creative as served satisfy this requirement? Check all four devices before you start switching your household."
+   },
+   "result_summary": "{\"ad_id\": \"ad_151\", \"question\": \"Does the creative as served satisfy this requirement? Check all four devices before you start switching your household.\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"bring-your-phone-still-1448495016928983.jpg\"], \"copy\": \"Check all four devices before you start switching your household.\\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before"
+  },
+  {
+   "step": 10,
+   "kind": "guardrail",
+   "rule": "uninspected creative under a placement requirement",
+   "ad_id": "ad_28"
+  },
+  {
+   "step": 11,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28",
+    "question": "Does the creative as served satisfy this requirement? Check all four devices before you start switching your household."
+   },
+   "result_summary": "{\"ad_id\": \"ad_28\", \"question\": \"Does the creative as served satisfy this requirement? Check all four devices before you start switching your household.\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"bring-your-phone-still-1448495016928983.jpg\"], \"copy\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 12,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used model judgement",
+   "allowed": [
+    "ad_151"
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": "Check all four devices before you start switching your household.",
+    "allowed_ads": [
+     "ad_151"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The A/B test ab-test_317 confirms ad_151 outperformed ad_28 in the Dallas-Fort Worth scope.",
+     "Only scope_148 is eligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 14,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_151",
+     "scope": {
+      "scope_id": "scope_148"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_148",
+     "ad_id": "ad_28",
+     "fundable": false,
+     "reasons": [
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_148",
+     "ad_id": "ad_151",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_149",
+     "ad_id": "ad_29",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_317",
+  "ad_151",
+  "ad_28",
+  "campaign_06",
+  "delivery_555",
+  "delivery_556",
+  "delivery_557",
+  "outcome-report_1166",
+  "outcome-report_1168",
+  "outcome-report_1170",
+  "scope_148",
+  "scope_149",
+  "secondary-report_645",
+  "secondary-report_646",
+  "secondary-report_647"
+ ],
+ "creative_checks": {
+  "ad_151": {
+   "ad_id": "ad_151",
+   "question": "Does the creative as served satisfy this requirement? Check all four devices before you start switching your household.",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "bring-your-phone-still-1448495016928983.jpg"
+   ],
+   "copy": "Check all four devices before you start switching your household.\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+   "cta": "Shop Now"
+  },
+  "ad_28": {
+   "ad_id": "ad_28",
+   "question": "Does the creative as served satisfy this requirement? Check all four devices before you start switching your household.",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "bring-your-phone-still-1448495016928983.jpg"
+   ],
+   "copy": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+   "cta": "Shop Now"
+  }
+ },
+ "contract_check": []
+}

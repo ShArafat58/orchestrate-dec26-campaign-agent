@@ -1,0 +1,190 @@
+{
+ "case_id": "case_238",
+ "constraints": {
+  "min_outcomes": 9,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_98 is subject to a limit note of $65.00 max spend, which is already exceeded by the current spend of $120.13; this limit is in force at the cutoff."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_238",
+   "as_of": "2026-10-14",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_21\", \"brief\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campaign is about\\n\\nTurn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first app order.\\n- **Qualifying outcome** One paid, fulfilled first order after an attributed new installation.\\n\\n## Budget\\n\\n- **Total budget** USD 740.\\n- **Testing allo"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_444\", \"region\": \"Colorado\", \"audience\": \"Early-access subscribers with no PUMA app purchase\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_97\", \"deliveries\": [\"delivery_989\"], \"spend_usd\": 120.13, \"qualifying_outcomes\": 20, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.01, \"secondary\": \"5/69\", \"secondary_rate_pct\": 7.25, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_app_install\": 69}, \"outcome_reports\": [\"outcome-report_2035\"], \"seco"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have reviewed the evidence and the request; ad_97 and ad_98 both meet the secondary metric requirement (uninstall rate <= 10%) and have sufficient confirmed outcomes to be considered for the remaining $130 budget.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": 9,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_97",
+     "ad_98"
+    ],
+    "value_per_outcome": {
+     "ad_97": 6.01,
+     "ad_98": 10.92
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_98 is subject to a limit note of $65.00 max spend, which is already exceeded by the current spend of $120.13; this limit is in force at the cutoff."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": 9,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_98 is subject to a limit note of $65.00 max spend, which is already exceeded by the current spend of $120.13; this limit is in force at the cutoff."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_444"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_444",
+     "ad_id": "ad_97",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_444",
+     "ad_id": "ad_98",
+     "fundable": true,
+     "reasons": [],
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 9
+  }
+ ],
+ "viewed_sources": [
+  "campaign_21",
+  "delivery_989",
+  "delivery_990",
+  "outcome-report_2033",
+  "outcome-report_2035",
+  "scope_444",
+  "secondary-report_1058",
+  "secondary-report_1059"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

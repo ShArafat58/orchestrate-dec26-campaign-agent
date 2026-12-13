@@ -1,0 +1,275 @@
+{
+ "case_id": "case_374",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": 20.0,
+   "setup_fee_usd": 16.0,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_374",
+   "as_of": "2026-05-13",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_07\", \"brief\": \"# DailyObjects · Sell the Stack Leatherette case\\n\\n- **Campaign ID** `campaign_07`\\n\\n## What the campaign is about\\n\\nSell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained eligible case order.\\n- **Qualifying outcome** Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.\\n\\n## Budget\\n\\n- **Total budget** USD 460.\\n- **Testing a"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_305\", \"region\": \"Mumbai\", \"audience\": \"shoppers with compatible iPhones\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 106.0, \"ad_id\": \"ad_33\", \"deliveries\": [\"delivery_777\"], \"spend_usd\": 100.0, \"qualifying_outcomes\": 20, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.0, \"secondary\": \"3/47\", \"secondary_rate_pct\": 6.38, \"secondary_settles_on\": null, \"funnel\": {\"case_order_placed\": 47}, \"outcome_reports\": [\"outcome-report_1553\"], \"secondary_reports\": [\"secondary-report"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to inspect the creative for ad_33 and ad_34 to see if they lead with compatibility as requested, and then check the limits for the rollout scopes.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_33",
+      "question": "Does the creative lead with a phone model compatibility check?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_34",
+      "question": "Does the creative lead with a phone model compatibility check?"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_306"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33",
+    "question": "Does the creative lead with a phone model compatibility check?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_33\", \"question\": \"Does the creative lead with a phone model compatibility check?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"stack-leatherette-fit-and-finish-2566306807184176-01.jpg\", \"stack-leatherette-fit-and-finish-2566306807184176-02.jpg\", \"stack-leatherette-fit-and-finish-2566306807184176-03.jpg\", \"stack-leatherette-fit-and-finish-2566306807184176-04.jpg\", \"stack-leatherette-fit-and-finish-2566306807184176-05.jpg\", \"stack-leathe"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34",
+    "question": "Does the creative lead with a phone model compatibility check?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_34\", \"question\": \"Does the creative lead with a phone model compatibility check?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"stack-leatherette-fit-and-finish-2566306807184176-03.jpg\"], \"copy\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\", \"cta\": null}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_306"
+   },
+   "result_summary": "{\"scope_id\": \"scope_306\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": 20.0,
+     "setup_fee_usd": 16.0,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_305"
+     },
+     "allocation_usd": 88
+    },
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_306"
+     },
+     "allocation_usd": 82
+    }
+   ],
+   "unallocated": 37,
+   "verdicts": [
+    {
+     "scope_id": "scope_305",
+     "ad_id": "ad_33",
+     "fundable": true,
+     "reasons": [],
+     "cap": 88.0
+    },
+    {
+     "scope_id": "scope_305",
+     "ad_id": "ad_34",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 12.73% fails <= 10%"
+     ],
+     "cap": 106.0
+    },
+    {
+     "scope_id": "scope_306",
+     "ad_id": "ad_34",
+     "fundable": true,
+     "reasons": [],
+     "cap": 82.0
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "ad_33",
+  "ad_34",
+  "campaign_07",
+  "delivery_777",
+  "delivery_778",
+  "delivery_779",
+  "outcome-report_1553",
+  "outcome-report_1555",
+  "outcome-report_1557",
+  "scope_305",
+  "scope_306",
+  "secondary-report_846",
+  "secondary-report_847",
+  "secondary-report_848"
+ ],
+ "creative_checks": {
+  "ad_33": {
+   "ad_id": "ad_33",
+   "question": "Does the creative lead with a phone model compatibility check?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "copy": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+   "cta": null
+  },
+  "ad_34": {
+   "ad_id": "ad_34",
+   "question": "Does the creative lead with a phone model compatibility check?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "stack-leatherette-fit-and-finish-2566306807184176-03.jpg"
+   ],
+   "copy": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+   "cta": null
+  }
+ },
+ "contract_check": []
+}

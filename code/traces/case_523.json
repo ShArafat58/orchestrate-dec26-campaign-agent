@@ -1,0 +1,276 @@
+{
+ "case_id": "case_523",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_85",
+     "ad_86"
+    ],
+    "cap_usd": 105.0,
+    "effective_on": "2026-11-16",
+    "source": "question"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_523",
+   "as_of": "2026-11-17",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_19\", \"brief\": \"# Flipkart · Turn a Flipkart app visit into a first order\\n\\n- **Campaign ID** `campaign_19`\\n\\n## What the campaign is about\\n\\nGet eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed first app order.\\n- **Qualifying outcome** The first paid, delivered eligible app order after an attributed ad click.\\n\\n## Budget\\n\\n- **Total budget** USD 670.\\n- **Testing allowance** Up to USD 330 of t"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1439\", \"region\": \"Hyderabad\", \"audience\": \"First-time Flipkart customers checking the offer against their postcode\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_85\", \"deliveries\": [\"delivery_2447\"], \"spend_usd\": 591.4, \"qualifying_outcomes\": 270, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 2.19, \"secondary\": \"140/1757\", \"secondary_rate_pct\": 7.97, \"secondary_settles_on\": null, \"funnel\": {\"first_app_order_started\": 1757}, \"outcome_reports\": [\"outc"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify the creative requirement regarding PIN-code eligibility for both ads and check the campaign brief for more details on the 'second variant' and testing goals.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_85",
+      "delivery_id": "delivery_2447",
+      "question": "Does the creative state PIN-code eligibility?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_86",
+      "delivery_id": "delivery_2448",
+      "question": "Does the creative state PIN-code eligibility?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_19\", \"brief\": \"# Flipkart · Turn a Flipkart app visit into a first order\\n\\n- **Campaign ID** `campaign_19`\\n\\n## What the campaign is about\\n\\nGet eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed first app order.\\n- **Qualifying outcome** The first paid, delivered eligible app order after an attributed ad click.\\n\\n## Budget\\n\\n- **Total budget** USD 670.\\n- **Testing allowance** Up to USD 330 of t"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85",
+    "delivery_id": "delivery_2447",
+    "question": "Does the creative state PIN-code eligibility?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_85\", \"question\": \"Does the creative state PIN-code eligibility?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2447\", \"media\": [\"apparel-first-order-2747340085716616.jpg\"], \"copy\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86",
+    "delivery_id": "delivery_2448",
+    "question": "Does the creative state PIN-code eligibility?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_86\", \"question\": \"Does the creative state PIN-code eligibility?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2448\", \"media\": [\"pet-accessory-first-order-4829636330599991.jpg\"], \"copy\": \"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_85",
+       "ad_86"
+      ],
+      "cap_usd": 105.0,
+      "effective_on": "2026-11-16",
+      "source": "question"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1439"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_1440"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 15,
+   "verdicts": [
+    {
+     "scope_id": "scope_1439",
+     "ad_id": "ad_85",
+     "fundable": true,
+     "reasons": [],
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_1440",
+     "ad_id": "ad_86",
+     "fundable": true,
+     "reasons": [],
+     "cap": 50.0
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad_85",
+  "ad_86",
+  "campaign_19",
+  "delivery_2447",
+  "delivery_2448",
+  "outcome-report_5130",
+  "outcome-report_5132",
+  "scope_1439",
+  "scope_1440",
+  "secondary-report_2458",
+  "secondary-report_2459"
+ ],
+ "creative_checks": {
+  "ad_85": {
+   "ad_id": "ad_85",
+   "question": "Does the creative state PIN-code eligibility?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2447",
+   "media": [
+    "apparel-first-order-2747340085716616.jpg"
+   ],
+   "copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+   "cta": "Shop Now"
+  },
+  "ad_86": {
+   "ad_id": "ad_86",
+   "question": "Does the creative state PIN-code eligibility?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2448",
+   "media": [
+    "pet-accessory-first-order-4829636330599991.jpg"
+   ],
+   "copy": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.",
+   "cta": "Shop Now"
+  }
+ },
+ "contract_check": []
+}

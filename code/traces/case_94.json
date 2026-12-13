@@ -1,0 +1,254 @@
+{
+ "case_id": "case_94",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Only scope_690 and scope_692 are eligible for booking.",
+   "scope_689 and scope_691 are ineligible."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_94",
+   "as_of": "2026-05-22",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_16\", \"brief\": \"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaign ID** `campaign_16`\\n\\n## What the campaign is about\\n\\nBring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified in-store purchase.\\n- **Qualifying outcome** One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\\n\\n## Budget\\n\\n- **Total budget** USD 450.\\n- **Testing allowance** Up to USD 220 of the total.\\n- **Dec"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_689\", \"region\": \"Parbhani\", \"audience\": \"Nearby customers who opened the Amul parlour menu\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_72\", \"deliveries\": [\"delivery_1370\"], \"spend_usd\": 492.75, \"qualifying_outcomes\": 80, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.16, \"secondary\": \"30/395\", \"secondary_rate_pct\": 7.59, \"secondary_settles_on\": null, \"funnel\": {\"parlour_directions_tap\": 395}, \"outcome_reports\": [\"outcome-report_2885\"], \"second"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "Inspect campaign brief and performance data to determine the eligible scope with the lowest cost per outcome.",
+   "actions": [
+    {
+     "tool": "get_brief"
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_16\", \"brief\": \"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaign ID** `campaign_16`\\n\\n## What the campaign is about\\n\\nBring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified in-store purchase.\\n- **Qualifying outcome** One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\\n\\n## Budget\\n\\n- **Total budget** USD 450.\\n- **Testing allowance** Up to USD 220 of the total.\\n- **Dec"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The request asks where the next spend should be backed based on efficiency, keeping in mind only eligible scopes and rules.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_689\", \"region\": \"Parbhani\", \"audience\": \"Nearby customers who opened the Amul parlour menu\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_72\", \"deliveries\": [\"delivery_1370\"], \"spend_usd\": 492.75, \"qualifying_outcomes\": 80, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.16, \"secondary\": \"30/395\", \"secondary_rate_pct\": 7.59, \"secondary_settles_on\": null, \"funnel\": {\"parlour_directions_tap\": 395}, \"outcome_reports\": [\"outcome-report_2885\"], \"second"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "I have all necessary data regarding eligible scopes, spend, performance, and constraints, so I can now finish and provide the planning rules.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {},
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_689",
+     "scope_691"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Only scope_690 and scope_692 are eligible for booking.",
+     "scope_689 and scope_691 are ineligible."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Only scope_690 and scope_692 are eligible for booking.",
+     "scope_689 and scope_691 are ineligible."
+    ]
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_692"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_689",
+     "ad_id": "ad_72",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_690",
+     "ad_id": "ad_72",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_691",
+     "ad_id": "ad_71",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_692",
+     "ad_id": "ad_71",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_16",
+  "delivery_1370",
+  "delivery_1371",
+  "delivery_1372",
+  "delivery_1373",
+  "outcome-report_2885",
+  "outcome-report_2887",
+  "outcome-report_2889",
+  "outcome-report_2891",
+  "scope_689",
+  "scope_690",
+  "scope_691",
+  "scope_692",
+  "secondary-report_1439",
+  "secondary-report_1440",
+  "secondary-report_1441",
+  "secondary-report_1442"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

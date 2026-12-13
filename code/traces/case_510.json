@@ -1,0 +1,180 @@
+{
+ "case_id": "case_510",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_510",
+   "as_of": "2026-08-29",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_28\", \"brief\": \"# LinkedIn · Get B2B marketers to launch their first LinkedIn ad\\n\\n- **Campaign ID** `campaign_28`\\n\\n## What the campaign is about\\n\\nGet B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first campaign published.\\n- **Qualifying outcome** One first campaign per eligible organization reaches published status in the sandbox.\\n\\n## Budget\\n\\n- **Total budget** USD 510.\\n- **Testing allowance"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_590\", \"region\": \"Texas\", \"audience\": \"New advertiser teams who opened the setup checklist\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_131\", \"deliveries\": [\"delivery_1212\"], \"spend_usd\": 272.1, \"qualifying_outcomes\": 60, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.54, \"secondary\": \"11/100\", \"secondary_rate_pct\": 11.0, \"secondary_settles_on\": null, \"funnel\": {\"sandbox_campaign_draft_created\": 154}, \"outcome_reports\": [\"outcome-report_253"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 6,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 7,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 8,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_590"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_590",
+     "ad_id": "ad_131",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 11.00% fails <= 10%"
+     ],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_590",
+     "ad_id": "ad_132",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_591",
+     "ad_id": "ad_131",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 10,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_28",
+  "delivery_1212",
+  "delivery_1213",
+  "delivery_1214",
+  "outcome-report_2536",
+  "outcome-report_2538",
+  "outcome-report_2540",
+  "scope_590",
+  "scope_591",
+  "secondary-report_1281",
+  "secondary-report_1282",
+  "secondary-report_1283"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,231 @@
+{
+ "case_id": "case_607",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2356",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_607",
+   "as_of": "2026-11-08",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_08\", \"brief\": \"# Apple · Get more shoppers to price a phone trade-in\\n\\n- **Campaign ID** `campaign_08`\\n\\n## What the campaign is about\\n\\nEncourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed eligible trade-in estimate.\\n- **Qualifying outcome** Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.\\n\\n## Budget\\n\\n- **Total budget** USD 780.\\n- **Te"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1366\", \"region\": \"California\", \"audience\": \"iPhone shoppers comparing trade-in values for an upgrade\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_37\", \"deliveries\": [\"delivery_2356\"], \"spend_usd\": 852.94, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": [], \"notes\": []}, {"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to determine if delivery_2356 is a usable benchmark by checking its goal, audience, outcome definition, and measurement window against the client's request.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2356"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2356"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2356\", \"scope_id\": \"scope_1366\", \"delivery_date\": \"2026-10-07\", \"impressions\": 99495, \"clicks\": 2189, \"interactions\": 3454, \"video_starts\": null, \"spend_usd\": 852.94, \"ad_id\": \"ad_37\"}, \"ad_source\": \"campaign\", \"brand\": \"Apple\", \"ad_copy\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\", \"scope\": {\"scope_id\": \"scope_1366\", \"case_id\": \"case_607\", \"region\": \"California\", \"audience\": \"iPhone shoppers comparing trade-in values for an upgrade\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"eligible\": 0}, \"cl"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2356"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2356\", \"scope_id\": \"scope_1366\", \"delivery_date\": \"2026-10-07\", \"impressions\": 99495, \"clicks\": 2189, \"interactions\": 3454, \"video_starts\": null, \"spend_usd\": 852.94, \"ad_id\": \"ad_37\"}, \"ad_source\": \"campaign\", \"brand\": \"Apple\", \"ad_copy\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\", \"scope\": {\"scope_id\": \"scope_1366\", \"case_id\": \"case_607\", \"region\": \"California\", \"audience\": \"iPhone shoppers comparing trade-in values for an upgrade\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"eligible\": 0}, \"cl"
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2356",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_37",
+     "scope": {
+      "scope_id": "scope_1367"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1366",
+     "ad_id": "ad_37",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1367",
+     "ad_id": "ad_37",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1367",
+     "ad_id": "ad_38",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1368",
+     "ad_id": "ad_38",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_37"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_08",
+  "delivery_2353",
+  "delivery_2354",
+  "delivery_2355",
+  "delivery_2356",
+  "outcome-report_4941",
+  "outcome-report_4943",
+  "outcome-report_4945",
+  "scope_1366",
+  "scope_1367",
+  "scope_1368",
+  "secondary-report_2365",
+  "secondary-report_2366",
+  "secondary-report_2367"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

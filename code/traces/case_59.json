@@ -1,0 +1,275 @@
+{
+ "case_id": "case_59",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {
+   "ad_101": 9.2,
+   "ad_102": 6.3
+  },
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.55,
+  "single_block": true,
+  "block_prices": {
+   "scope_340|ad_101": 135.0,
+   "scope_340|ad_102": 135.0
+  },
+  "projection_rounding": true,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": true,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Signed account finance terms are in force via ad-limit_737 and ad-limit_739.",
+   "Secondary cancellation rates for both ad_101 (6.19%) and ad_102 (5.88%) are below the 8% limit.",
+   "Ad 101 projected outcomes: floor(135 * (160 / 1024.2)) = 21. Net value: 21 * (9.20 - 0.55) - 135 = 181.65 - 135 = 46.65.",
+   "Ad 102 projected outcomes: floor(135 * (220 / 1024.2)) = 28. Net value: 28 * (6.30 - 0.55) - 135 = 161.00 - 135 = 26.00.",
+   "Both options offer positive net value, with ad_101 being the better economic booking."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_59",
+   "as_of": "2026-07-24",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_22\", \"brief\": \"# CHAGEE · Sell the new tiramisu teas\\n\\n- **Campaign ID** `campaign_22`\\n\\n## What the campaign is about\\n\\nSell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled featured-drink order.\\n- **Qualifying outcome** One fulfilled paid order for either featured drink, deduplicated by order ID.\\n\\n## Budget\\n\\n- **Total budget** USD 480.\\n- **Testing allowance** Up "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_340\", \"region\": \"Los Angeles\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_102\", \"deliveries\": [\"delivery_831\"], \"spend_usd\": 1024.2, \"qualifying_outcomes\": 220, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.66, \"secondary\": \"47/799\", \"secondary_rate_pct\": 5.88, \"secondary_settles_on\": null, \"funnel\": {\"featured_drink_order_placed\": 799}, \"outcome_reports\": [\"outcome"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have all the necessary information and rules from the evidence overview to compute the projections and net values for the two fixed booking options.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": true,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_101": 9.2,
+     "ad_102": 6.3
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_341"
+    ],
+    "fixed_options": [
+     {
+      "name": "ad_101_reservation",
+      "items": [
+       {
+        "ad_id": "ad_101",
+        "scope_id": "scope_340",
+        "usd": 135.0
+       }
+      ],
+      "projected_outcomes": 21,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     },
+     {
+      "name": "ad_102_reservation",
+      "items": [
+       {
+        "ad_id": "ad_102",
+        "scope_id": "scope_340",
+        "usd": 135.0
+       }
+      ],
+      "projected_outcomes": 28,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "option_conflicts": [
+     [
+      "ad_101_reservation",
+      "ad_102_reservation"
+     ]
+    ],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Signed account finance terms are in force via ad-limit_737 and ad-limit_739.",
+     "Secondary cancellation rates for both ad_101 (6.19%) and ad_102 (5.88%) are below the 8% limit.",
+     "Ad 101 projected outcomes: floor(135 * (160 / 1024.2)) = 21. Net value: 21 * (9.20 - 0.55) - 135 = 181.65 - 135 = 46.65.",
+     "Ad 102 projected outcomes: floor(135 * (220 / 1024.2)) = 28. Net value: 28 * (6.30 - 0.55) - 135 = 161.00 - 135 = 26.00.",
+     "Both options offer positive net value, with ad_101 being the better economic booking."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {
+     "ad_101": 9.2,
+     "ad_102": 6.3
+    },
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.55,
+    "single_block": true,
+    "block_prices": {
+     "scope_340|ad_101": 135.0,
+     "scope_340|ad_102": 135.0
+    },
+    "projection_rounding": true,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": true,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Signed account finance terms are in force via ad-limit_737 and ad-limit_739.",
+     "Secondary cancellation rates for both ad_101 (6.19%) and ad_102 (5.88%) are below the 8% limit.",
+     "Ad 101 projected outcomes: floor(135 * (160 / 1024.2)) = 21. Net value: 21 * (9.20 - 0.55) - 135 = 181.65 - 135 = 46.65.",
+     "Ad 102 projected outcomes: floor(135 * (220 / 1024.2)) = 28. Net value: 28 * (6.30 - 0.55) - 135 = 161.00 - 135 = 26.00.",
+     "Both options offer positive net value, with ad_101 being the better economic booking."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "single_block",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_340"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_340",
+     "ad_id": "ad_102",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_340",
+     "ad_id": "ad_101",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_341",
+     "ad_id": "ad_102",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "no signed block quote for this ad and scope"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer_check",
+   "problems": [
+    "first sentence recommends ['ad_102'] which the plan does not fund"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 9,
+   "kind": "writer_check",
+   "problems": [
+    "first sentence recommends ['ad_102'] which the plan does not fund"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_22",
+  "delivery_831",
+  "delivery_832",
+  "delivery_833",
+  "outcome-report_1666",
+  "outcome-report_1668",
+  "outcome-report_1671",
+  "scope_340",
+  "scope_341",
+  "secondary-report_900",
+  "secondary-report_901",
+  "secondary-report_902"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

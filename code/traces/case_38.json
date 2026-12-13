@@ -1,0 +1,299 @@
+{
+ "case_id": "case_38",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_38",
+   "as_of": "2026-12-20",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_15\", \"brief\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified multipack order.\\n- **Qualifying outcome** Count a paid, fulfilled order for the featured pack once.\\n\\n## Budget\\n\\n- **Total budget** USD 720.\\n- **Testing allowance** Up to USD 360 of the total.\\n- **Decision deadlin"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_329\", \"region\": \"Greater London\", \"audience\": \"Shoppers adding drinks to a festive grocery order\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_67\", \"deliveries\": [\"delivery_814\"], \"spend_usd\": 1007.36, \"qualifying_outcomes\": 384, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 2.62, \"secondary\": \"82/1025\", \"secondary_rate_pct\": 8.0, \"secondary_settles_on\": null, \"funnel\": {\"retailer_order_started\": 1046}, \"outcome_reports\": [\"outcome-report_1628\"]"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to read the full brief to understand the binding rules, creative requirements, and any limit notes before deciding.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_329"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_15\", \"brief\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified multipack order.\\n- **Qualifying outcome** Count a paid, fulfilled order for the featured pack once.\\n\\n## Budget\\n\\n- **Total budget** USD 720.\\n- **Testing allowance** Up to USD 360 of the total.\\n- **Decision deadlin"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_329"
+   },
+   "result_summary": "{\"scope_id\": \"scope_329\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "The request asks which creative earns the next $145 with a stock-related cancellation rate cap of 8%; I need to check the limits for the eligible scope and inspect the creatives to confirm they meet any requirements.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_330"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_67",
+      "question": "Does this creative show the featured Red Bull multipack and reference a participating retailer?",
+      "delivery_id": "delivery_814"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_68",
+      "question": "Does this creative show the featured Red Bull multipack and reference a participating retailer?",
+      "delivery_id": "delivery_815"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_330"
+   },
+   "result_summary": "{\"scope_id\": \"scope_330\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67",
+    "question": "Does this creative show the featured Red Bull multipack and reference a participating retailer?",
+    "delivery_id": "delivery_814"
+   },
+   "result_summary": "{\"ad_id\": \"ad_67\", \"question\": \"Does this creative show the featured Red Bull multipack and reference a participating retailer?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_814\", \"media\": [\"festive-plans-1-1141689365129194.mp4\"], \"copy\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68",
+    "question": "Does this creative show the featured Red Bull multipack and reference a participating retailer?",
+    "delivery_id": "delivery_815"
+   },
+   "result_summary": "{\"ad_id\": \"ad_68\", \"question\": \"Does this creative show the featured Red Bull multipack and reference a participating retailer?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_815\", \"media\": [\"festive-plans-2-4732549503647523.mp4\"], \"copy\": \"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 11,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 12,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 13,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 14,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_329"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_329",
+     "ad_id": "ad_67",
+     "fundable": true,
+     "reasons": [],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_329",
+     "ad_id": "ad_68",
+     "fundable": true,
+     "reasons": [],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_330",
+     "ad_id": "ad_67",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 9
+  }
+ ],
+ "viewed_sources": [
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "delivery_814",
+  "delivery_815",
+  "delivery_816",
+  "outcome-report_1628",
+  "outcome-report_1630",
+  "outcome-report_1632",
+  "scope_329",
+  "scope_330",
+  "secondary-report_883",
+  "secondary-report_884",
+  "secondary-report_885"
+ ],
+ "creative_checks": {
+  "ad_67": {
+   "ad_id": "ad_67",
+   "question": "Does this creative show the featured Red Bull multipack and reference a participating retailer?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_814",
+   "media": [
+    "festive-plans-1-1141689365129194.mp4"
+   ],
+   "copy": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+   "cta": "Learn more"
+  },
+  "ad_68": {
+   "ad_id": "ad_68",
+   "question": "Does this creative show the featured Red Bull multipack and reference a participating retailer?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_815",
+   "media": [
+    "festive-plans-2-4732549503647523.mp4"
+   ],
+   "copy": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
+   "cta": "Learn more"
+  }
+ },
+ "contract_check": []
+}

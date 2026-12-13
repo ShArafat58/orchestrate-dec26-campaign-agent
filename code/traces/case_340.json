@@ -1,0 +1,245 @@
+{
+ "case_id": "case_340",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Only scope_854 is eligible for spend.",
+   "Ad 113 is the most efficient in scope_854 with a cost per outcome of 5.94 and a secondary failure rate of 6.45%, which is below the 10% limit."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_340",
+   "as_of": "2026-02-07",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_24\", \"brief\": \"# Lovable · Get first-time builders to publish a working project\\n\\n- **Campaign ID** `campaign_24`\\n\\n## What the campaign is about\\n\\nHelp first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first published project.\\n- **Qualifying outcome** One first project published per builder, with the published URL and prescribed workflow verified.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to USD "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_854\", \"region\": \"Northeast\", \"audience\": \"First-time Lovable users checking whether their starter project works\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 145.0, \"ad_id\": \"ad_113\", \"deliveries\": [\"delivery_1621\"], \"spend_usd\": 902.96, \"qualifying_outcomes\": 152, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.94, \"secondary\": \"32/496\", \"secondary_rate_pct\": 6.45, \"secondary_settles_on\": null, \"funnel\": {\"starter_project_created\": 496}, \"outcome_reports\": [\"outcom"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have analyzed the performance data for the eligible scope (scope_854) and identified the most efficient ad based on cost per outcome and secondary metric compliance.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_113"
+    ],
+    "value_per_outcome": {
+     "ad_113": 5.94,
+     "ad_114": 10.26
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_855",
+     "scope_856"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Only scope_854 is eligible for spend.",
+     "Ad 113 is the most efficient in scope_854 with a cost per outcome of 5.94 and a secondary failure rate of 6.45%, which is below the 10% limit."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Only scope_854 is eligible for spend.",
+     "Ad 113 is the most efficient in scope_854 with a cost per outcome of 5.94 and a secondary failure rate of 6.45%, which is below the 10% limit."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_854"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_854",
+     "ad_id": "ad_113",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_854",
+     "ad_id": "ad_114",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_855",
+     "ad_id": "ad_113",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_855",
+     "ad_id": "ad_114",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_856",
+     "ad_id": "ad_113",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_856",
+     "ad_id": "ad_114",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 17
+  }
+ ],
+ "viewed_sources": [
+  "campaign_24",
+  "delivery_1621",
+  "delivery_1622",
+  "delivery_1623",
+  "delivery_1624",
+  "delivery_1625",
+  "delivery_1626",
+  "outcome-report_3410",
+  "outcome-report_3412",
+  "outcome-report_3414",
+  "outcome-report_3416",
+  "outcome-report_3418",
+  "outcome-report_3420",
+  "scope_854",
+  "scope_855",
+  "scope_856",
+  "secondary-report_1690",
+  "secondary-report_1691",
+  "secondary-report_1692",
+  "secondary-report_1693",
+  "secondary-report_1694",
+  "secondary-report_1695"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

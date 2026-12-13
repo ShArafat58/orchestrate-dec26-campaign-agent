@@ -1,0 +1,238 @@
+{
+ "case_id": "case_251",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The A/B test ab-test_251 confirms ad_183 is the superior creative for the Northeast region.",
+   "Ad_183 already contains the proposed creative edit.",
+   "Scope_236 is ineligible for booking."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_251",
+   "as_of": "2026-05-08",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_27\", \"brief\": \"# Hershey’s · Sell the new HERSHEY’S Creme Bars\\n\\n- **Campaign ID** `campaign_27`\\n\\n## What the campaign is about\\n\\nSell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained order containing a Creme Bar.\\n- **Qualifying outcome** Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\\n\\n## Budget\\n\\n- **Total budget** USD 620.\\n- **Testing "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_235\", \"region\": \"Northeast\", \"audience\": \"Shoppers looking for Creme Bars at participating retailers\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_127\", \"deliveries\": [\"delivery_687\"], \"spend_usd\": 596.4, \"qualifying_outcomes\": 98, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.09, \"secondary\": \"40/455\", \"secondary_rate_pct\": 8.79, \"secondary_settles_on\": null, \"funnel\": {\"featured_bar_order_placed\": 489}, \"outcome_reports\": [\"outcome-report_143"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to retrieve the A/B test results to determine if the creative edit is viable for the Northeast region based on the performance of retained orders with featured Creme Bars.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_251"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_251"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_251\", \"design\": {\"changed_element\": \"This is the Hershey’s control in Northeast. The caption opens with “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on Facebook feed in Northeast on 2026-04-22.\", \"reported_on\": \"2026-05-01\"}, "
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The A/B test results confirm that ad_183 (Arm B) outperformed ad_127 (Arm A) in both cost per outcome and secondary metric, and the creative edit is already reflected in ad_183, which is eligible for the Northeast scope.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_183"
+    ],
+    "value_per_outcome": {
+     "ad_183": 3.7
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_236"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "The A/B test ab-test_251 confirms ad_183 is the superior creative for the Northeast region.",
+     "Ad_183 already contains the proposed creative edit.",
+     "Scope_236 is ineligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The A/B test ab-test_251 confirms ad_183 is the superior creative for the Northeast region.",
+     "Ad_183 already contains the proposed creative edit.",
+     "Scope_236 is ineligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_183",
+     "scope": {
+      "scope_id": "scope_235"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_235",
+     "ad_id": "ad_127",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_235",
+     "ad_id": "ad_183",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_236",
+     "ad_id": "ad_128",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "guardrail",
+   "rule": "request asks for a test but the writer proposed none; added the standard design"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_251",
+  "campaign_27",
+  "delivery_687",
+  "delivery_688",
+  "delivery_689",
+  "outcome-report_1430",
+  "outcome-report_1432",
+  "outcome-report_1434",
+  "scope_235",
+  "scope_236",
+  "secondary-report_784",
+  "secondary-report_785",
+  "secondary-report_786"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

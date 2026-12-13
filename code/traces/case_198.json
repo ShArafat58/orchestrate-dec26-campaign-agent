@@ -1,0 +1,248 @@
+{
+ "case_id": "case_198",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2082",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "delivery_2082 is not a valid benchmark as it measures landing sessions, not fulfilled grocery orders.",
+   "Only scope_1167 is eligible for booking.",
+   "ad_81 meets the secondary metric requirement (6.25% <= 10%), while ad_82 also meets it (7.94% <= 10%)."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_198",
+   "as_of": "2026-07-05",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_18\", \"brief\": \"# Amazon · Win the first Amazon Grocery basket\\n\\n- **Campaign ID** `campaign_18`\\n\\n## What the campaign is about\\n\\nGet shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first grocery order.\\n- **Qualifying outcome** One paid, fulfilled first grocery order per eligible customer.\\n\\n## Budget\\n\\n- **Total budget** USD 640.\\n- **Testing allowance** Up to USD 320 of the total.\\n- **Decision deadline*"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1166\", \"region\": \"Atlanta\", \"audience\": \"First-time shoppers pricing their weekly grocery basket\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_81\", \"deliveries\": [\"delivery_2082\"], \"spend_usd\": 1185.9, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": [], \"notes\": []}, {\"sco"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will inspect the reference delivery to determine if it is a valid benchmark for the client's goal and audience.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2082"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2082"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2082\", \"scope_id\": \"scope_1166\", \"delivery_date\": \"2026-06-03\", \"impressions\": 105795, \"clicks\": 2880, \"interactions\": 5325, \"video_starts\": 30495, \"spend_usd\": 1185.9, \"ad_id\": \"ad_81\"}, \"ad_source\": \"campaign\", \"brand\": \"Amazon\", \"ad_copy\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"scope\": {\"scope_id\": \"scope_1166\", \"case_id\": \"case_198\", \"region\": \"Atlanta\", \"audience\": \"First-time shoppers pricing their weekly grocery basket\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"i"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The reference delivery (delivery_2082) is not a usable benchmark because it measures 'landing_engaged_session' rather than the client's required 'fulfilled_eligible_first_grocery_order' outcome, and the report is marked as a dashboard export.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_81",
+     "ad_82"
+    ],
+    "value_per_outcome": {
+     "ad_81": 3.99,
+     "ad_82": 4.92
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1166",
+     "scope_1168"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "delivery_2082 is not a valid benchmark as it measures landing sessions, not fulfilled grocery orders.",
+     "Only scope_1167 is eligible for booking.",
+     "ad_81 meets the secondary metric requirement (6.25% <= 10%), while ad_82 also meets it (7.94% <= 10%)."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2082",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "delivery_2082 is not a valid benchmark as it measures landing sessions, not fulfilled grocery orders.",
+     "Only scope_1167 is eligible for booking.",
+     "ad_81 meets the secondary metric requirement (6.25% <= 10%), while ad_82 also meets it (7.94% <= 10%)."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1167"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1166",
+     "ad_id": "ad_81",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1167",
+     "ad_id": "ad_81",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1167",
+     "ad_id": "ad_82",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1168",
+     "ad_id": "ad_82",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_18",
+  "delivery_2079",
+  "delivery_2080",
+  "delivery_2081",
+  "delivery_2082",
+  "outcome-report_4368",
+  "outcome-report_4370",
+  "outcome-report_4372",
+  "scope_1166",
+  "scope_1167",
+  "scope_1168",
+  "secondary-report_2131",
+  "secondary-report_2132",
+  "secondary-report_2133"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

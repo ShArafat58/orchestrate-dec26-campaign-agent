@@ -1,0 +1,238 @@
+{
+ "case_id": "case_491",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_491",
+   "as_of": "2026-08-28",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_28\", \"brief\": \"# LinkedIn · Get B2B marketers to launch their first LinkedIn ad\\n\\n- **Campaign ID** `campaign_28`\\n\\n## What the campaign is about\\n\\nGet B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first campaign published.\\n- **Qualifying outcome** One first campaign per eligible organization reaches published status in the sandbox.\\n\\n## Budget\\n\\n- **Total budget** USD 510.\\n- **Testing allowance"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_963\", \"region\": \"Texas\", \"audience\": \"Marketing leads who have yet to publish their first sandbox ad\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_131\", \"deliveries\": [\"delivery_1781\"], \"spend_usd\": 648.76, \"qualifying_outcomes\": 154, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.21, \"secondary\": \"14/287\", \"secondary_rate_pct\": 4.88, \"secondary_settles_on\": null, \"funnel\": {\"sandbox_campaign_draft_created\": 287}, \"outcome_reports\": [\"outcome-re"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will check for any active limit notes for the only eligible scope, scope_964, to ensure there are no additional constraints before finalizing the recommendation.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_964"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_964"
+   },
+   "result_summary": "{\"scope_id\": \"scope_964\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_964"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_963",
+     "ad_id": "ad_131",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_963",
+     "ad_id": "ad_132",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_964",
+     "ad_id": "ad_131",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_964",
+     "ad_id": "ad_132",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_965",
+     "ad_id": "ad_131",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_965",
+     "ad_id": "ad_132",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_28",
+  "delivery_1781",
+  "delivery_1782",
+  "delivery_1783",
+  "delivery_1784",
+  "delivery_1785",
+  "delivery_1786",
+  "outcome-report_3742",
+  "outcome-report_3744",
+  "outcome-report_3746",
+  "outcome-report_3748",
+  "outcome-report_3750",
+  "outcome-report_3752",
+  "scope_963",
+  "scope_964",
+  "scope_965",
+  "secondary-report_1850",
+  "secondary-report_1851",
+  "secondary-report_1852",
+  "secondary-report_1853",
+  "secondary-report_1854",
+  "secondary-report_1855"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

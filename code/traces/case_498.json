@@ -1,0 +1,227 @@
+{
+ "case_id": "case_498",
+ "constraints": {
+  "min_outcomes": 11,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_498",
+   "as_of": "2026-12-16",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_15\", \"brief\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified multipack order.\\n- **Qualifying outcome** Count a paid, fulfilled order for the featured pack once.\\n\\n## Budget\\n\\n- **Total budget** USD 720.\\n- **Testing allowance** Up to USD 360 of the total.\\n- **Decision deadlin"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_583\", \"region\": \"Greater London\", \"audience\": \"Holiday hosts checking Red Bull multipack availability\", \"channel\": \"facebook_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 145.0, \"ad_id\": \"ad_67\", \"deliveries\": [\"delivery_1201\"], \"spend_usd\": 111.76, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"5/80\", \"secondary_rate_pct\": 6.25, \"secondary_settles_on\": null, \"funnel\": {\"retailer_order_started\": 80}, \"outcome_reports\": [\"outcome-report_2514"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify the campaign details and the current performance of the ads in scope_583 to determine if the budget can be committed.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    },
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_583"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_15\", \"brief\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified multipack order.\\n- **Qualifying outcome** Count a paid, fulfilled order for the featured pack once.\\n\\n## Budget\\n\\n- **Total budget** USD 720.\\n- **Testing allowance** Up to USD 360 of the total.\\n- **Decision deadlin"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_583"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_583\", \"region\": \"Greater London\", \"audience\": \"Holiday hosts checking Red Bull multipack availability\", \"channel\": \"facebook_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 145.0, \"ad_id\": \"ad_67\", \"deliveries\": [\"delivery_1201\"], \"spend_usd\": 111.76, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"5/80\", \"secondary_rate_pct\": 6.25, \"secondary_settles_on\": null, \"funnel\": {\"retailer_order_started\": 80}, \"outcome_reports\": [\"outcome-report_2514"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I need to check the limits for scope_583 to understand the current spend ceiling for ad_68 and any other constraints.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_583"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_583"
+   },
+   "result_summary": "{\"scope_id\": \"scope_583\", \"in_force_by_ad\": {\"ad_68\": \"ad-limit_115\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_115\", \"ad_id\": \"ad_68\", \"max_spend_usd\": 72.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-15\", \"reason\": \"Current approved ceiling for this delivery line.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 10,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": 11,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_583"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73,
+   "verdicts": [
+    {
+     "scope_id": "scope_583",
+     "ad_id": "ad_67",
+     "fundable": false,
+     "reasons": [
+      "qualifying outcome is pending at the cutoff",
+      "fewer than 11 confirmed outcomes"
+     ],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_583",
+     "ad_id": "ad_68",
+     "fundable": true,
+     "reasons": [],
+     "cap": 72.0
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 9
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_115",
+  "campaign_15",
+  "delivery_1201",
+  "delivery_1202",
+  "outcome-report_2513",
+  "outcome-report_2514",
+  "scope_583",
+  "secondary-report_1270",
+  "secondary-report_1271"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

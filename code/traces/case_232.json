@@ -1,0 +1,212 @@
+{
+ "case_id": "case_232",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": "ad_102",
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_102 outcomes in scope_440 are pending, so the condition for a follow-up test is not met.",
+   "ad_101 has a signed limit of 67.0 USD in scope_440.",
+   "Only scope_440 is eligible for booking."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_232",
+   "as_of": "2026-07-22",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_22\", \"brief\": \"# CHAGEE · Sell the new tiramisu teas\\n\\n- **Campaign ID** `campaign_22`\\n\\n## What the campaign is about\\n\\nSell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled featured-drink order.\\n- **Qualifying outcome** One fulfilled paid order for either featured drink, deduplicated by order ID.\\n\\n## Budget\\n\\n- **Total budget** USD 480.\\n- **Testing allowance** Up "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_440\", \"region\": \"Los Angeles\", \"audience\": \"Nearby tea shoppers who checked the pickup menu\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_102\", \"deliveries\": [\"delivery_983\"], \"spend_usd\": 404.64, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"11/198\", \"secondary_rate_pct\": 5.56, \"secondary_settles_on\": null, \"funnel\": {\"featured_drink_order_placed\": 198}, \"outcome_reports\": [\"outcome-report_2018\"], "
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "The qualifying outcomes for ad_102 in the current cohort (scope_440) are pending, so I cannot confirm a settled count of zero to trigger a follow-up test, and I must evaluate the remaining budget for the eligible scope.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_101",
+     "ad_102"
+    ],
+    "value_per_outcome": {
+     "ad_101": 10.01
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_441"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_102 outcomes in scope_440 are pending, so the condition for a follow-up test is not met.",
+     "ad_101 has a signed limit of 67.0 USD in scope_440.",
+     "Only scope_440 is eligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": "ad_102",
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_102 outcomes in scope_440 are pending, so the condition for a follow-up test is not met.",
+     "ad_101 has a signed limit of 67.0 USD in scope_440.",
+     "Only scope_440 is eligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_440"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68,
+   "verdicts": [
+    {
+     "scope_id": "scope_440",
+     "ad_id": "ad_102",
+     "fundable": false,
+     "reasons": [
+      "qualifying outcome is pending at the cutoff"
+     ],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_440",
+     "ad_id": "ad_101",
+     "fundable": true,
+     "reasons": [],
+     "cap": 67.0
+    },
+    {
+     "scope_id": "scope_441",
+     "ad_id": "ad_102",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_22",
+  "delivery_983",
+  "delivery_984",
+  "delivery_985",
+  "outcome-report_2017",
+  "outcome-report_2018",
+  "outcome-report_2021",
+  "scope_440",
+  "scope_441",
+  "secondary-report_1052",
+  "secondary-report_1053",
+  "secondary-report_1054"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

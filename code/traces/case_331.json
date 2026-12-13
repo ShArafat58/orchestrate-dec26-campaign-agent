@@ -1,0 +1,246 @@
+{
+ "case_id": "case_331",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2187",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": true,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Meesho delivery_2187 is not a valid benchmark as its outcome definition (outbound clicks) does not match the client's 'first_paid_delivered_eligible_app_order' requirement.",
+   "No peer ads were found to provide creative inspiration.",
+   "Only scope_1243 is eligible for booking."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_331",
+   "as_of": "2026-11-21",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_19\", \"brief\": \"# Flipkart · Turn a Flipkart app visit into a first order\\n\\n- **Campaign ID** `campaign_19`\\n\\n## What the campaign is about\\n\\nGet eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed first app order.\\n- **Qualifying outcome** The first paid, delivered eligible app order after an attributed ad click.\\n\\n## Budget\\n\\n- **Total budget** USD 670.\\n- **Testing allowance** Up to USD 330 of t"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1243\", \"region\": \"Hyderabad\", \"audience\": \"First-time app shoppers browsing clothes with the welcome offer\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_85\", \"deliveries\": [\"delivery_2184\"], \"spend_usd\": 778.61, \"qualifying_outcomes\": 147, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.3, \"secondary\": \"14/224\", \"secondary_rate_pct\": 6.25, \"secondary_settles_on\": null, \"funnel\": {\"first_app_order_started\": 224}, \"outcome_reports\": [\"outcome-report_"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to fetch the reference delivery to evaluate its suitability as a benchmark and retrieve peer ads to identify creative inspiration.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2187"
+     }
+    },
+    {
+     "tool": "get_peer_ads",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2187"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2187\", \"scope_id\": \"scope_1242\", \"delivery_date\": \"2026-11-10\", \"impressions\": 84552, \"clicks\": 2248, \"interactions\": 2696, \"video_starts\": null, \"spend_usd\": 438.52, \"ad_id\": \"ad_91\"}, \"ad_source\": \"peer\", \"brand\": \"Meesho\", \"ad_copy\": \"Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\", \"scope\": {\"scope_id\": \"scope_1242\", \"case_id\": null, \"region\": \"Hyderabad\", \"audience\": \"First-time app shoppers browsing clothes with the welcome offer\", \"channel\": \"facebook_feed\", \"devi"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_peer_ads",
+   "args": {},
+   "result_summary": "{\"peer_ads\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I have evaluated the reference delivery and determined it is not a fair benchmark because it measures outbound clicks rather than the client's specific 'first_paid_delivered_eligible_app_order' outcome definition, and I have confirmed no peer ads are available to provide creative inspiration.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_85",
+     "ad_86"
+    ],
+    "value_per_outcome": {
+     "ad_85": 5.3,
+     "ad_86": 6.54
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1244"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Meesho delivery_2187 is not a valid benchmark as its outcome definition (outbound clicks) does not match the client's 'first_paid_delivered_eligible_app_order' requirement.",
+     "No peer ads were found to provide creative inspiration.",
+     "Only scope_1243 is eligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2187",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": true,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Meesho delivery_2187 is not a valid benchmark as its outcome definition (outbound clicks) does not match the client's 'first_paid_delivered_eligible_app_order' requirement.",
+     "No peer ads were found to provide creative inspiration.",
+     "Only scope_1243 is eligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1243"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1243",
+     "ad_id": "ad_85",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1243",
+     "ad_id": "ad_86",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1244",
+     "ad_id": "ad_86",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_19",
+  "delivery_2184",
+  "delivery_2185",
+  "delivery_2186",
+  "delivery_2187",
+  "outcome-report_4588",
+  "outcome-report_4590",
+  "outcome-report_4592",
+  "scope_1243",
+  "scope_1244",
+  "secondary-report_2221",
+  "secondary-report_2222",
+  "secondary-report_2223"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

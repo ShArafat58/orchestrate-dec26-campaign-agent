@@ -1,0 +1,241 @@
+{
+ "case_id": "case_77",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_77",
+   "as_of": "2026-08-22",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_10\", \"brief\": \"# NVIDIA · Get infrastructure teams to download the AI factory guide\\n\\n- **Campaign ID** `campaign_10`\\n\\n## What the campaign is about\\n\\nGet infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per unique confirmed AI factory guide download.\\n- **Qualifying outcome** Count the first confirmed delivery of the assigned guide after an eligible attributed click.\\n\\n## Budget\\n\\n- *"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_167\", \"region\": \"Northeast\", \"audience\": \"Infrastructure leads planning their first AI factory build\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_46\", \"deliveries\": [\"delivery_584\"], \"spend_usd\": 720.12, \"qualifying_outcomes\": 78, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 9.23, \"secondary\": \"36/504\", \"secondary_rate_pct\": 7.14, \"secondary_settles_on\": null, \"funnel\": {\"guide_form_submitted\": 561}, \"outcome_reports\": [\"outcome-report_1224\"], "
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will get the brief to understand campaign details and the ads to inspect their creative elements.",
+   "actions": [
+    {
+     "tool": "get_brief()"
+    },
+    {
+     "tool": "get_ad(ad_id=\"ad_46\")"
+    },
+    {
+     "tool": "get_ad(ad_id=\"ad_158\")"
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "model_turn",
+   "thought": "I will inspect the creative for ad_158 and ad_46 to see what the single creative edit was and whether it matches any placement or creative requirement.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_158",
+      "question": "Does this ad feature the updated copy starting with 'Start here if you are planning AI factory infrastructure'?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_158",
+    "question": "Does this ad feature the updated copy starting with 'Start here if you are planning AI factory infrastructure'?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_158\", \"question\": \"Does this ad feature the updated copy starting with 'Start here if you are planning AI factory infrastructure'?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"ai-factory-build-1713723466935127.jpg\"], \"copy\": \"Start here if you are planning AI factory infrastructure.\\nPlanning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\", \"cta\": \"See Details\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_77"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_77\", \"design\": {\"changed_element\": \"This is the NVIDIA control in Northeast. The caption opens with “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure…” The button reads “Learn more”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn more” to “See Details”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The NVIDIA control ran on Facebook feed in Northeast on "
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_158",
+     "scope": {
+      "scope_id": "scope_167"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_167",
+     "ad_id": "ad_46",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_167",
+     "ad_id": "ad_158",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_168",
+     "ad_id": "ad_47",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_77",
+  "ad_158",
+  "campaign_10",
+  "delivery_584",
+  "delivery_585",
+  "delivery_586",
+  "outcome-report_1224",
+  "outcome-report_1226",
+  "outcome-report_1228",
+  "scope_167",
+  "scope_168",
+  "secondary-report_675",
+  "secondary-report_676",
+  "secondary-report_677"
+ ],
+ "creative_checks": {
+  "ad_158": {
+   "ad_id": "ad_158",
+   "question": "Does this ad feature the updated copy starting with 'Start here if you are planning AI factory infrastructure'?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "ai-factory-build-1713723466935127.jpg"
+   ],
+   "copy": "Start here if you are planning AI factory infrastructure.\nPlanning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+   "cta": "See Details"
+  }
+ },
+ "contract_check": []
+}

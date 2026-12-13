@@ -1,0 +1,267 @@
+{
+ "case_id": "case_107",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Scope 161 is in Texas and ineligible for this California buy.",
+   "Ad 156 delivered the better cost per outcome of 3.47 compared to ad 41's 7.28 in California (scope_160)."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_107",
+   "as_of": "2026-03-27",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_09\", \"brief\": \"# Samsung · Make the Galaxy switch feel easier\\n\\n- **Campaign ID** `campaign_09`\\n\\n## What the campaign is about\\n\\nIncrease Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Fold8 switcher order.\\n- **Qualifying outcome** Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_160\", \"region\": \"California\", \"audience\": \"People switching to Fold8 who want to keep their chats\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_41\", \"deliveries\": [\"delivery_573\"], \"spend_usd\": 582.48, \"qualifying_outcomes\": 80, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.28, \"secondary\": \"48/552\", \"secondary_rate_pct\": 8.7, \"secondary_settles_on\": null, \"funnel\": {\"featured_fold8_order_placed\": 562}, \"outcome_reports\": [\"outcome-report_1202\""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will get the brief and completed A/B test details to understand the comparison between ad versions.",
+   "actions": [
+    {
+     "tool": "get_brief"
+    },
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_107"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_09\", \"brief\": \"# Samsung · Make the Galaxy switch feel easier\\n\\n- **Campaign ID** `campaign_09`\\n\\n## What the campaign is about\\n\\nIncrease Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Fold8 switcher order.\\n- **Qualifying outcome** Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_107"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_107\", \"design\": {\"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"reported_on\": \"2026-03-27\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_573\", \"ad_id\": \"ad_41\", \"scope_id\": \"scope_160\", \"region\": \"California\", \"audience\": \"People switching to Fold8 who want to keep their chats\", \"scope_eligible\": 1, \"date\": "
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "Inspect the second delivery of arm_02 to fully verify the ab test data.",
+   "actions": [
+    {
+     "tool": "get_ad",
+     "args": {
+      "ad_id": "ad_156"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_ad",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result_summary": "{\"ad_id\": \"ad_156\", \"brand\": \"Samsung\", \"source\": \"campaign\", \"copy\": \"See what happens to your group chats when you switch to the Fold8.\\nCurious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\", \"cta\": \"Learn More\", \"media\": [\"fold8-keep-group-chats-1127073049896464.mp4\"]}"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "I have all the necessary performance data, scope rules, and A/B test details for case 107.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 10,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_156"
+    ],
+    "value_per_outcome": {
+     "ad_156": 3.47
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_161"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Scope 161 is in Texas and ineligible for this California buy.",
+     "Ad 156 delivered the better cost per outcome of 3.47 compared to ad 41's 7.28 in California (scope_160)."
+    ]
+   }
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Scope 161 is in Texas and ineligible for this California buy.",
+     "Ad 156 delivered the better cost per outcome of 3.47 compared to ad 41's 7.28 in California (scope_160)."
+    ]
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_156",
+     "scope": {
+      "scope_id": "scope_160"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_160",
+     "ad_id": "ad_41",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_160",
+     "ad_id": "ad_156",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_161",
+     "ad_id": "ad_42",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_107",
+  "ad_156",
+  "campaign_09",
+  "delivery_573",
+  "delivery_574",
+  "delivery_575",
+  "delivery_576",
+  "outcome-report_1202",
+  "outcome-report_1204",
+  "outcome-report_1206",
+  "outcome-report_1208",
+  "scope_160",
+  "scope_161",
+  "secondary-report_664",
+  "secondary-report_665",
+  "secondary-report_666",
+  "secondary-report_667"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

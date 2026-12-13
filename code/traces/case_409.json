@@ -1,0 +1,296 @@
+{
+ "case_id": "case_409",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_212"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_213": "Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+   "ad_212": "Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_409",
+   "as_of": "2026-01-29",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_01\", \"brief\": \"# IKEA · Get the free wall-anchoring kit\\n\\n- **Campaign ID** `campaign_01`\\n\\n## What the campaign is about\\n\\nEncourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per unique, eligible, confirmed kit request.\\n- **Qualifying outcome** The exercise’s fulfillment log confirms an eligible kit request. Count each request once.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allo"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1281\", \"region\": \"New York City\", \"audience\": \"Dresser owners checking whether their model qualifies\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_213\", \"deliveries\": [\"delivery_2238\"], \"spend_usd\": 689.43, \"qualifying_outcomes\": 49, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 14.07, \"secondary\": \"42/476\", \"secondary_rate_pct\": 8.82, \"secondary_settles_on\": null, \"funnel\": {\"kit_request_started\": 136}, \"outcome_reports\": [\"outcome-report_5260\""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify which ads satisfy the creative requirement of showing a tilted dresser and open drawers, and analyze the results of the existing A/B test to determine the next steps.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_213",
+      "delivery_id": "delivery_2238",
+      "question": "Does the image show the tilted dresser and open drawers?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_212",
+      "delivery_id": "delivery_2239",
+      "question": "Does the image show the tilted dresser and open drawers?"
+     }
+    },
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_409"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_213",
+    "delivery_id": "delivery_2238",
+    "question": "Does the image show the tilted dresser and open drawers?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_213\", \"question\": \"Does the image show the tilted dresser and open drawers?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2238\", \"media\": [\"free-kit-family-context-1336231831609815.jpg\"], \"copy\": \"Check your dresser model before you request IKEA’s free wall-anchoring kit.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_212",
+    "delivery_id": "delivery_2239",
+    "question": "Does the image show the tilted dresser and open drawers?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_212\", \"question\": \"Does the image show the tilted dresser and open drawers?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2239\", \"media\": [\"wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\"], \"copy\": \"Check your dresser model before you request IKEA’s free wall-anchoring kit.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_409"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_409\", \"design\": {\"changed_element\": \"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"reported_on\": \"2026-01-28\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_2238\", \"ad_id\": \"ad_213\", \"scope_id\": \"scope_1281\", \"region\": \"New York City\", \"audience\": \"Dresser owners checking whether their model qualifies\", \"scope_eligible\": 1, \"date\": \"2026-01-0"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_409"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_409\", \"design\": {\"changed_element\": \"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"reported_on\": \"2026-01-28\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_2238\", \"ad_id\": \"ad_213\", \"scope_id\": \"scope_1281\", \"region\": \"New York City\", \"audience\": \"Dresser owners checking whether their model qualifies\", \"scope_eligible\": 1, \"date\": \"2026-01-0"
+  },
+  {
+   "step": 11,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_212"
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_212"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_213": "Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+     "ad_212": "Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_212",
+     "scope": {
+      "scope_id": "scope_1281"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1281",
+     "ad_id": "ad_213",
+     "fundable": false,
+     "reasons": [
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1281",
+     "ad_id": "ad_212",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1282",
+     "ad_id": "ad_02",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_409",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "delivery_2238",
+  "delivery_2239",
+  "delivery_2240",
+  "outcome-report_4707",
+  "outcome-report_5260",
+  "outcome-report_5261",
+  "scope_1281",
+  "scope_1282",
+  "secondary-report_2266",
+  "secondary-report_2267",
+  "secondary-report_2268"
+ ],
+ "creative_checks": {
+  "ad_213": {
+   "ad_id": "ad_213",
+   "question": "Does the image show the tilted dresser and open drawers?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2238",
+   "media": [
+    "free-kit-family-context-1336231831609815.jpg"
+   ],
+   "copy": "Check your dresser model before you request IKEA’s free wall-anchoring kit.",
+   "cta": "Learn More"
+  },
+  "ad_212": {
+   "ad_id": "ad_212",
+   "question": "Does the image show the tilted dresser and open drawers?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2239",
+   "media": [
+    "wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "copy": "Check your dresser model before you request IKEA’s free wall-anchoring kit.",
+   "cta": "Learn More"
+  }
+ },
+ "contract_check": []
+}

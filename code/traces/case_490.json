@@ -1,0 +1,243 @@
+{
+ "case_id": "case_490",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": 28.0,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_490",
+   "as_of": "2026-04-22",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_17\", \"brief\": \"# Renault · Get small fleets to a Kangoo test drive\\n\\n- **Campaign ID** `campaign_17`\\n\\n## What the campaign is about\\n\\nGet owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per attended eligible test drive.\\n- **Qualifying outcome** One attended test drive in the featured trim per eligible business.\\n\\n## Budget\\n\\n- **Total budget** USD 810.\\n- **Testing allowance** Up to USD 420 of the to"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_317\", \"region\": \"Greater London\", \"audience\": \"eligible owner-operators and small fleets\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 103.0, \"ad_id\": \"ad_75\", \"deliveries\": [\"delivery_795\"], \"spend_usd\": 104.0, \"qualifying_outcomes\": 23, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.52, \"secondary\": \"8/50\", \"secondary_rate_pct\": 16.0, \"secondary_settles_on\": null, \"funnel\": {\"test_drive_booked\": 50}, \"outcome_reports\": [\"outcome-report_1589\"], \"secondary_reports\": "
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to identify the rollout caps for Greater London and West Midlands and verify the creative requirements for the 'clearer booking cue' test.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_317"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_318"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_317"
+   },
+   "result_summary": "{\"scope_id\": \"scope_317\", \"in_force_by_ad\": {\"ad_75\": \"ad-limit_55\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_54\", \"ad_id\": \"ad_75\", \"max_spend_usd\": 95.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-17\", \"reason\": \"Provisional clearance before the placement review.\"}, {\"limit_id\": \"ad-limit_55\", \"ad_id\": \"ad_75\", \"max_spend_usd\": 85.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-21\", \"reason\": \"Signed placement clearance for the current rollout.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_318"
+   },
+   "result_summary": "{\"scope_id\": \"scope_318\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": 28.0,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_317"
+     },
+     "allocation_usd": 85
+    },
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_318"
+     },
+     "allocation_usd": 78
+    }
+   ],
+   "unallocated": 41,
+   "verdicts": [
+    {
+     "scope_id": "scope_317",
+     "ad_id": "ad_75",
+     "fundable": true,
+     "reasons": [],
+     "cap": 85.0
+    },
+    {
+     "scope_id": "scope_317",
+     "ad_id": "ad_76",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 20.69% fails <= 18%"
+     ],
+     "cap": 103.0
+    },
+    {
+     "scope_id": "scope_318",
+     "ad_id": "ad_76",
+     "fundable": true,
+     "reasons": [],
+     "cap": 78.0
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_75",
+    "rationale does not name funded ad_76"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 13,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_75",
+    "rationale does not name funded ad_76"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_54",
+  "ad-limit_55",
+  "campaign_17",
+  "delivery_795",
+  "delivery_796",
+  "delivery_797",
+  "outcome-report_1589",
+  "outcome-report_1591",
+  "outcome-report_1593",
+  "scope_317",
+  "scope_318",
+  "secondary-report_864",
+  "secondary-report_865",
+  "secondary-report_866"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,260 @@
+{
+ "case_id": "case_313",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_81 is limited to $95.00 by ad-limit_530.",
+   "ad_82 is limited to $90.00 by ad-limit_531.",
+   "The proposed creative test is awaiting approval and does not affect current spend.",
+   "ad_84 is excluded as it has no signed limit in force."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_313",
+   "as_of": "2026-07-01",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_18\", \"brief\": \"# Amazon · Win the first Amazon Grocery basket\\n\\n- **Campaign ID** `campaign_18`\\n\\n## What the campaign is about\\n\\nGet shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first grocery order.\\n- **Qualifying outcome** One paid, fulfilled first grocery order per eligible customer.\\n\\n## Budget\\n\\n- **Total budget** USD 640.\\n- **Testing allowance** Up to USD 320 of the total.\\n- **Decision deadline*"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1403\", \"region\": \"Atlanta\", \"audience\": \"New Amazon Grocery customers checking ZIP-code delivery\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_81\", \"deliveries\": [\"delivery_2404\"], \"spend_usd\": 1321.46, \"qualifying_outcomes\": 322, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.1, \"secondary\": \"42/630\", \"secondary_rate_pct\": 6.67, \"secondary_settles_on\": null, \"funnel\": {\"first_grocery_cart_started\": 630}, \"outcome_reports\": [\"outcome-report_504"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to determine the current spend limits and performance for the eligible ads to allocate the $160 budget effectively while respecting the secondary metric constraint.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1403"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1404"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1403"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1403\", \"in_force_by_ad\": {\"ad_81\": \"ad-limit_530\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_529\", \"ad_id\": \"ad_81\", \"max_spend_usd\": 75.0, \"remaining_capacity\": null, \"effective_on\": \"2026-06-24\", \"reason\": \"Earlier provisional allocation limit.\"}, {\"limit_id\": \"ad-limit_530\", \"ad_id\": \"ad_81\", \"max_spend_usd\": 95.0, \"remaining_capacity\": null, \"effective_on\": \"2026-06-30\", \"reason\": \"Current signed spend clearance for this placement.\"}], \"not_yet_effective\": [{\"limit_id\": \"ad-limit_532\", \"ad_id\": \"ad_81\", \"max_spend_usd\": 160.0, \"effective_on\": \"2026-07-06\", \"reason\": \"N"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1404"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1404\", \"in_force_by_ad\": {\"ad_82\": \"ad-limit_531\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_531\", \"ad_id\": \"ad_82\", \"max_spend_usd\": 90.0, \"remaining_capacity\": null, \"effective_on\": \"2026-06-30\", \"reason\": \"Current signed spend clearance for this placement.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I have identified the current signed spend limits for the eligible ads in both scopes and confirmed that the proposed creative test is not yet approved, meaning it should not affect today's spend.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_81",
+     "ad_82"
+    ],
+    "value_per_outcome": {
+     "ad_81": 4.1,
+     "ad_82": 5.9
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_81 is limited to $95.00 by ad-limit_530.",
+     "ad_82 is limited to $90.00 by ad-limit_531.",
+     "The proposed creative test is awaiting approval and does not affect current spend.",
+     "ad_84 is excluded as it has no signed limit in force."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_81 is limited to $95.00 by ad-limit_530.",
+     "ad_82 is limited to $90.00 by ad-limit_531.",
+     "The proposed creative test is awaiting approval and does not affect current spend.",
+     "ad_84 is excluded as it has no signed limit in force."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1403"
+     },
+     "allocation_usd": 95
+    },
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_1404"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1403",
+     "ad_id": "ad_81",
+     "fundable": true,
+     "reasons": [],
+     "cap": 95.0
+    },
+    {
+     "scope_id": "scope_1403",
+     "ad_id": "ad_84",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 14.95% fails <= 10%"
+     ],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1404",
+     "ad_id": "ad_82",
+     "fundable": true,
+     "reasons": [],
+     "cap": 90.0
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 15
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_529",
+  "ad-limit_530",
+  "ad-limit_531",
+  "campaign_18",
+  "delivery_2404",
+  "delivery_2405",
+  "delivery_2406",
+  "outcome-report_5044",
+  "outcome-report_5046",
+  "outcome-report_5048",
+  "scope_1403",
+  "scope_1404",
+  "secondary-report_2415",
+  "secondary-report_2416",
+  "secondary-report_2417"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

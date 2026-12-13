@@ -1,0 +1,265 @@
+{
+ "case_id": "case_610",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": 42.0,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": "Coastal Collection open-ear earbuds still",
+  "allowed_ads": [
+   "ad_123"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_610",
+   "as_of": "2026-06-19",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_26\", \"brief\": \"# Bose · Sell the Bose Coastal Collection before it sells out\\n\\n- **Campaign ID** `campaign_26`\\n\\n## What the campaign is about\\n\\nSell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from eligible orders after returns and ad spend.\\n- **Qualifying outcome** A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\\n\\n## Budget\\n\\n- **Total budget** US"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1369\", \"region\": \"New York\", \"audience\": \"People checking delivery for limited-edition Bose headphones and earbuds\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_123\", \"deliveries\": [\"delivery_2357\"], \"spend_usd\": 518.72, \"qualifying_outcomes\": 112, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.63, \"secondary\": \"18/360\", \"secondary_rate_pct\": 5.0, \"secondary_settles_on\": null, \"funnel\": {\"coastal_order_placed\": 360}, \"outcome_reports\": [\"outcome-r"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to identify which ads satisfy the creative requirement 'Coastal Collection open-ear earbuds still' and investigate the question about SKU availability.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_123",
+      "question": "Does this ad use Coastal Collection open-ear earbuds still?",
+      "delivery_id": "delivery_2357"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_124",
+      "question": "Does this ad use Coastal Collection open-ear earbuds still?",
+      "delivery_id": "delivery_2358"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123",
+    "question": "Does this ad use Coastal Collection open-ear earbuds still?",
+    "delivery_id": "delivery_2357"
+   },
+   "result_summary": "{\"ad_id\": \"ad_123\", \"question\": \"Does this ad use Coastal Collection open-ear earbuds still?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2357\", \"media\": [\"coastal-sport-open-earbuds-2400310990780695.jpg\"], \"copy\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124",
+    "question": "Does this ad use Coastal Collection open-ear earbuds still?",
+    "delivery_id": "delivery_2358"
+   },
+   "result_summary": "{\"ad_id\": \"ad_124\", \"question\": \"Does this ad use Coastal Collection open-ear earbuds still?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2358\", \"media\": [\"coastal-quietcomfort-headphones-4530401040552792.mp4\"], \"copy\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\", \"cta\": \"Check availability\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_123"
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": 42.0,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": "Coastal Collection open-ear earbuds still",
+    "allowed_ads": [
+     "ad_123"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_1369"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1369",
+     "ad_id": "ad_123",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1369",
+     "ad_id": "ad_124",
+     "fundable": false,
+     "reasons": [
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1370",
+     "ad_id": "ad_126",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "delivery_2357",
+  "delivery_2358",
+  "delivery_2359",
+  "outcome-report_4950",
+  "outcome-report_4952",
+  "outcome-report_4954",
+  "scope_1369",
+  "scope_1370",
+  "secondary-report_2368",
+  "secondary-report_2369",
+  "secondary-report_2370"
+ ],
+ "creative_checks": {
+  "ad_123": {
+   "ad_id": "ad_123",
+   "question": "Does this ad use Coastal Collection open-ear earbuds still?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2357",
+   "media": [
+    "coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "copy": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+   "cta": "Shop Now"
+  },
+  "ad_124": {
+   "ad_id": "ad_124",
+   "question": "Does this ad use Coastal Collection open-ear earbuds still?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2358",
+   "media": [
+    "coastal-quietcomfort-headphones-4530401040552792.mp4"
+   ],
+   "copy": "QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+   "cta": "Check availability"
+  }
+ },
+ "contract_check": []
+}

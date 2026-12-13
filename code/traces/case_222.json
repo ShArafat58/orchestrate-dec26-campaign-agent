@@ -1,0 +1,267 @@
+{
+ "case_id": "case_222",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_50",
+     "ad_159"
+    ],
+    "cap_usd": 125.0,
+    "effective_on": "2026-12-19",
+    "source": "model"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": 26.0,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Ad_159 secondary metric status is pending until 2026-12-23, so it does not currently meet the secondary limit requirement.",
+   "Ad_50 is the only ad in scope_171 with a confirmed secondary rate (7.14%) below the 8% limit."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_222",
+   "as_of": "2026-12-19",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_11\", \"brief\": \"# Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\\n\\n- **Campaign ID** `campaign_11`\\n\\n## What the campaign is about\\n\\nSell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from fulfilled playset orders after returns and ad spend.\\n- **Qualifying outcome** One paid, fulfilled Barnes & Noble order containing"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_171\", \"region\": \"Northeast\", \"audience\": \"Gift shoppers browsing the Calico Critters playsets\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_50\", \"deliveries\": [\"delivery_590\"], \"spend_usd\": 742.62, \"qualifying_outcomes\": 84, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 8.84, \"secondary\": \"18/252\", \"secondary_rate_pct\": 7.14, \"secondary_settles_on\": null, \"funnel\": {\"playset_order_placed\": 265}, \"outcome_reports\": [\"outcome-report_1236\"], \"secon"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to retrieve the A/B test results to evaluate the net contribution and determine if the creative edit is viable for the Northeast scope.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_222"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_222"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_222\", \"design\": {\"changed_element\": \"This is the Barnes & Noble control in Northeast. The caption opens with “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery…” The button reads “Shop now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Barnes & Noble control ran on Instagram feed in Northeast on 2026-12-05.\", \"reported"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The A/B test results for ad_159 (Arm B) show a pending secondary metric status, meaning it cannot be confirmed as meeting the 8% late gift delivery rate limit, so I will finish with the available performance data.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_50",
+     "ad_159"
+    ],
+    "value_per_outcome": {
+     "ad_50": 26.0,
+     "ad_159": 26.0
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_50",
+       "ad_159"
+      ],
+      "cap_usd": 125.0
+     }
+    ],
+    "exclude_scopes": [
+     "scope_172"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Ad_159 secondary metric status is pending until 2026-12-23, so it does not currently meet the secondary limit requirement.",
+     "Ad_50 is the only ad in scope_171 with a confirmed secondary rate (7.14%) below the 8% limit."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_50",
+       "ad_159"
+      ],
+      "cap_usd": 125.0,
+      "effective_on": "2026-12-19",
+      "source": "model"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": 26.0,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Ad_159 secondary metric status is pending until 2026-12-23, so it does not currently meet the secondary limit requirement.",
+     "Ad_50 is the only ad in scope_171 with a confirmed secondary rate (7.14%) below the 8% limit."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_171"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_171",
+     "ad_id": "ad_50",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_171",
+     "ad_id": "ad_159",
+     "fundable": false,
+     "reasons": [
+      "secondary metric is pending so the limit cannot be checked"
+     ],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_172",
+     "ad_id": "ad_51",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "guardrail",
+   "rule": "request asks for a test but the writer proposed none; added the standard design"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_222",
+  "campaign_11",
+  "delivery_590",
+  "delivery_591",
+  "delivery_592",
+  "outcome-report_1236",
+  "outcome-report_1238",
+  "outcome-report_1240",
+  "scope_171",
+  "scope_172",
+  "secondary-report_681",
+  "secondary-report_682",
+  "secondary-report_684"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

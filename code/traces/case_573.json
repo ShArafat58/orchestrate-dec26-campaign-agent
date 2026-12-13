@@ -1,0 +1,255 @@
+{
+ "case_id": "case_573",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2321",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "delivery_2321 is not a usable benchmark as its outcome report measures outbound clicks, not verified first published working projects."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_573",
+   "as_of": "2026-02-08",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_24\", \"brief\": \"# Lovable · Get first-time builders to publish a working project\\n\\n- **Campaign ID** `campaign_24`\\n\\n## What the campaign is about\\n\\nHelp first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first published project.\\n- **Qualifying outcome** One first project published per builder, with the published URL and prescribed workflow verified.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to USD "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1339\", \"region\": \"Northeast\", \"audience\": \"First-time builders getting a project ready to publish\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_113\", \"deliveries\": [\"delivery_2321\"], \"spend_usd\": 821.28, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": [], \"notes\": []}, {\"s"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to evaluate if delivery_2321 is a usable benchmark by checking its definitions and check for any binding limits on the eligible scope.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2321"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1340"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2321"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2321\", \"scope_id\": \"scope_1339\", \"delivery_date\": \"2026-01-07\", \"impressions\": 76632, \"clicks\": 2112, \"interactions\": 2652, \"video_starts\": 18864, \"spend_usd\": 821.28, \"ad_id\": \"ad_113\"}, \"ad_source\": \"campaign\", \"brand\": \"Lovable\", \"ad_copy\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\", \"scope\": {\"scope_id\": \"scope_1339\", \"case_id\": \"case_573\", \"region\": \"Northeast\", \"audience\": \"First-time builders getting a project ready to publish\", \"channel\": \"facebook_feed\", \"device\": \"mobi"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1340"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1340\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I have evaluated the reference delivery and the performance of ads in the eligible scope; delivery_2321 is not a usable benchmark because its reported outcome is 'outbound_click' rather than the required 'verified_first_published_working_project'.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_113": 4.26
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1339",
+     "scope_1341"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": null,
+    "notes": [
+     "delivery_2321 is not a usable benchmark as its outcome report measures outbound clicks, not verified first published working projects."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2321",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "delivery_2321 is not a usable benchmark as its outcome report measures outbound clicks, not verified first published working projects."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_1340"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1339",
+     "ad_id": "ad_113",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1340",
+     "ad_id": "ad_113",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1340",
+     "ad_id": "ad_114",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1341",
+     "ad_id": "ad_114",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_113"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_24",
+  "delivery_2318",
+  "delivery_2319",
+  "delivery_2320",
+  "delivery_2321",
+  "outcome-report_4869",
+  "outcome-report_4871",
+  "outcome-report_4873",
+  "scope_1339",
+  "scope_1340",
+  "scope_1341",
+  "secondary-report_2335",
+  "secondary-report_2336",
+  "secondary-report_2337"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

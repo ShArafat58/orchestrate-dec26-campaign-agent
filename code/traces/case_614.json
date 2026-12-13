@@ -1,0 +1,304 @@
+{
+ "case_id": "case_614",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_21",
+   "ad_23"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_21": "Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.",
+   "ad_23": "Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_614",
+   "as_of": "2026-12-11",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_04\", \"brief\": \"# Cadbury · Secret Santa Postal Service\\n\\n- **Campaign ID** `campaign_04`\\n\\n## What the campaign is about\\n\\nHelp eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned pos"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1373\", \"region\": \"Greater London\", \"audience\": \"People looking for a participating Secret Santa poster\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_21\", \"deliveries\": [\"delivery_2363\"], \"spend_usd\": 770.24, \"qualifying_outcomes\": 144, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.35, \"secondary\": \"24/480\", \"secondary_rate_pct\": 5.0, \"secondary_settles_on\": null, \"funnel\": {\"gift_claim_started\": 480}, \"outcome_reports\": [\"outcome-report_4962\""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify if ad_21 and ad_23 satisfy the creative requirements specified in their limit notes: the presence of the physical Postal Service sign and the purple gift message board, and the absence of the animated-only card.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_21",
+      "delivery_id": "delivery_2363",
+      "question": "Does the cut keep both the physical Postal Service sign and the presenter’s purple gift message board visible, and is the animated-only card absent?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_23",
+      "delivery_id": "delivery_2364",
+      "question": "Does the cut keep both the physical Postal Service sign and the presenter’s purple gift message board visible, and is the animated-only card absent?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21",
+    "delivery_id": "delivery_2363",
+    "question": "Does the cut keep both the physical Postal Service sign and the presenter’s purple gift message board visible, and is the animated-only card absent?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_21\", \"question\": \"Does the cut keep both the physical Postal Service sign and the presenter’s purple gift message board visible, and is the animated-only card absent?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": \"00:00.0–00:06.1\", \"delivery_id\": \"delivery_2363\", \"media\": [\"secret-santa-jeff-6s-1654608049659933.mp4\"], \"copy\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23",
+    "delivery_id": "delivery_2364",
+    "question": "Does the cut keep both the physical Postal Service sign and the presenter’s purple gift message board visible, and is the animated-only card absent?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_23\", \"question\": \"Does the cut keep both the physical Postal Service sign and the presenter’s purple gift message board visible, and is the animated-only card absent?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": \"00:00.0–00:10.0\", \"delivery_id\": \"delivery_2364\", \"media\": [\"secret-santa-shushing-santa-10s-4489686971290814.mp4\"], \"copy\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2363"
+   },
+   "result_summary": "{\"delivery_id\": \"delivery_2363\", \"segments\": [{\"segment_id\": \"video-segment_463\", \"window\": \"00:00.0–00:01.5\", \"start_ms\": 0, \"end_ms\": 1500, \"playbacks_at_start\": 18648, \"playbacks_at_end\": 16305, \"retention_pct\": 87.4, \"cta_clicks\": 91, \"cta_clicks_per_100_starts\": 0.49}, {\"segment_id\": \"video-segment_464\", \"window\": \"00:01.5–00:03.3\", \"start_ms\": 1500, \"end_ms\": 3300, \"playbacks_at_start\": 16305, \"playbacks_at_end\": 14948, \"retention_pct\": 91.7, \"cta_clicks\": 69, \"cta_clicks_per_100_starts\": 0.42}, {\"segment_id\": \"video-segment_465\", \"window\": \"00:03.3–00:04.8\", \"start_ms\": 3300, \"end_ms\": "
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2364"
+   },
+   "result_summary": "{\"delivery_id\": \"delivery_2364\", \"segments\": [{\"segment_id\": \"video-segment_466\", \"window\": \"00:00.0–00:01.2\", \"start_ms\": 0, \"end_ms\": 1200, \"playbacks_at_start\": 12248, \"playbacks_at_end\": 10404, \"retention_pct\": 84.9, \"cta_clicks\": 128, \"cta_clicks_per_100_starts\": 1.05}, {\"segment_id\": \"video-segment_467\", \"window\": \"00:01.2–00:04.0\", \"start_ms\": 1200, \"end_ms\": 4000, \"playbacks_at_start\": 10404, \"playbacks_at_end\": 8477, \"retention_pct\": 81.5, \"cta_clicks\": 152, \"cta_clicks_per_100_starts\": 1.46}, {\"segment_id\": \"video-segment_501\", \"window\": \"00:04.0–00:10.0\", \"start_ms\": 4000, \"end_ms\":"
+  },
+  {
+   "step": 11,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_21",
+    "ad_23"
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_21",
+     "ad_23"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_21": "Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.",
+     "ad_23": "Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_1373"
+     },
+     "allocation_usd": 116
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_1373"
+     },
+     "allocation_usd": 19
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1373",
+     "ad_id": "ad_21",
+     "fundable": true,
+     "reasons": [],
+     "cap": 116.0
+    },
+    {
+     "scope_id": "scope_1373",
+     "ad_id": "ad_23",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1374",
+     "ad_id": "ad_18",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "delivery_2363",
+  "delivery_2364",
+  "delivery_2365",
+  "outcome-report_4962",
+  "outcome-report_4964",
+  "outcome-report_4966",
+  "scope_1373",
+  "scope_1374",
+  "secondary-report_2374",
+  "secondary-report_2375",
+  "secondary-report_2376",
+  "video-segment_463",
+  "video-segment_464",
+  "video-segment_465",
+  "video-segment_466",
+  "video-segment_467",
+  "video-segment_500",
+  "video-segment_501"
+ ],
+ "creative_checks": {
+  "ad_21": {
+   "ad_id": "ad_21",
+   "question": "Does the cut keep both the physical Postal Service sign and the presenter’s purple gift message board visible, and is the animated-only card absent?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": "00:00.0–00:06.1",
+   "delivery_id": "delivery_2363",
+   "media": [
+    "secret-santa-jeff-6s-1654608049659933.mp4"
+   ],
+   "copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+   "cta": "Learn More"
+  },
+  "ad_23": {
+   "ad_id": "ad_23",
+   "question": "Does the cut keep both the physical Postal Service sign and the presenter’s purple gift message board visible, and is the animated-only card absent?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": "00:00.0–00:10.0",
+   "delivery_id": "delivery_2364",
+   "media": [
+    "secret-santa-shushing-santa-10s-4489686971290814.mp4"
+   ],
+   "copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+   "cta": "Learn More"
+  }
+ },
+ "contract_check": []
+}

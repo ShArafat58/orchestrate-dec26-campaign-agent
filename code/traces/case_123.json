@@ -1,0 +1,224 @@
+{
+ "case_id": "case_123",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_123",
+   "as_of": "2026-07-25",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_22\", \"brief\": \"# CHAGEE · Sell the new tiramisu teas\\n\\n- **Campaign ID** `campaign_22`\\n\\n## What the campaign is about\\n\\nSell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled featured-drink order.\\n- **Qualifying outcome** One fulfilled paid order for either featured drink, deduplicated by order ID.\\n\\n## Budget\\n\\n- **Total budget** USD 480.\\n- **Testing allowance** Up "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_217\", \"region\": \"Los Angeles\", \"audience\": \"Customers near participating shops browsing tiramisu tea\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_102\", \"deliveries\": [\"delivery_660\"], \"spend_usd\": 606.06, \"qualifying_outcomes\": 78, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.77, \"secondary\": \"28/424\", \"secondary_rate_pct\": 6.6, \"secondary_settles_on\": null, \"funnel\": {\"featured_drink_order_placed\": 459}, \"outcome_reports\": [\"outcome-report_"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will inspect the creative for ad_176 to check the specific creative edit claimed by the account team.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_176",
+      "question": "Does this ad feature the new text overlay or copy edit about checking available drinks?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_176",
+    "question": "Does this ad feature the new text overlay or copy edit about checking available drinks?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_176\", \"question\": \"Does this ad feature the new text overlay or copy edit about checking available drinks?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"tiramisu-teas-1-1714832280077078-01.jpg\"], \"copy\": \"Picking up one tiramisu tea? Check which drinks your shop has available.\\nWhich tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 6,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_123"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_123\", \"design\": {\"changed_element\": \"This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The CHAGEE control ran on Instagram feed in Los Angeles on 2026"
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_176",
+     "scope": {
+      "scope_id": "scope_217"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_217",
+     "ad_id": "ad_102",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_217",
+     "ad_id": "ad_176",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_218",
+     "ad_id": "ad_101",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_123",
+  "ad_176",
+  "campaign_22",
+  "delivery_660",
+  "delivery_661",
+  "delivery_662",
+  "outcome-report_1376",
+  "outcome-report_1378",
+  "outcome-report_1380",
+  "scope_217",
+  "scope_218",
+  "secondary-report_755",
+  "secondary-report_756",
+  "secondary-report_757"
+ ],
+ "creative_checks": {
+  "ad_176": {
+   "ad_id": "ad_176",
+   "question": "Does this ad feature the new text overlay or copy edit about checking available drinks?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "tiramisu-teas-1-1714832280077078-01.jpg"
+   ],
+   "copy": "Picking up one tiramisu tea? Check which drinks your shop has available.\nWhich tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+   "cta": "Learn More"
+  }
+ },
+ "contract_check": []
+}

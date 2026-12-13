@@ -1,0 +1,256 @@
+{
+ "case_id": "case_565",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_565",
+   "as_of": "2026-08-28",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_28\", \"brief\": \"# LinkedIn · Get B2B marketers to launch their first LinkedIn ad\\n\\n- **Campaign ID** `campaign_28`\\n\\n## What the campaign is about\\n\\nGet B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first campaign published.\\n- **Qualifying outcome** One first campaign per eligible organization reaches published status in the sandbox.\\n\\n## Budget\\n\\n- **Total budget** USD 510.\\n- **Testing allowance"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_239\", \"region\": \"Texas\", \"audience\": \"B2B marketers building their first Campaign Manager draft\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_131\", \"deliveries\": [\"delivery_693\"], \"spend_usd\": 615.9, \"qualifying_outcomes\": 55, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 11.2, \"secondary\": \"28/315\", \"secondary_rate_pct\": 8.89, \"secondary_settles_on\": null, \"funnel\": {\"sandbox_campaign_draft_created\": 354}, \"outcome_reports\": [\"outcome-report_14"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to analyze the AB test results and check for any binding limit notes to determine the performance of the newer LinkedIn sandbox ad and verify the publication check requirements.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_565"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_239"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_565"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_565\", \"design\": {\"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"reported_on\": \"2026-08-28\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_693\", \"ad_id\": \"ad_131\", \"scope_id\": \"scope_239\", \"region\": \"Texas\", \"audience\": \"B2B marketers building their first Campaign Manager draft\", \"scope_eligible\": 1, \"date\": \""
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_239"
+   },
+   "result_summary": "{\"scope_id\": \"scope_239\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I need to understand the success event and secondary metric definitions from the brief to verify the publication check.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_28\", \"brief\": \"# LinkedIn · Get B2B marketers to launch their first LinkedIn ad\\n\\n- **Campaign ID** `campaign_28`\\n\\n## What the campaign is about\\n\\nGet B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first campaign published.\\n- **Qualifying outcome** One first campaign per eligible organization reaches published status in the sandbox.\\n\\n## Budget\\n\\n- **Total budget** USD 510.\\n- **Testing allowance"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "The previous get_ab_test call was truncated; I need the full results for arm_02 to accurately reconstruct the assigned-arm readout and verify the outcomes.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_565"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 10,
+   "kind": "loop_stop",
+   "reason": "model repeated earlier calls"
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 12,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_565"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_565\", \"design\": {\"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"reported_on\": \"2026-08-28\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_693\", \"ad_id\": \"ad_131\", \"scope_id\": \"scope_239\", \"region\": \"Texas\", \"audience\": \"B2B marketers building their first Campaign Manager draft\", \"scope_eligible\": 1, \"date\": \""
+  },
+  {
+   "step": 13,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 14,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_184",
+     "scope": {
+      "scope_id": "scope_239"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_239",
+     "ad_id": "ad_131",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_239",
+     "ad_id": "ad_184",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_240",
+     "ad_id": "ad_132",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_565",
+  "campaign_28",
+  "delivery_693",
+  "delivery_694",
+  "delivery_695",
+  "delivery_696",
+  "outcome-report_1442",
+  "outcome-report_1444",
+  "outcome-report_1446",
+  "outcome-report_1448",
+  "scope_239",
+  "scope_240",
+  "secondary-report_791",
+  "secondary-report_792",
+  "secondary-report_793",
+  "secondary-report_794"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

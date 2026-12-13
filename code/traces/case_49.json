@@ -1,0 +1,307 @@
+{
+ "case_id": "case_49",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Eligible scopes are scope_666 (Parbhani mobile iOS, ad_72, cost per outcome 5.98 USD, secondary rate 7.59%) and scope_668 (Nashik mobile Android, ad_71, cost per outcome 8.70 USD, secondary rate 6.76%).",
+   "Scopes 667 and 669 are ineligible (desktop web)."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_49",
+   "as_of": "2026-05-22",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_16\", \"brief\": \"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaign ID** `campaign_16`\\n\\n## What the campaign is about\\n\\nBring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified in-store purchase.\\n- **Qualifying outcome** One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\\n\\n## Budget\\n\\n- **Total budget** USD 450.\\n- **Testing allowance** Up to USD 220 of the total.\\n- **Dec"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_666\", \"region\": \"Parbhani\", \"audience\": \"Nearby customers who opened the Amul parlour menu\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 150.0, \"ad_id\": \"ad_72\", \"deliveries\": [\"delivery_1335\"], \"spend_usd\": 382.88, \"qualifying_outcomes\": 64, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.98, \"secondary\": \"24/316\", \"secondary_rate_pct\": 7.59, \"secondary_settles_on\": null, \"funnel\": {\"parlour_directions_tap\": 316}, \"outcome_reports\": [\"outcome-report_2811\"], \"second"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to read the full brief to understand the binding rules, creative requirements, and any limit notes before making decisions.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_666"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_668"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_16\", \"brief\": \"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaign ID** `campaign_16`\\n\\n## What the campaign is about\\n\\nBring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified in-store purchase.\\n- **Qualifying outcome** One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\\n\\n## Budget\\n\\n- **Total budget** USD 450.\\n- **Testing allowance** Up to USD 220 of the total.\\n- **Dec"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_666"
+   },
+   "result_summary": "{\"scope_id\": \"scope_666\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_668"
+   },
+   "result_summary": "{\"scope_id\": \"scope_668\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "Inspect the creative for ad_72 to verify compliance with any unstated visual requirement if applicable, or query limits for other scopes.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_667"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_669"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_667"
+   },
+   "result_summary": "{\"scope_id\": \"scope_667\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_669"
+   },
+   "result_summary": "{\"scope_id\": \"scope_669\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 11,
+   "kind": "model_turn",
+   "thought": "I have all the necessary performance data, scope eligibility, and limit information, so I can now compile the final planning payload.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 12,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_71": 0.0,
+     "ad_72": 0.0
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_667",
+     "scope_669"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Eligible scopes are scope_666 (Parbhani mobile iOS, ad_72, cost per outcome 5.98 USD, secondary rate 7.59%) and scope_668 (Nashik mobile Android, ad_71, cost per outcome 8.70 USD, secondary rate 6.76%).",
+     "Scopes 667 and 669 are ineligible (desktop web)."
+    ]
+   }
+  },
+  {
+   "step": 13,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Eligible scopes are scope_666 (Parbhani mobile iOS, ad_72, cost per outcome 5.98 USD, secondary rate 7.59%) and scope_668 (Nashik mobile Android, ad_71, cost per outcome 8.70 USD, secondary rate 6.76%).",
+     "Scopes 667 and 669 are ineligible (desktop web)."
+    ]
+   }
+  },
+  {
+   "step": 14,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_666"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_666",
+     "ad_id": "ad_72",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_667",
+     "ad_id": "ad_72",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_668",
+     "ad_id": "ad_71",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_669",
+     "ad_id": "ad_71",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_16",
+  "delivery_1335",
+  "delivery_1336",
+  "delivery_1337",
+  "delivery_1338",
+  "outcome-report_2811",
+  "outcome-report_2813",
+  "outcome-report_2815",
+  "outcome-report_2817",
+  "scope_666",
+  "scope_667",
+  "scope_668",
+  "scope_669",
+  "secondary-report_1404",
+  "secondary-report_1405",
+  "secondary-report_1406",
+  "secondary-report_1407"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

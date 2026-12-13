@@ -1,0 +1,228 @@
+{
+ "case_id": "case_302",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The secondary metric for ad_181 is pending until 2026-07-21, which exceeds the decision deadline of 2026-07-20.",
+   "Only ad_117 has a confirmed secondary metric rate of 9.32%, which meets the 10% limit."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_302",
+   "as_of": "2026-07-17",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_25\", \"brief\": \"# JBL · Sell Soundgear Clips for everyday plans\\n\\n- **Campaign ID** `campaign_25`\\n\\n## What the campaign is about\\n\\nSell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Soundgear Clips order.\\n- **Qualifying outcome** One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.\\n\\n## Budget\\n\\n- **Total budget** USD 570.\\n- **Testing allowance** Up to USD 280 of the total.\\n- **Decision deadline** W"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_229\", \"region\": \"California\", \"audience\": \"Shoppers comparing open-ear clips for daily use\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": 150.0, \"ad_id\": \"ad_117\", \"deliveries\": [\"delivery_678\"], \"spend_usd\": 896.07, \"qualifying_outcomes\": 84, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 10.67, \"secondary\": \"55/590\", \"secondary_rate_pct\": 9.32, \"secondary_settles_on\": null, \"funnel\": {\"soundgear_order_placed\": 642}, \"outcome_reports\": [\"outcome-report_1412\"], \"seco"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to inspect the A/B test results to determine if the creative edit is effective and safe for the California scope, and verify the return rate performance for the ads.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_302"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_302"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_302\", \"design\": {\"changed_element\": \"This is the JBL control in California. The caption opens with “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.” The button reads “Shop now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The JBL control ran on Instagram feed in California on 2026-07-03.\", \"reported_on\": \"2026-07-15\"}, \"arms\""
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The A/B test results show that ad_181 (the edit) significantly outperforms ad_117 in cost per outcome, but its secondary metric (return rate) is pending until 2026-07-21, which is after the decision deadline; therefore, I cannot confirm the edit meets the secondary metric requirement.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_117": 10.67,
+     "ad_181": 6.1
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": null,
+    "notes": [
+     "The secondary metric for ad_181 is pending until 2026-07-21, which exceeds the decision deadline of 2026-07-20.",
+     "Only ad_117 has a confirmed secondary metric rate of 9.32%, which meets the 10% limit."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The secondary metric for ad_181 is pending until 2026-07-21, which exceeds the decision deadline of 2026-07-20.",
+     "Only ad_117 has a confirmed secondary metric rate of 9.32%, which meets the 10% limit."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_229"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_229",
+     "ad_id": "ad_117",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_229",
+     "ad_id": "ad_181",
+     "fundable": false,
+     "reasons": [
+      "secondary metric is pending so the limit cannot be checked"
+     ],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_230",
+     "ad_id": "ad_118",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "guardrail",
+   "rule": "request asks for a test but the writer proposed none; added the standard design"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 2,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_302",
+  "campaign_25",
+  "delivery_678",
+  "delivery_679",
+  "delivery_680",
+  "outcome-report_1412",
+  "outcome-report_1414",
+  "outcome-report_1416",
+  "scope_229",
+  "scope_230",
+  "secondary-report_773",
+  "secondary-report_774",
+  "secondary-report_776"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

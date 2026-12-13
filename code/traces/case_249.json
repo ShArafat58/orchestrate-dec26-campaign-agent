@@ -1,0 +1,346 @@
+{
+ "case_id": "case_249",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_192",
+   "ad_193"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_192": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+   "ad_193": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_249",
+   "as_of": "2026-06-05",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_03\", \"brief\": \"# Starbucks · From ad click to first app order\\n\\n- **Campaign ID** `campaign_03`\\n\\n## What the campaign is about\\n\\nGet adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compa"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_792\", \"region\": \"Seattle\", \"audience\": \"iPhone users who viewed the pickup menu near work\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_192\", \"deliveries\": [\"delivery_1531\"], \"spend_usd\": 593.44, \"qualifying_outcomes\": 28, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 21.19, \"secondary\": \"16/312\", \"secondary_rate_pct\": 5.13, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_install\": 312}, \"outcome_reports\": [\"outcome-report_5218\"], \"secon"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to inspect the creative for ad_192 and ad_193 to verify if they fit the 4-second slot requirement as per the signed trafficking handoff.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_192",
+      "question": "Does the played video fit within a 4-second slot and show the order-ahead message?",
+      "delivery_id": "delivery_1531"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_193",
+      "question": "Does the played video fit within a 4-second slot and show the order-ahead message?",
+      "delivery_id": "delivery_1532"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192",
+    "question": "Does the played video fit within a 4-second slot and show the order-ahead message?",
+    "delivery_id": "delivery_1531"
+   },
+   "result_summary": "{\"ad_id\": \"ad_192\", \"question\": \"Does the played video fit within a 4-second slot and show the order-ahead message?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": \"00:00.0–00:03.9\", \"delivery_id\": \"delivery_1531\", \"media\": [\"scheduled-pickup-1094349916323568.mp4\"], \"copy\": \"Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193",
+    "question": "Does the played video fit within a 4-second slot and show the order-ahead message?",
+    "delivery_id": "delivery_1532"
+   },
+   "result_summary": "{\"ad_id\": \"ad_193\", \"question\": \"Does the played video fit within a 4-second slot and show the order-ahead message?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": \"00:00.0–00:10.0\", \"delivery_id\": \"delivery_1532\", \"media\": [\"scheduled-pickup-1094349916323568.mp4\"], \"copy\": \"Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_249"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_249\", \"design\": {\"changed_element\": \"The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"reported_on\": \"2026-06-04\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_1531\", \"ad_id\": \"ad_192\", \"scope_id\": \"scope_792\", \"region\": \"Seattle\", \"audience\": \"iPhone users who viewed the pickup m"
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1531"
+   },
+   "result_summary": "{\"delivery_id\": \"delivery_1531\", \"segments\": [{\"segment_id\": \"video-segment_507\", \"window\": \"00:00.0–00:01.2\", \"start_ms\": 0, \"end_ms\": 1247, \"playbacks_at_start\": 9931, \"playbacks_at_end\": 7845, \"retention_pct\": 79.0, \"cta_clicks\": 34, \"cta_clicks_per_100_starts\": 0.34}, {\"segment_id\": \"video-segment_508\", \"window\": \"00:01.2–00:02.8\", \"start_ms\": 1247, \"end_ms\": 2768, \"playbacks_at_start\": 7845, \"playbacks_at_end\": 6157, \"retention_pct\": 78.5, \"cta_clicks\": 57, \"cta_clicks_per_100_starts\": 0.73}, {\"segment_id\": \"video-segment_509\", \"window\": \"00:02.8–00:03.9\", \"start_ms\": 2768, \"end_ms\": 3900"
+  },
+  {
+   "step": 11,
+   "kind": "tool",
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1532"
+   },
+   "result_summary": "{\"delivery_id\": \"delivery_1532\", \"segments\": [{\"segment_id\": \"video-segment_510\", \"window\": \"00:00.0–00:03.2\", \"start_ms\": 0, \"end_ms\": 3201, \"playbacks_at_start\": 10505, \"playbacks_at_end\": 8298, \"retention_pct\": 79.0, \"cta_clicks\": 46, \"cta_clicks_per_100_starts\": 0.44}, {\"segment_id\": \"video-segment_511\", \"window\": \"00:03.2–00:07.1\", \"start_ms\": 3201, \"end_ms\": 7102, \"playbacks_at_start\": 8298, \"playbacks_at_end\": 6513, \"retention_pct\": 78.5, \"cta_clicks\": 78, \"cta_clicks_per_100_starts\": 0.94}, {\"segment_id\": \"video-segment_512\", \"window\": \"00:07.1–00:10.0\", \"start_ms\": 7102, \"end_ms\": 100"
+  },
+  {
+   "step": 12,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_192",
+    "ad_193"
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_192",
+     "ad_193"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_192": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "ad_193": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 14,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_193",
+     "scope": {
+      "scope_id": "scope_792"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_792",
+     "ad_id": "ad_192",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_792",
+     "ad_id": "ad_193",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_793",
+     "ad_id": "ad_13",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_793",
+     "ad_id": "ad_12",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_794",
+     "ad_id": "ad_13",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_794",
+     "ad_id": "ad_12",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 17
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_249",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "delivery_1531",
+  "delivery_1532",
+  "delivery_1533",
+  "delivery_1534",
+  "delivery_1535",
+  "delivery_1536",
+  "outcome-report_3224",
+  "outcome-report_3226",
+  "outcome-report_3228",
+  "outcome-report_3230",
+  "outcome-report_5218",
+  "outcome-report_5219",
+  "scope_792",
+  "scope_793",
+  "scope_794",
+  "secondary-report_1600",
+  "secondary-report_1601",
+  "secondary-report_1602",
+  "secondary-report_1603",
+  "secondary-report_1604",
+  "secondary-report_1605",
+  "video-segment_507",
+  "video-segment_508",
+  "video-segment_509",
+  "video-segment_510",
+  "video-segment_511",
+  "video-segment_512"
+ ],
+ "creative_checks": {
+  "ad_192": {
+   "ad_id": "ad_192",
+   "question": "Does the played video fit within a 4-second slot and show the order-ahead message?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": "00:00.0–00:03.9",
+   "delivery_id": "delivery_1531",
+   "media": [
+    "scheduled-pickup-1094349916323568.mp4"
+   ],
+   "copy": "Order in the Starbucks app and choose a pickup time at a participating store.",
+   "cta": "Learn More"
+  },
+  "ad_193": {
+   "ad_id": "ad_193",
+   "question": "Does the played video fit within a 4-second slot and show the order-ahead message?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": "00:00.0–00:10.0",
+   "delivery_id": "delivery_1532",
+   "media": [
+    "scheduled-pickup-1094349916323568.mp4"
+   ],
+   "copy": "Order in the Starbucks app and choose a pickup time at a participating store.",
+   "cta": "Install Now"
+  }
+ },
+ "contract_check": []
+}

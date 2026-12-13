@@ -1,0 +1,246 @@
+{
+ "case_id": "case_173",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Scope scope_736 is the only eligible scope for the client buy with a max spend of 145 USD.",
+   "Ad ad_68 has a cost per outcome of 4.43 USD while ad_67 has 11.62 USD on scope_736, both satisfying the secondary metric cancellation rate limit of <=8%."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_173",
+   "as_of": "2026-12-19",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_15\", \"brief\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified multipack order.\\n- **Qualifying outcome** Count a paid, fulfilled order for the featured pack once.\\n\\n## Budget\\n\\n- **Total budget** USD 720.\\n- **Testing allowance** Up to USD 360 of the total.\\n- **Decision deadlin"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_735\", \"region\": \"Greater London\", \"audience\": \"Holiday hosts checking Red Bull multipack availability\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"25-44\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_67\", \"deliveries\": [\"delivery_1434\"], \"spend_usd\": 929.6, \"qualifying_outcomes\": 170, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.47, \"secondary\": \"70/1309\", \"secondary_rate_pct\": 5.35, \"secondary_settles_on\": null, \"funnel\": {\"retailer_order_started\": 1309}, \"outcome_reports\": [\"outcome-report_30"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have all necessary performance data and scope eligibility information from the evidence overview to specify the allowed ads and value per outcome.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_67",
+     "ad_68"
+    ],
+    "value_per_outcome": {
+     "ad_67": -11.62,
+     "ad_68": -4.43
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_735",
+     "scope_737"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Scope scope_736 is the only eligible scope for the client buy with a max spend of 145 USD.",
+     "Ad ad_68 has a cost per outcome of 4.43 USD while ad_67 has 11.62 USD on scope_736, both satisfying the secondary metric cancellation rate limit of <=8%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Scope scope_736 is the only eligible scope for the client buy with a max spend of 145 USD.",
+     "Ad ad_68 has a cost per outcome of 4.43 USD while ad_67 has 11.62 USD on scope_736, both satisfying the secondary metric cancellation rate limit of <=8%."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_736"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_735",
+     "ad_id": "ad_67",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_735",
+     "ad_id": "ad_68",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_736",
+     "ad_id": "ad_67",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_736",
+     "ad_id": "ad_68",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_737",
+     "ad_id": "ad_67",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_737",
+     "ad_id": "ad_68",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_15",
+  "delivery_1434",
+  "delivery_1435",
+  "delivery_1436",
+  "delivery_1437",
+  "delivery_1438",
+  "delivery_1439",
+  "outcome-report_3019",
+  "outcome-report_3021",
+  "outcome-report_3023",
+  "outcome-report_3025",
+  "outcome-report_3027",
+  "outcome-report_3029",
+  "scope_735",
+  "scope_736",
+  "scope_737",
+  "secondary-report_1503",
+  "secondary-report_1504",
+  "secondary-report_1505",
+  "secondary-report_1506",
+  "secondary-report_1507",
+  "secondary-report_1508"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

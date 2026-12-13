@@ -1,0 +1,232 @@
+{
+ "case_id": "case_207",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_131",
+     "ad_132"
+    ],
+    "cap_usd": 105.0,
+    "effective_on": "2026-08-24",
+    "source": "question"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": "2026-08-28",
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The shared cap of $105 effective 2026-08-24 is the binding constraint for ad_131 and ad_132.",
+   "The client has $120 total, but the shared cap limits the immediate spend to $105.",
+   "The secondary metric (failure rate) is currently 8.33% for ad_131 and 6.94% for ad_132, both within the 10% limit."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_207",
+   "as_of": "2026-08-25",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_28\", \"brief\": \"# LinkedIn · Get B2B marketers to launch their first LinkedIn ad\\n\\n- **Campaign ID** `campaign_28`\\n\\n## What the campaign is about\\n\\nGet B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first campaign published.\\n- **Qualifying outcome** One first campaign per eligible organization reaches published status in the sandbox.\\n\\n## Budget\\n\\n- **Total budget** USD 510.\\n- **Testing allowance"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1394\", \"region\": \"Texas\", \"audience\": \"New advertiser teams who opened the setup checklist\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Linux\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 105.0, \"ad_id\": \"ad_131\", \"deliveries\": [\"delivery_2393\"], \"spend_usd\": 733.8, \"qualifying_outcomes\": 126, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.82, \"secondary\": \"30/360\", \"secondary_rate_pct\": 8.33, \"secondary_settles_on\": null, \"funnel\": {\"sandbox_campaign_draft_created\": 360}, \"outcome_reports\": [\"outcome-report_5022\""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have identified the shared cap in force ($105) and the individual ad limits, and I will now finalize the booking parameters based on the provided evidence.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_131",
+     "ad_132"
+    ],
+    "value_per_outcome": {
+     "ad_131": 5.82,
+     "ad_132": 8.15
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_131",
+       "ad_132"
+      ],
+      "cap_usd": 105.0
+     }
+    ],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": "2026-08-28",
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "The shared cap of $105 effective 2026-08-24 is the binding constraint for ad_131 and ad_132.",
+     "The client has $120 total, but the shared cap limits the immediate spend to $105.",
+     "The secondary metric (failure rate) is currently 8.33% for ad_131 and 6.94% for ad_132, both within the 10% limit."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_131",
+       "ad_132"
+      ],
+      "cap_usd": 105.0,
+      "effective_on": "2026-08-24",
+      "source": "question"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": "2026-08-28",
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The shared cap of $105 effective 2026-08-24 is the binding constraint for ad_131 and ad_132.",
+     "The client has $120 total, but the shared cap limits the immediate spend to $105.",
+     "The secondary metric (failure rate) is currently 8.33% for ad_131 and 6.94% for ad_132, both within the 10% limit."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1394"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_1395"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 15,
+   "verdicts": [
+    {
+     "scope_id": "scope_1394",
+     "ad_id": "ad_131",
+     "fundable": true,
+     "reasons": [],
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_1395",
+     "ad_id": "ad_132",
+     "fundable": true,
+     "reasons": [],
+     "cap": 50.0
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_28",
+  "delivery_2393",
+  "delivery_2394",
+  "outcome-report_5022",
+  "outcome-report_5024",
+  "scope_1394",
+  "scope_1395",
+  "secondary-report_2404",
+  "secondary-report_2405"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

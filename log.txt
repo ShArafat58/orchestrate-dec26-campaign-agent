@@ -1,0 +1,316 @@
+## [2026-12-12T18:45:00+06:00] SESSION START
+
+tool=Claude (claude.ai agent workspace, Claude Code harness with remote folder bridge)
+model=claude-opus-5-5
+Repo Root: G:\HackerRank Orchestra December
+Branch: main (tracking upstream/main)
+Worktree: main
+Parent Agent: none
+Note: the build ran in a cloud workspace copy of the checkout; files were written back to the Repo Root through the folder bridge. Turn entries below are summaries of the real chat, labeled as such; the exact user prompts are quoted except where marked.
+
+## [2026-12-12T18:45:00+06:00] Repo naming and clone instructions
+
+User Prompt:
+(translated from Bengali, summary) Pasted the full December challenge page. Asked what name and description to use for a new GitHub repo, what is in the starter repo, and how to clone it into G:\HackerRank Orchestra December.
+
+Agent Response Summary:
+Cloned the starter repo in the workspace to read it. Suggested repo name orchestrate-dec26-campaign-agent (private) and a description. Listed the repo layout (problem_statement.md, AGENTS.md, SUBMISSION.md, dataset tables, code/ starter) and the output.csv header. Gave clone and remote commands. Flagged that log.txt must start at the beginning of development.
+
+Actions:
+- git clone --depth 1 of interviewstreet/hackerrank-orchestrate-december26 into a scratch folder; read README.md, SUBMISSION.md, agent_trace_instructions.md.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-12T18:48:00+06:00] Clone failed on non-empty folder
+
+User Prompt:
+https://github.com/ShArafat58/orchestrate-dec26-campaign-agent.git eta amr github repo khullam ... (pasted PowerShell errors: "destination path '.' already exists and is not an empty directory", "not a git repository")
+
+Agent Response Summary:
+Explained the folder was not empty. Gave git init, add upstream remote, fetch, checkout -b main upstream/main, add origin, push.
+
+Actions:
+- No tool calls.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-12T18:53:00+06:00] Push timed out
+
+User Prompt:
+(pasted output) fetch and checkout succeeded; git push failed with "RPC failed; HTTP 408 ... the remote end hung up unexpectedly".
+
+Agent Response Summary:
+Diagnosed a slow upload timing out on a 23 MB pack. Gave http.postBuffer and lowSpeed settings and a verification command, and said not to spend more time on it because the local checkout is complete.
+
+Actions:
+- No tool calls.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-12T18:56:00+06:00] Build the full solution
+
+User Prompt:
+(translated from Bengali) "I am giving access to the project folder. You do the full code, everything, and get the best output. After all your work I will push and submit. I want the best result so I can come first. Research everything and give me the best output. Folder path: G:\HackerRank Orchestra December"
+
+Agent Response Summary:
+(summary of a long working turn) Mapped the data model and the output contract, built a baseline rule engine, then the agent, tools, planner, evaluator and documentation. Key decisions with the numbers behind them:
+- Baseline v0 (eligible scopes, campaign ads, reports filtered by as_of, secondary limit pass, best primary first, scope cap and ad limit) matched 35/37 sample allocations. Named error: two misses (case_16, case_26) came from allowing only one ad per scope. Correction: track remaining scope room and let the next ad fill it when an ad limit is lower than the scope cap. Result: 37/37.
+- Surveyed the 500 scored requests: about 350 follow 11 recurring templates that do not appear in the samples, plus about 150 one-off requests. Catalogued the traps: limits whose effective_on is after the cutoff ("Next allocation window"), signed versus provisional limit notes, signed block prices and contribution terms inside ad_limits.reason, shared caps stated in the question, "require at least N confirmed outcomes", scope caps that are NULL for eligible scopes (no cap), signed reviews replacing earlier outcome snapshots, peer reference extracts with different measurement definitions, and placement requirements that need the actual video window or image.
+- Named error in the first engine: ad limits were chosen by newest reported_on, which picked a not-yet-effective $125 limit in case_82. Correction: a limit counts only when reported_on <= as_of and effective_on <= as_of; newest effective wins. case_82 now books ad_135 $72 and ad_136 $38 under the $110 shared cap.
+- Named error: eligible scopes with max_spend_usd NULL were treated as closed. Correction: NULL means no scope cap (case_70 now funds ad_92 $125).
+- Built a bounded model-driven tool loop (max 6 turns, explicit finish block, stop on repeated calls) over 10 tools including vision inspection of the played video window; deterministic planner; guardrail that inspects any skipped creative under a placement rule; model-read numbers accepted only if they appear in the request or a visible limit note.
+- Workspace cannot reach LLM APIs, so the final run must be executed on the user's machine with their key. Built an offline deterministic path and a mock-provider test to exercise every model code path.
+- Evaluator recomputes metrics independently from raw SQLite (no imports from the agent). Offline run: sample allocations 37/37, unallocated 37/37, decision-metric fields 270/270, citation recall 96.9%; scored verdicts PASS 450, WARN 50 (WARN = creative guardrail fired because no model was available).
+
+Actions:
+- Requested and received access to G:\HackerRank Orchestra December.
+- Wrote code/main.py, code/agent/{data,metrics,constraints,planner,tools,agent,media,llm,output,usage}.py, code/evaluation/main.py, code/README.md, code/requirements.txt, code/.env.example; extended .gitignore.
+- Ran offline full pipeline (500 rows, 6 s) and evaluator.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+Open question: which provider key the user has for the final model-backed run.
+
+## [2026-12-12T20:10:00+06:00] Build the full solution (continued, same user turn)
+
+User Prompt:
+(no new prompt; continuation of the 18:56 request, recorded separately so the log grows as the work happens)
+
+Agent Response Summary:
+(summary) Second pass over the scored requests that the samples do not cover. Each change below names the raw rows that motivated it and the measured effect; sample accuracy stayed 37/37 after every change.
+- Named error: case_164 has an "Operational dashboard export. Rolling 14-day ... includes repeated household submissions" outcome row that is newer than the signed seven-day reconciliation, and the newest-row rule picked it (27 instead of 23). Correction: outcome rows whose measurement definition says dashboard, operational export or provisional are not the qualifying count. The evaluator first flagged this case as FAIL because its own recomputation lacked the rule; the evaluator now computes both strict and lenient versions and reports the difference.
+- Named error: case_189 says "use its latest published snapshot even if reconciliation is pending"; ad_140's newest secondary row was pending, so the engine excluded the cheaper ad. Correction: only when the request says so (that phrase, or "settled historical secondary rate"), use the newest settled secondary row. case_189 now funds ad_140 ($5.18 per verified workflow, 86.7% audited share against an 82% floor) instead of ad_139 ($6.66).
+- New capability: fixed booking options stated in the request (case_293: Seattle video, Boston text, two-market bundle). The model reads the options; code enumerates every combination, enforces budget, caps, in-force limits, conflicts and the combined projected secondary rate, and keeps the most projected outcomes. Mock test: Seattle $60 + Boston $60 = 20 projected orders at exactly 10% uninstalls beats the bundle's 17.
+- Creative requirements are now detected in any in-force limit note, not only the "Signed trafficking handoff" phrasing: 66 scored cases carry one (for example Ramp "Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action"). Money-only notes and test quotes are excluded by pattern. These cases go through inspect_creative (vision on the served asset or played window).
+- Offline fallback for creative checks now matches only file names and CTA, because near-identical captions made word overlap pick the wrong arm in case_52.
+- Writer gets three worked sample plans (chosen by shape from the published sample file) as style references, and the agent prompt now states the limit-note and benchmark rules.
+- Exposed the secondary settle date to the writer so "pending until Oct 22" can be explained (case_85).
+
+Actions:
+- Edited code/agent/{metrics,constraints,planner,agent,output}.py and code/evaluation/main.py; reran offline: sample 37/37 allocations, 270/270 decision-metric fields; scored verdicts PASS 436, WARN 64 (all WARN are creative guardrails firing without a model).
+- Wrote updated files to G:\HackerRank Orchestra December\code.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+Waiting on: the user's model-backed smoke test output.
+
+## [2026-12-12T20:11:00+06:00] First model-backed smoke test: every call refused
+
+User Prompt:
+PS G:\HackerRank Orchestra December> python code/main.py --limit 5
+Running 5 requests with groq/meta-llama/llama-4-scout-17b-16e-instruct
+  5/5 done (121s)
+Wrote 5 rows to G:\HackerRank Orchestra December\output.csv
+
+Agent Response Summary:
+Read the five traces and the usage report. Named error: 0 live calls, 10 failures; every call returned "HTTP 403: error code: 1010". The run looked successful only because every row fell back to the deterministic path, and each 403 was retried four times with backoff (121 s for 5 cases). Error 1010 is the CDN rejecting the default Python-urllib user agent. Corrections: send an explicit user-agent and accept header; treat 401/403 as non-retryable and disable the provider for the rest of the run; add a one-call provider check before the run so a bad key or blocked client fails in seconds with exit code 2; print a loud warning if the provider was disabled mid-run.
+
+Actions:
+- Staged code/traces/case_36..43.json, output.csv, usage_report.md from the user's machine and read them.
+- Edited code/agent/llm.py (user-agent, AccessDenied, disabled_reason) and code/main.py (ping, loud failure); verified with the mock provider and an offline run; wrote both files back.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-12T21:53:00+06:00] Provider check: Groq model not found
+
+User Prompt:
+PS G:\HackerRank Orchestra December> python code/main.py --limit 5
+Running 5 requests with groq/meta-llama/llama-4-scout-17b-16e-instruct
+Provider check failed: ping: HTTP 404: {"error":{"message":"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.","type":"invalid_request_error","code":"model_not_found"}}
+
+Agent Response Summary:
+The user-agent fix worked (403/1010 is gone) and the new provider check stopped the run in seconds instead of producing silent fallbacks. Named error: the model ID I recommended is no longer served. Checked Groq's current vision docs: supported vision models are qwen/qwen3.8-27b (max 3 images, JSON mode) and meta-models/muse-spark-open (limited preview). Groq's reasoning docs say JSON mode requires reasoning_format "parsed" or "hidden". Corrections: Groq default model is now qwen/qwen3.8-27b; reasoning models get reasoning_format=hidden, reasoning_effort from LLM_REASONING_EFFORT (default low) and a larger max_completion_tokens; images per call are capped by provider (3 for Groq qwen).
+
+Actions:
+- WebFetch of console.groq.com/docs/vision and /docs/reasoning.
+- Edited code/agent/llm.py, code/agent/tools.py, code/.env.example, code/README.md; mock test passes; wrote files back.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-12T22:03:00+06:00] First live model calls; Groq free tier is the bottleneck
+
+User Prompt:
+(translated from Bengali) "What is the problem, it stayed like this, nothing is coming." Then: PS> python code/main.py --limit 5 / Running 5 requests with groq/qwen/qwen3.8-27b / 5/5 done (335s) / Wrote 5 rows.
+
+Agent Response Summary:
+Read the usage report and all five traces. 4 live calls, 7 failures. Named error: Groq returned HTTP 429 "Request too large ... output tokens per minute (OTPM): Limit 1000, Requested 2266". The organization's free tier allows 1,000 output tokens per minute, and one agent step asks for more than that, so it can never succeed; the client treated it as an ordinary rate limit and waited, which is why 5 cases took 335 s. Where calls did succeed the output was good: case_41's writer produced a correct analyzed comparison (ad_147 175 claims at $3.80 vs ad_21 77, single isolated opening-line change) and a grounded rationale. Estimate: about 2 to 3 thousand output tokens per case, so 500 cases at 1,000 output tokens per minute is more than a day of wall time; the free tier cannot finish the run. Corrections: a 429 that says "Request too large" is now non-retryable; LLM_MAX_OUTPUT_TOKENS caps the request size. Told the user a paid tier (Groq Dev, Gemini or Anthropic) is required.
+
+Actions:
+- Staged usage_report.md, output.csv and five traces from the user's machine.
+- Edited code/agent/llm.py; mock test passes; wrote it back.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-12T22:06:00+06:00] Free-tier only: chain several provider endpoints
+
+User Prompt:
+(translated from Bengali) "I cannot do anything that costs money. Let's keep several API keys: a Groq key, a Gemini key, several, so when one runs out it moves to the next. I did this in earlier competitions too; let's do it again."
+
+Agent Response Summary:
+Kept the earlier caveat (several keys from one Groq organization share one limit) and built the legitimate version: a chain of endpoints across providers and models, one key per provider. Design: a call goes to the first ready endpoint; a per-minute 429 puts that endpoint in a cooldown taken from retry-after or the message and the call moves on; a daily quota, a refused key (401/403) or an unknown model (400/404) retires the endpoint for the run; "Request too large" only skips that endpoint for requests at least that large. Vision calls go only to vision-capable endpoints, with images subsampled evenly to each endpoint's cap (Groq qwen 3). The cache key no longer includes provider or model, so an interrupted free-tier run resumes on the next day and replays answered calls at zero cost; main.py now exits with code 3 and says how many rows used fallbacks. Per-endpoint provider check at start. Usage report now breaks tokens, rate-limit hits and status down by endpoint. Groq reasoning default is "none" and GROQ_MAX_OUTPUT_TOKENS=1000 keeps requests under the free OTPM ceiling.
+
+Actions:
+- Rewrote code/agent/llm.py (Endpoint, chain routing, cooldowns, retirement, subsample, utf-8-sig .env reading); updated code/main.py, code/agent/usage.py, code/.env.example, code/README.md.
+- Fake-endpoint test: gemini-2.5-flash daily quota -> retired; flash-lite per-minute 429 -> cooldown then answered; Groq too-large -> skipped only for large requests; cached replay counted; usage table rendered. Mock agent test and offline sample run unchanged (37/37).
+- Wrote files back to the user's folder.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-12T22:23:00+06:00] First clean model-backed run (5 cases) and fixes from its traces
+
+User Prompt:
+PS> python code/main.py --limit 5
+Running 5 requests with gemini/gemini-2.5-flash -> gemini/gemini-2.5-flash-lite -> groq/qwen/qwen3.8-27b
+  OK   gemini/gemini-2.5-flash: ok
+  DROP gemini/gemini-2.5-flash-lite: HTTP 404: ... no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite
+  OK   groq/qwen/qwen3.8-27b: ok
+  5/5 done (8s)
+
+Agent Response Summary:
+The chain worked: 10 live calls, 17 cache hits, 0 fallbacks; the dead model was dropped by the provider check in seconds. The model chose tools on its own (get_limits, get_ab_test, inspect_creative, get_ad) and stopped with finish blocks. Reading every trace found three named errors:
+- case_38: the model invented a creative requirement ("show the featured Red Bull multipack and reference a participating retailer") that the request never states, its own vision checks failed both ads, and the plan funded nothing ($145 unallocated). Correction: a model-read requirement is accepted only when the request itself uses requirement language (requires, must, approval, cleared, slot, sign-off, go live, handoff); otherwise it is logged as an ignored guardrail event. Requirements from the request text and signed limit notes are unaffected.
+- case_36: the plan booked ad_09 (projected 26 units, $447 net on the $125 block, against 20 units and $375 for ad_11) but the writer's rationale said "Fund ad_11", using a wrong per-unit argument. Correction: every evidence row now carries planner_status (FUNDED, or the exact rule or ranking that excluded it), the writer prompt says that status is the truth, and a rationale check requires every funded ad to be named and forbids recommending an unfunded ad in the first sentence; one corrective retry, then the deterministic rationale.
+- case_43: the writer said ad_42 was rejected for its 7.41% return rate, but 7.41% passes the 10% limit; ad_42 simply cost more ($7.54 vs $4.15). Fixed by the same planner_status field.
+- Updated the example chain to gemini-3.5-flash-lite as the provider's own error message instructs.
+
+Actions:
+- Staged usage_report.md, output.csv and five traces; edited code/agent/agent.py, code/.env.example, code/README.md; mock and offline sample tests pass (37/37); wrote files back.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-12T22:34:00+06:00] 20-case model-backed run and fixes
+
+User Prompt:
+PS> python code/main.py --limit 20
+Running 20 requests with gemini/gemini-2.5-flash -> gemini/gemini-3.5-flash-lite -> groq/qwen/qwen3.8-27b
+  OK (all three endpoints)
+  20/20 done (203s)
+
+Agent Response Summary:
+Usage: 81 live calls (59 gemini-2.5-flash, 11 gemini-3.5-flash-lite, 11 groq qwen), 16 cache hits, 0 fallbacks; rate limits were absorbed by the chain (23 cooldowns). About 4 calls per case. The case_38 fix held (guardrail logged "ignored a creative requirement the request does not state"; ad_67 funded $145). Compared every allocation with the offline engine: 18 of 20 identical. The two differences were both "fund nothing":
+- case_61: request says "Placement approval requires the shipped creative to use the football-season first-app-session explainer." Vision judged one still image per ad and rejected all three (ad_64, ad_63, ad_164), so $140 stayed unallocated although ad_64's own file is football-season-app. Correction: when vision rejects every ad and the requirement comes from the request text, accept the single ad whose file name and CTA match the named creative.
+- case_52: the signed note says the only cleared render of the common storefront photo is its top 76% (to exclude another store address). Both arms serve the same photo, so vision correctly saw the address on both and rejected both. Correction: when every candidate serves the same file in the same played window, the requirement cannot distinguish them; it describes an edit to apply (the crop), so ads are ranked on performance (ad_71, $7.34 vs $8.80) and the guardrail is logged.
+- case_55: rationale said "recommend a follow-up creative test for ad_46" (its settled count is zero) but no proposed comparison was emitted. Correction: when the request asks for a test, or makes it conditional on a fact that holds, a standard proposed design is added if the writer gave none.
+Language fields reviewed on case_47, case_50 (test priced at $50 against $51 left, result Jan 31, fits), case_54 (block projection 11 vs 7) and case_41: grounded and consistent with the plan.
+
+Actions:
+- Staged usage_report.md, output.csv and 20 traces; edited code/agent/agent.py; mock, offline sample (37/37) and full offline evaluator runs pass; wrote the file back.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-12T23:22:00+06:00] Full 500 run: free daily quotas ran out after about 120 cases
+
+User Prompt:
+PS> python code/main.py
+Running 500 requests with gemini/gemini-2.5-flash -> gemini/gemini-3.5-flash-lite -> groq/qwen/qwen3.8-27b
+  ... 125/500 done (1500s) ... 500/500 done (1502s)
+*** 389 model calls could not be answered; those rows used deterministic fallbacks. ***
+gemini-2.5-flash, gemini-3.5-flash-lite and groq qwen: daily quota exhausted (HTTP 429).
+
+Agent Response Summary:
+The chain behaved as designed: every endpoint was retired only on a daily-quota 429, the run finished with a complete, valid 500-row CSV, and the exit message listed the missing calls. Named limit: at about 4 calls per case, the three free endpoints answered roughly 120 cases before their daily quotas ended. Searched current free tiers: Gemma 3 models on the Gemini API are listed at 14,400 requests per day, 30 requests per minute and 15,000 tokens per minute each, with separate quotas per model; the Cerebras open free tier has ended (trial now needs a payment method), so it is not used. Added Gemma support to the Gemini client: Gemma takes no system instruction and no JSON mode, so instructions are placed at the top of the user turn and JSON is parsed from text; Gemma 3 (4B and larger) accepts images, capped at 4 per call. Widened the example chain with gemini-3.1-flash-lite, gemma-3-27b-it and gemma-3-12b-it; the provider check drops any name the account cannot use.
+
+Actions:
+- Two web searches on free-tier limits; edited code/agent/llm.py, code/.env.example, code/README.md; fake-endpoint and mock tests pass; wrote files back.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-13T00:12:00+06:00] Second resume run, wrong Gemma names, model listing
+
+User Prompt:
+PS> python code/main.py  (resume run) ... gemma-3-27b-it and gemma-3-12b-it DROP with HTTP 404 "not found for API version v1beta" ... *** 236 model calls could not be answered ***  (Bengali) "why are there so many problems"
+
+Agent Response Summary:
+Progress, not a code fault: missing calls fell from 389 to 236; the first ~125 cases replayed from cache in 2 s. Named error: I had guessed Gemma model names; this account serves Gemma 4, not Gemma 3. Added code/list_models.py (prints only model names the keys can call, never keys). The user's listing showed gemma-4-31b-it, gemma-4-26b-a4b-it, several Gemini flash generations (3-flash-preview, 3.5, 3.6, 3.7, 3.8) each with its own quota, and Groq openai/gpt-oss-120b and gpt-oss-20b. Built the chain from those real names, strongest first. Named error found while doing so: Groq gpt-oss models have no reasoning_effort "none"; the client now sends "low" for them.
+
+Actions:
+- Wrote code/list_models.py; edited code/agent/llm.py and code/.env.example; wrote files back.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-13T07:02:00+06:00] Third resume run (6.6 hours): 97 calls left, two client bugs found
+
+User Prompt:
+PS> python code/main.py  (13-endpoint chain) ... DROP gemini-3.7-flash: no JSON object in model answer: 'developer'; DROP gemini-3.6-flash: '{"ok":'; DROP gemini-3.5-flash; DROP gemini-3-flash-preview ... 500/500 done (23951s) ... *** 97 model calls could not be answered *** ... groq/openai/gpt-oss-120b: unusable: HTTP 400 "Failed to validate JSON"; groq/openai/gpt-oss-20b: unusable: HTTP 400 "Tool choice is none, but model called a tool". (Bengali) "it took a full 6 hours"
+
+Agent Response Summary:
+Missing calls fell from 236 to 97. The run was slow because after the Gemini flash quotas ended, most remaining work went through Gemma 4, whose free tier allows few tokens per minute. Two named client bugs made it worse:
+- The provider check dropped four working Gemini 3.x flash models. Its 20-token answer budget was eaten by the models' thinking before the JSON was finished ('{"ok":'), and the parse failure was treated as a dead endpoint. Those four models, each with its own unused daily quota, never served a call. Correction: the check now allows 300 output tokens and passes on any successful HTTP reply.
+- Groq gpt-oss returned HTTP 400 for a bad generation (JSON validation failed, or a stray tool call). That is a property of one answer, not of the endpoint, but the client retired the endpoint. Correction: those 400s are now ordinary per-request errors (cooldown and move on); only other 400s and 404s retire an endpoint.
+Expectation: with four fresh Gemini 3.x quotas the remaining 97 calls should finish in minutes.
+
+Actions:
+- Edited code/agent/llm.py; fake-endpoint and mock tests pass; wrote it back.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-13T07:09:00+06:00] Deadline: package with what is cached
+
+User Prompt:
+(translated from Bengali) "Office ends at 6, I get home at 7; by then the submission time is over." (The fourth resume run was still working through cases 380 to 643.)
+
+Agent Response Summary:
+Switched to submitting before the user leaves. Added --cache-only to main.py: it replays every model answer already in code/.cache and sends nothing new, so the final CSV is rebuilt in seconds with the most model coverage available; any request whose calls were never answered uses the deterministic fallback, and the run says how many. The usage report now also lists, per endpoint, the provider's own token counts stored with every replayed answer, so the report reflects the real cost of the submitted CSV rather than zero. Added code/package_submission.py: checks output.csv (header, 500 case IDs, JSON arrays, single-line JSON, UTF-8, LF), stages code/ without caches, .env, pycache or sample traces into a flat code.zip, and builds chat_transcript.zip with log.txt and agent-trace.zip at its root. agent-trace/claude-ai/ holds a note that development happened in one hosted claude.ai chat with no local JSONL session file, and a copy of this log; no account data export could be obtained before the deadline (recorded omission).
+
+Actions:
+- Edited code/agent/llm.py, code/agent/usage.py, code/main.py, code/README.md; wrote code/package_submission.py; tested cache-only replay and the packager end to end in the workspace (500 rows OK, code.zip 522 files, integrity OK).
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-13T07:16:00+06:00] Cache replay showed 335 misses: set order broke cache keys
+
+User Prompt:
+(pasted) python code/main.py --cache-only -> 500 rows, "335 model calls could not be answered"; sample harness 37/37 allocations, 270/270 decision-metric fields; scored verdicts PASS 407, WARN 89, FAIL 4; package_submission.py: output.csv OK, code.zip 522 files, chat_transcript.zip OK.
+
+Agent Response Summary:
+Named error: the live run had only 97 unanswered calls, but a fresh process replaying the cache missed 335. Root cause: get_limits built its in_force_by_ad map by iterating a Python set of ad IDs, and string-set order changes between processes (hash randomization), so the agent's next prompt text, and therefore its cache key, differed in every new process. This also explains why each resumed run kept needing new live calls. Corrections: sort that map; and on a cache miss, try the other orders of each in_force_by_ad map so answers already paid for are found again.
+
+Actions:
+- Edited code/agent/tools.py and code/agent/llm.py (order_variants); unit check of the variant generator, mock and offline runs pass; wrote files back.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5
+
+## [2026-12-13T07:21:00+06:00] Final packaging run
+
+User Prompt:
+(pasted) cache-only rerun: 1283 answers replayed from cache, 333 calls fell back; evaluator PASS 407, WARN 89, FAIL 4; package_submission.py all checks OK.
+
+Agent Response Summary:
+The order fix did not change the miss count (333), so another prompt difference between processes remains; there was no time left before the deadline to trace it, and it is recorded here as a known limitation. Read evaluation.md: the 4 FAIL verdicts (case_106, case_205, case_275, case_352) were all creative recommendations whose source_id named a section of the writer payload ("request", "brief_excerpt", "rules") instead of a record. The evaluator caught what the agent's own validation let through. Correction: creative source_id values that are not real records are dropped. The usage report shows the provider token counts behind the 1,283 replayed answers (gemma-4-31b-it 436, gemini-3.1-flash-lite 326, gemma-4-26b-a4b-it 231, gemini-2.5-flash 201, gemini-3.5-flash-lite 52, gpt-oss-120b 6, gemini-3.8-flash 1). Told the user to rerun the three commands once and submit.
+
+Actions:
+- Staged evaluation.md and usage_report.md; edited code/agent/agent.py; wrote it back.
+
+Context:
+tool=Claude (claude.ai agent workspace)
+model=claude-opus-5-5

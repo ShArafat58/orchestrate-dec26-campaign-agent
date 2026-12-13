@@ -1,0 +1,259 @@
+{
+ "case_id": "case_176",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2064",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": true,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Delivery 2064 (Google Pixel) is not a fair benchmark because its outcome definition (messaging feature demo) does not match the client's success event (retained Fold8 switcher order).",
+   "Scope 1155 is ineligible (Texas, Android).",
+   "Eligible scope is scope_1154 (California, iOS)."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_176",
+   "as_of": "2026-03-28",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_09\", \"brief\": \"# Samsung · Make the Galaxy switch feel easier\\n\\n- **Campaign ID** `campaign_09`\\n\\n## What the campaign is about\\n\\nIncrease Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Fold8 switcher order.\\n- **Qualifying outcome** Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1154\", \"region\": \"California\", \"audience\": \"Fold8 shoppers checking how to move photos and files\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_41\", \"deliveries\": [\"delivery_2061\"], \"spend_usd\": 1205.36, \"qualifying_outcomes\": 195, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.18, \"secondary\": \"39/507\", \"secondary_rate_pct\": 7.69, \"secondary_settles_on\": null, \"funnel\": {\"featured_fold8_order_placed\": 507}, \"outcome_reports\": [\"outcome-report_4331"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will get the brief and inspect the reference delivery to see if its goal, audience, outcome definition, and measurement window match the client's request.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    },
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2064"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_09\", \"brief\": \"# Samsung · Make the Galaxy switch feel easier\\n\\n- **Campaign ID** `campaign_09`\\n\\n## What the campaign is about\\n\\nIncrease Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Fold8 switcher order.\\n- **Qualifying outcome** Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2064"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2064\", \"scope_id\": \"scope_1153\", \"delivery_date\": \"2026-03-17\", \"impressions\": 141135, \"clicks\": 3045, \"interactions\": 6210, \"video_starts\": null, \"spend_usd\": 1531.2, \"ad_id\": \"ad_44\"}, \"ad_source\": \"peer\", \"brand\": \"Google Pixel\", \"ad_copy\": \"Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦\", \"scope\": {\"scope_id\": \"scope_1153\", \"case_id\": null, \"region\": \"California\", \"audience\": \"Fold8 shoppers checking how to move photos and files\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I will get the peer ads to inspect competitor creatives and gather details as requested.",
+   "actions": [
+    {
+     "tool": "get_peer_ads",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_peer_ads",
+   "args": {},
+   "result_summary": "{\"peer_ads\": []}"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "I have checked the brief and the reference delivery, and determined that the reference delivery does not match the client's success criteria (it is a Google Pixel ad measuring messaging feature demo rather than retained Fold8 switcher orders), meaning Google Pixel cannot be used as a valid benchmark",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 10,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {},
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1155"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Delivery 2064 (Google Pixel) is not a fair benchmark because its outcome definition (messaging feature demo) does not match the client's success event (retained Fold8 switcher order).",
+     "Scope 1155 is ineligible (Texas, Android).",
+     "Eligible scope is scope_1154 (California, iOS)."
+    ]
+   }
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2064",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": true,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Delivery 2064 (Google Pixel) is not a fair benchmark because its outcome definition (messaging feature demo) does not match the client's success event (retained Fold8 switcher order).",
+     "Scope 1155 is ineligible (Texas, Android).",
+     "Eligible scope is scope_1154 (California, iOS)."
+    ]
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_1154"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1154",
+     "ad_id": "ad_41",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1154",
+     "ad_id": "ad_42",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1155",
+     "ad_id": "ad_42",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_09",
+  "delivery_2061",
+  "delivery_2062",
+  "delivery_2063",
+  "delivery_2064",
+  "outcome-report_4331",
+  "outcome-report_4333",
+  "outcome-report_4335",
+  "scope_1154",
+  "scope_1155",
+  "secondary-report_2116",
+  "secondary-report_2117",
+  "secondary-report_2118"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

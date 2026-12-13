@@ -1,0 +1,258 @@
+{
+ "case_id": "case_359",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2203",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": true,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The Anker soundcore reference delivery (delivery_2203) is not a fair benchmark because its outcome definition (engagement_interaction) does not match the client's retained order goal.",
+   "Peer creative data is unavailable to provide a specific creative suggestion.",
+   "Scope 1256 is ineligible for booking."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_359",
+   "as_of": "2026-07-18",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_25\", \"brief\": \"# JBL · Sell Soundgear Clips for everyday plans\\n\\n- **Campaign ID** `campaign_25`\\n\\n## What the campaign is about\\n\\nSell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Soundgear Clips order.\\n- **Qualifying outcome** One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.\\n\\n## Budget\\n\\n- **Total budget** USD 570.\\n- **Testing allowance** Up to USD 280 of the total.\\n- **Decision deadline** W"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1255\", \"region\": \"California\", \"audience\": \"Earbud shoppers looking at how Soundgear Clips fit\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 150.0, \"ad_id\": \"ad_117\", \"deliveries\": [\"delivery_2200\"], \"spend_usd\": 779.13, \"qualifying_outcomes\": 165, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.72, \"secondary\": \"33/396\", \"secondary_rate_pct\": 8.33, \"secondary_settles_on\": null, \"funnel\": {\"soundgear_order_placed\": 396}, \"outcome_reports\": [\"outcome-report_4622\"], \"se"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to fetch the reference delivery to evaluate the Anker soundcore benchmark, retrieve peer ads for creative inspiration, and check the performance of the current ads to determine the remaining budget and outcome potential.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2203"
+     }
+    },
+    {
+     "tool": "get_peer_ads",
+     "args": {}
+    },
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_1255"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2203"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2203\", \"scope_id\": \"scope_1254\", \"delivery_date\": \"2026-07-07\", \"impressions\": 77407, \"clicks\": 1518, \"interactions\": 3036, \"video_starts\": null, \"spend_usd\": 893.09, \"ad_id\": \"ad_122\"}, \"ad_source\": \"peer\", \"brand\": \"Anker soundcore\", \"ad_copy\": \"The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested. Anker soundcore AeroClip 2 Clear calls, open ears.\", \"scope\": {\"scope_id\": \"scope_1254\", \"case_id\": null, \"region\": \"California\", \"audience\": \"Earbud shoppers looking at how Soundgear Clips fit\", \"channel\": \"facebook_feed\", \"device\":"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_peer_ads",
+   "args": {},
+   "result_summary": "{\"peer_ads\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1255"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1255\", \"region\": \"California\", \"audience\": \"Earbud shoppers looking at how Soundgear Clips fit\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 150.0, \"ad_id\": \"ad_117\", \"deliveries\": [\"delivery_2200\"], \"spend_usd\": 779.13, \"qualifying_outcomes\": 165, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.72, \"secondary\": \"33/396\", \"secondary_rate_pct\": 8.33, \"secondary_settles_on\": null, \"funnel\": {\"soundgear_order_placed\": 396}, \"outcome_reports\": [\"outcome-report_4622\"], \"se"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "The reference delivery from Anker soundcore uses 'engagement_interaction' as its primary metric, which does not match the client's 'retained_eligible_soundgear_clips_order' outcome definition, making it an invalid benchmark for setting an engagement target. I have sufficient information to conclude ",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_117": 4.72,
+     "ad_118": 6.44
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1256"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "The Anker soundcore reference delivery (delivery_2203) is not a fair benchmark because its outcome definition (engagement_interaction) does not match the client's retained order goal.",
+     "Peer creative data is unavailable to provide a specific creative suggestion.",
+     "Scope 1256 is ineligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2203",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": true,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The Anker soundcore reference delivery (delivery_2203) is not a fair benchmark because its outcome definition (engagement_interaction) does not match the client's retained order goal.",
+     "Peer creative data is unavailable to provide a specific creative suggestion.",
+     "Scope 1256 is ineligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1255"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1255",
+     "ad_id": "ad_117",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1255",
+     "ad_id": "ad_118",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1256",
+     "ad_id": "ad_118",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_25",
+  "delivery_2200",
+  "delivery_2201",
+  "delivery_2202",
+  "delivery_2203",
+  "outcome-report_4622",
+  "outcome-report_4624",
+  "outcome-report_4626",
+  "scope_1255",
+  "scope_1256",
+  "secondary-report_2233",
+  "secondary-report_2234",
+  "secondary-report_2235"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

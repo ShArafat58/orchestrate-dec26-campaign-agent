@@ -1,0 +1,246 @@
+{
+ "case_id": "case_270",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Only scope_812 is eligible for spend.",
+   "Ad_102 is the most efficient ad in scope_812 with a cost per outcome of 8.92, which meets the secondary metric requirement of <= 8% cancellation rate (5.08%)."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_270",
+   "as_of": "2026-07-25",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_22\", \"brief\": \"# CHAGEE · Sell the new tiramisu teas\\n\\n- **Campaign ID** `campaign_22`\\n\\n## What the campaign is about\\n\\nSell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled featured-drink order.\\n- **Qualifying outcome** One fulfilled paid order for either featured drink, deduplicated by order ID.\\n\\n## Budget\\n\\n- **Total budget** USD 480.\\n- **Testing allowance** Up "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_812\", \"region\": \"Los Angeles\", \"audience\": \"Nearby tea shoppers who checked the pickup menu\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_102\", \"deliveries\": [\"delivery_1563\"], \"spend_usd\": 936.88, \"qualifying_outcomes\": 105, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 8.92, \"secondary\": \"21/413\", \"secondary_rate_pct\": 5.08, \"secondary_settles_on\": null, \"funnel\": {\"featured_drink_order_placed\": 413}, \"outcome_reports\": [\"outcome-report_3290\"],"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have analyzed the performance data for all eligible scopes and ads, and since scope_812 is the only eligible scope with a positive budget cap, I will recommend booking the most efficient ad within that scope.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_102",
+     "ad_101"
+    ],
+    "value_per_outcome": {
+     "ad_102": 8.92,
+     "ad_101": 19.12
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_813",
+     "scope_814"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Only scope_812 is eligible for spend.",
+     "Ad_102 is the most efficient ad in scope_812 with a cost per outcome of 8.92, which meets the secondary metric requirement of <= 8% cancellation rate (5.08%)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Only scope_812 is eligible for spend.",
+     "Ad_102 is the most efficient ad in scope_812 with a cost per outcome of 8.92, which meets the secondary metric requirement of <= 8% cancellation rate (5.08%)."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_812"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_812",
+     "ad_id": "ad_102",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_812",
+     "ad_id": "ad_101",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_813",
+     "ad_id": "ad_102",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_813",
+     "ad_id": "ad_101",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_814",
+     "ad_id": "ad_102",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_814",
+     "ad_id": "ad_101",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 16
+  }
+ ],
+ "viewed_sources": [
+  "campaign_22",
+  "delivery_1563",
+  "delivery_1564",
+  "delivery_1565",
+  "delivery_1566",
+  "delivery_1567",
+  "delivery_1568",
+  "outcome-report_3290",
+  "outcome-report_3292",
+  "outcome-report_3294",
+  "outcome-report_3296",
+  "outcome-report_3298",
+  "outcome-report_3300",
+  "scope_812",
+  "scope_813",
+  "scope_814",
+  "secondary-report_1632",
+  "secondary-report_1633",
+  "secondary-report_1634",
+  "secondary-report_1635",
+  "secondary-report_1636",
+  "secondary-report_1637"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

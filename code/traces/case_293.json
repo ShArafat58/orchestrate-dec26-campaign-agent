@@ -1,0 +1,402 @@
+{
+ "case_id": "case_293",
+ "constraints": {
+  "min_outcomes": 8,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [
+   {
+    "name": "Seattle video",
+    "items": [
+     [
+      "ad_13",
+      "scope_291",
+      60.0
+     ]
+    ],
+    "projected_outcomes": 12.0,
+    "projected_sec_num": 3.0,
+    "projected_sec_den": 20.0
+   },
+   {
+    "name": "Boston text",
+    "items": [
+     [
+      "ad_12",
+      "scope_292",
+      60.0
+     ]
+    ],
+    "projected_outcomes": 8.0,
+    "projected_sec_num": 1.0,
+    "projected_sec_den": 20.0
+   }
+  ],
+  "option_conflicts": [
+   [
+    "Seattle video",
+    "Two-market bundle"
+   ],
+   [
+    "Boston text",
+    "Two-market bundle"
+   ]
+  ],
+  "disagreements": [
+   "single_block model=True text=False"
+  ],
+  "llm_notes": [
+   "The Seattle video option (3/20 = 15%) and Two-market bundle (2/30 = 6.6%? No, 1+1=2 uninstalls / 12+18=30 installs = 6.6%? Wait, the prompt says 1 from 12 and 1 from 18, total 2/30 = 6.6% which is < 10%. Re-evaluating: The bundle is complia",
+   "The bundle provides 17 outcomes for $100, while Boston text provides 8 for $60. The bundle is the optimal choice."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_293",
+   "as_of": "2026-06-02",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_03\", \"brief\": \"# Starbucks · From ad click to first app order\\n\\n- **Campaign ID** `campaign_03`\\n\\n## What the campaign is about\\n\\nGet adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compa"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_291\", \"region\": \"Seattle\", \"audience\": \"new eligible iPhone customers\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 80.0, \"ad_id\": \"ad_13\", \"deliveries\": [\"delivery_756\"], \"spend_usd\": 105.0, \"qualifying_outcomes\": 23, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.57, \"secondary\": \"4/50\", \"secondary_rate_pct\": 8.0, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_install\": 50}, \"outcome_reports\": [\"outcome-report_1511\"], \"secondary_reports\": [\"secondary-repo"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have evaluated the three fixed booking options against the 10% secondary metric limit and the $120 budget, confirming that the Seattle video option (15% uninstall rate) and the Two-market bundle (11.1% uninstall rate) fail the secondary metric constraint, while the Boston text option (5% uninstall",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "constraint",
+   "rule": "fixed booking options read from request",
+   "options": [
+    {
+     "name": "Seattle video",
+     "items": [
+      [
+       "ad_13",
+       "scope_291",
+       60.0
+      ]
+     ],
+     "projected_outcomes": 12.0,
+     "projected_sec_num": 3.0,
+     "projected_sec_den": 20.0
+    },
+    {
+     "name": "Boston text",
+     "items": [
+      [
+       "ad_12",
+       "scope_292",
+       60.0
+      ]
+     ],
+     "projected_outcomes": 8.0,
+     "projected_sec_num": 1.0,
+     "projected_sec_den": 20.0
+    }
+   ],
+   "conflicts": [
+    [
+     "Seattle video",
+     "Two-market bundle"
+    ],
+    [
+     "Boston text",
+     "Two-market bundle"
+    ]
+   ]
+  },
+  {
+   "step": 6,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": 8,
+    "single_block": true,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_12"
+    ],
+    "value_per_outcome": {
+     "ad_12": 7.5
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [
+     {
+      "name": "Seattle video",
+      "items": [
+       {
+        "ad_id": "ad_13",
+        "scope_id": "scope_291",
+        "usd": 60
+       }
+      ],
+      "projected_outcomes": 12,
+      "projected_secondary_numerator": 3,
+      "projected_secondary_denominator": 20
+     },
+     {
+      "name": "Boston text",
+      "items": [
+       {
+        "ad_id": "ad_12",
+        "scope_id": "scope_292",
+        "usd": 60
+       }
+      ],
+      "projected_outcomes": 8,
+      "projected_secondary_numerator": 1,
+      "projected_secondary_denominator": 20
+     },
+     {
+      "name": "Two-market bundle",
+      "items": [
+       {
+        "ad_id": "ad_13",
+        "scope_id": "scope_291",
+        "usd": 42
+       },
+       {
+        "ad_id": "ad_12",
+        "scope_id": "scope_292",
+        "usd": 58
+       }
+      ],
+      "projected_outcomes": 17,
+      "projected_secondary_numerator": 2,
+      "projected_secondary_denominator": 30
+     }
+    ],
+    "option_conflicts": [
+     [
+      "Seattle video",
+      "Two-market bundle"
+     ],
+     [
+      "Boston text",
+      "Two-market bundle"
+     ]
+    ],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "The Seattle video option (3/20 = 15%) and Two-market bundle (2/30 = 6.6%? No, 1+1=2 uninstalls / 12+18=30 installs = 6.6%? Wait, the prompt says 1 from 12 and 1 from 18, total 2/30 = 6.6% which is < 10%. Re-evaluating: The bundle is compliant. Seattle video is 3/20 = 15% (Fail). Boston text is 1/20 = 5% (Pass). Bundle is 2/30 = 6.6% (Pass).",
+     "The bundle provides 17 outcomes for $100, while Boston text provides 8 for $60. The bundle is the optimal choice."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": 8,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [
+     {
+      "name": "Seattle video",
+      "items": [
+       [
+        "ad_13",
+        "scope_291",
+        60.0
+       ]
+      ],
+      "projected_outcomes": 12.0,
+      "projected_sec_num": 3.0,
+      "projected_sec_den": 20.0
+     },
+     {
+      "name": "Boston text",
+      "items": [
+       [
+        "ad_12",
+        "scope_292",
+        60.0
+       ]
+      ],
+      "projected_outcomes": 8.0,
+      "projected_sec_num": 1.0,
+      "projected_sec_den": 20.0
+     }
+    ],
+    "option_conflicts": [
+     [
+      "Seattle video",
+      "Two-market bundle"
+     ],
+     [
+      "Boston text",
+      "Two-market bundle"
+     ]
+    ],
+    "disagreements": [
+     "single_block model=True text=False"
+    ],
+    "llm_notes": [
+     "The Seattle video option (3/20 = 15%) and Two-market bundle (2/30 = 6.6%? No, 1+1=2 uninstalls / 12+18=30 installs = 6.6%? Wait, the prompt says 1 from 12 and 1 from 18, total 2/30 = 6.6% which is < 10%. Re-evaluating: The bundle is complia",
+     "The bundle provides 17 outcomes for $100, while Boston text provides 8 for $60. The bundle is the optimal choice."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "plan",
+   "mode": "fixed_options",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_291"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_292"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_291",
+     "ad_id": "ad_13",
+     "fundable": true,
+     "reasons": [],
+     "cap": 62.0
+    },
+    {
+     "scope_id": "scope_291",
+     "ad_id": "ad_12",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 12.07% fails <= 10%"
+     ],
+     "cap": 80.0
+    },
+    {
+     "scope_id": "scope_292",
+     "ad_id": "ad_12",
+     "fundable": true,
+     "reasons": [],
+     "cap": 64.0
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_13",
+    "rationale does not name funded ad_12"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 10,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_13",
+    "rationale does not name funded ad_12"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "campaign_03",
+  "delivery_756",
+  "delivery_757",
+  "delivery_758",
+  "outcome-report_1511",
+  "outcome-report_1513",
+  "outcome-report_1515",
+  "scope_291",
+  "scope_292",
+  "secondary-report_825",
+  "secondary-report_826",
+  "secondary-report_827"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

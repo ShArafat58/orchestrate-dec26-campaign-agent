@@ -1,0 +1,321 @@
+{
+ "case_id": "case_456",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_194",
+   "ad_195"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_195": "Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+   "ad_194": "Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_456",
+   "as_of": "2026-03-26",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_09\", \"brief\": \"# Samsung · Make the Galaxy switch feel easier\\n\\n- **Campaign ID** `campaign_09`\\n\\n## What the campaign is about\\n\\nIncrease Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Fold8 switcher order.\\n- **Qualifying outcome** Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1303\", \"region\": \"California\", \"audience\": \"Phone switchers comparing the Fold8 with their current model\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_195\", \"deliveries\": [\"delivery_2268\"], \"spend_usd\": 775.44, \"qualifying_outcomes\": 93, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 8.34, \"secondary\": \"28/427\", \"secondary_rate_pct\": 6.56, \"secondary_settles_on\": null, \"funnel\": {\"featured_fold8_order_placed\": 427}, \"outcome_reports\": [\"outcome-re"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify if the 'Quick Share' label is visible in the played windows of the two candidate ads and analyze the results of the completed A/B test to determine which edit is eligible for renewal.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_195",
+      "delivery_id": "delivery_2268",
+      "question": "Do viewers see a Fold8 screen explicitly labeled Quick Share?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_194",
+      "delivery_id": "delivery_2269",
+      "question": "Do viewers see a Fold8 screen explicitly labeled Quick Share?"
+     }
+    },
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_456"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_195",
+    "delivery_id": "delivery_2268",
+    "question": "Do viewers see a Fold8 screen explicitly labeled Quick Share?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_195\", \"question\": \"Do viewers see a Fold8 screen explicitly labeled Quick Share?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": \"00:00.0–00:05.2\", \"delivery_id\": \"delivery_2268\", \"media\": [\"fold8-quick-share-2640137879781161.mp4\"], \"copy\": \"Explore what you can do on the Galaxy Z Fold8.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_194",
+    "delivery_id": "delivery_2269",
+    "question": "Do viewers see a Fold8 screen explicitly labeled Quick Share?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_194\", \"question\": \"Do viewers see a Fold8 screen explicitly labeled Quick Share?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": \"00:07.8–00:12.0\", \"delivery_id\": \"delivery_2269\", \"media\": [\"fold8-quick-share-2640137879781161.mp4\"], \"copy\": \"Explore what you can do on the Galaxy Z Fold8.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_456"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_456\", \"design\": {\"changed_element\": \"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"reported_on\": \"2026-03-25\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_2269\", \"ad_id\": \"ad_194\", \"scope_id\": \"scope_1303\", \"region\": \"California\", \"audience\": \"Phone switchers comparing the Fold8 with their current model\", \"scope_eligible\": 1,"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_456"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_456\", \"design\": {\"changed_element\": \"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"reported_on\": \"2026-03-25\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_2269\", \"ad_id\": \"ad_194\", \"scope_id\": \"scope_1303\", \"region\": \"California\", \"audience\": \"Phone switchers comparing the Fold8 with their current model\", \"scope_eligible\": 1,"
+  },
+  {
+   "step": 11,
+   "kind": "tool",
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2268"
+   },
+   "result_summary": "{\"delivery_id\": \"delivery_2268\", \"segments\": [{\"segment_id\": \"video-segment_528\", \"window\": \"00:00.0–00:01.7\", \"start_ms\": 0, \"end_ms\": 1667, \"playbacks_at_start\": 11879, \"playbacks_at_end\": 9384, \"retention_pct\": 79.0, \"cta_clicks\": 47, \"cta_clicks_per_100_starts\": 0.4}, {\"segment_id\": \"video-segment_529\", \"window\": \"00:01.7–00:03.7\", \"start_ms\": 1667, \"end_ms\": 3700, \"playbacks_at_start\": 9384, \"playbacks_at_end\": 7364, \"retention_pct\": 78.5, \"cta_clicks\": 78, \"cta_clicks_per_100_starts\": 0.83}, {\"segment_id\": \"video-segment_530\", \"window\": \"00:03.7–00:05.2\", \"start_ms\": 3700, \"end_ms\": 5200"
+  },
+  {
+   "step": 12,
+   "kind": "tool",
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2269"
+   },
+   "result_summary": "{\"delivery_id\": \"delivery_2269\", \"segments\": [{\"segment_id\": \"video-segment_525\", \"window\": \"00:07.8–00:09.1\", \"start_ms\": 7800, \"end_ms\": 9147, \"playbacks_at_start\": 14918, \"playbacks_at_end\": 11785, \"retention_pct\": 79.0, \"cta_clicks\": 54, \"cta_clicks_per_100_starts\": 0.36}, {\"segment_id\": \"video-segment_526\", \"window\": \"00:09.1–00:10.8\", \"start_ms\": 9147, \"end_ms\": 10789, \"playbacks_at_start\": 11785, \"playbacks_at_end\": 9249, \"retention_pct\": 78.5, \"cta_clicks\": 91, \"cta_clicks_per_100_starts\": 0.77}, {\"segment_id\": \"video-segment_527\", \"window\": \"00:10.8–00:12.0\", \"start_ms\": 10789, \"end_m"
+  },
+  {
+   "step": 13,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_194",
+    "ad_195"
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_194",
+     "ad_195"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_195": "Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "ad_194": "Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 15,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_195",
+     "scope": {
+      "scope_id": "scope_1303"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1303",
+     "ad_id": "ad_195",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1303",
+     "ad_id": "ad_194",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1304",
+     "ad_id": "ad_45",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 17,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_456",
+  "ad_194",
+  "ad_195",
+  "campaign_09",
+  "delivery_2268",
+  "delivery_2269",
+  "delivery_2270",
+  "outcome-report_4769",
+  "outcome-report_5224",
+  "outcome-report_5225",
+  "scope_1303",
+  "scope_1304",
+  "secondary-report_2293",
+  "secondary-report_2294",
+  "secondary-report_2295",
+  "video-segment_525",
+  "video-segment_526",
+  "video-segment_527",
+  "video-segment_528",
+  "video-segment_529",
+  "video-segment_530"
+ ],
+ "creative_checks": {
+  "ad_195": {
+   "ad_id": "ad_195",
+   "question": "Do viewers see a Fold8 screen explicitly labeled Quick Share?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": "00:00.0–00:05.2",
+   "delivery_id": "delivery_2268",
+   "media": [
+    "fold8-quick-share-2640137879781161.mp4"
+   ],
+   "copy": "Explore what you can do on the Galaxy Z Fold8.",
+   "cta": "Learn More"
+  },
+  "ad_194": {
+   "ad_id": "ad_194",
+   "question": "Do viewers see a Fold8 screen explicitly labeled Quick Share?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": "00:07.8–00:12.0",
+   "delivery_id": "delivery_2269",
+   "media": [
+    "fold8-quick-share-2640137879781161.mp4"
+   ],
+   "copy": "Explore what you can do on the Galaxy Z Fold8.",
+   "cta": "Learn More"
+  }
+ },
+ "contract_check": []
+}

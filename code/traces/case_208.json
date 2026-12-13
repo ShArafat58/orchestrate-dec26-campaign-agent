@@ -1,0 +1,249 @@
+{
+ "case_id": "case_208",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Only scope_766 is eligible for spend.",
+   "ad_28 is the most efficient performer in the eligible scope.",
+   "Secondary metric (transfer failure rate) is below the 10% limit for both ads in the eligible scope."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_208",
+   "as_of": "2026-03-14",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_06\", \"brief\": \"# AT&T · Switch the whole household\\n\\n- **Campaign ID** `campaign_06`\\n\\n## What the campaign is about\\n\\nGet households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activatio"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_766\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Households pricing a switch while keeping their four phones\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": 145.0, \"ad_id\": \"ad_28\", \"deliveries\": [\"delivery_1484\"], \"spend_usd\": 737.16, \"qualifying_outcomes\": 132, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.58, \"secondary\": \"10/175\", \"secondary_rate_pct\": 5.71, \"secondary_settles_on\": null, \"funnel\": {\"household_switch_started\": 175}, \"outcome_reports\": [\"outcome-"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have analyzed the performance data for the eligible scope (scope_766) and determined that ad_28 is the most efficient performer with a cost per outcome of 5.58 and a secondary metric rate of 5.71%, which is well within the 10% limit.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_28",
+     "ad_29"
+    ],
+    "value_per_outcome": {
+     "ad_28": 5.58,
+     "ad_29": 8.78
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_767",
+     "scope_768"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Only scope_766 is eligible for spend.",
+     "ad_28 is the most efficient performer in the eligible scope.",
+     "Secondary metric (transfer failure rate) is below the 10% limit for both ads in the eligible scope."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Only scope_766 is eligible for spend.",
+     "ad_28 is the most efficient performer in the eligible scope.",
+     "Secondary metric (transfer failure rate) is below the 10% limit for both ads in the eligible scope."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_766"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_766",
+     "ad_id": "ad_28",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_766",
+     "ad_id": "ad_29",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_767",
+     "ad_id": "ad_28",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_767",
+     "ad_id": "ad_29",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_768",
+     "ad_id": "ad_28",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_768",
+     "ad_id": "ad_29",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 17
+  }
+ ],
+ "viewed_sources": [
+  "campaign_06",
+  "delivery_1484",
+  "delivery_1485",
+  "delivery_1486",
+  "delivery_1487",
+  "delivery_1488",
+  "delivery_1489",
+  "outcome-report_3123",
+  "outcome-report_3125",
+  "outcome-report_3127",
+  "outcome-report_3129",
+  "outcome-report_3131",
+  "outcome-report_3133",
+  "scope_766",
+  "scope_767",
+  "scope_768",
+  "secondary-report_1553",
+  "secondary-report_1554",
+  "secondary-report_1555",
+  "secondary-report_1556",
+  "secondary-report_1557",
+  "secondary-report_1558"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

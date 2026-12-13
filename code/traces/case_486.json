@@ -1,0 +1,212 @@
+{
+ "case_id": "case_486",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_486",
+   "as_of": "2026-09-18",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_14\", \"brief\": \"# DraftKings · Get football fans through their first app session\\n\\n- **Campaign ID** `campaign_14`\\n\\n## What the campaign is about\\n\\nGet eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per eligible first app open.\\n- **Qualifying outcome** One attributed first app open after an eligible new install.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to U"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_183\", \"region\": \"designated area A\", \"audience\": \"Eligible adults exploring their first fantasy football app\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 140.0, \"ad_id\": \"ad_63\", \"deliveries\": [\"delivery_608\"], \"spend_usd\": 614.18, \"qualifying_outcomes\": 91, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.75, \"secondary\": \"15/410\", \"secondary_rate_pct\": 3.66, \"secondary_settles_on\": null, \"funnel\": {\"eligible_app_install\": 462}, \"outcome_reports\": [\"outcome-report_12"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will examine the completed AB test to identify the specific creative edit that led to the improvement in eligible attributed first app opens.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_486"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_486"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_486\", \"design\": {\"changed_element\": \"This is the DraftKings control in designated area A. The caption opens with “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the…” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Install Now” to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The DraftKings control ran on Faceboo"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_486"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_486\", \"design\": {\"changed_element\": \"This is the DraftKings control in designated area A. The caption opens with “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the…” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Install Now” to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The DraftKings control ran on Faceboo"
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_165",
+     "scope": {
+      "scope_id": "scope_183"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_183",
+     "ad_id": "ad_63",
+     "fundable": true,
+     "reasons": [],
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_183",
+     "ad_id": "ad_165",
+     "fundable": true,
+     "reasons": [],
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_184",
+     "ad_id": "ad_64",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_486",
+  "campaign_14",
+  "delivery_608",
+  "delivery_609",
+  "delivery_610",
+  "outcome-report_1272",
+  "outcome-report_1274",
+  "outcome-report_1276",
+  "scope_183",
+  "scope_184",
+  "secondary-report_700",
+  "secondary-report_701",
+  "secondary-report_702"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

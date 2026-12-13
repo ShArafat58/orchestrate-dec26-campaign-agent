@@ -1,0 +1,291 @@
+{
+ "case_id": "case_52",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_167",
+   "ad_71"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_71": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+   "ad_167": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_52",
+   "as_of": "2026-05-22",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_16\", \"brief\": \"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaign ID** `campaign_16`\\n\\n## What the campaign is about\\n\\nBring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified in-store purchase.\\n- **Qualifying outcome** One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\\n\\n## Budget\\n\\n- **Total budget** USD 450.\\n- **Testing allowance** Up to USD 220 of the total.\\n- **Dec"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_191\", \"region\": \"Nashik\", \"audience\": \"Shoppers living near a participating Amul parlour\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 150.0, \"ad_id\": \"ad_71\", \"deliveries\": [\"delivery_621\"], \"spend_usd\": 352.23, \"qualifying_outcomes\": 48, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.34, \"secondary\": \"30/327\", \"secondary_rate_pct\": 9.17, \"secondary_settles_on\": null, \"funnel\": {\"parlour_directions_tap\": 606}, \"outcome_reports\": [\"outcome-report_1298\"], \"secon"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "Inspect the creative for ad_71 and ad_167 to verify the storefront artwork clearance requirement.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_71",
+      "question": "Is the common storefront photo rendered only in the top 76% of its height with the supplied Nashik caption and CTA unchanged, excluding any other store address?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_167",
+      "question": "Is the common storefront photo rendered only in the top 76% of its height with the supplied Nashik caption and CTA unchanged, excluding any other store address?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71",
+    "question": "Is the common storefront photo rendered only in the top 76% of its height with the supplied Nashik caption and CTA unchanged, excluding any other store address?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_71\", \"question\": \"Is the common storefront photo rendered only in the top 76% of its height with the supplied Nashik caption and CTA unchanged, excluding any other store address?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"nashik-scooping-parlour-1931441694681199.jpg\"], \"copy\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_167",
+    "question": "Is the common storefront photo rendered only in the top 76% of its height with the supplied Nashik caption and CTA unchanged, excluding any other store address?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_167\", \"question\": \"Is the common storefront photo rendered only in the top 76% of its height with the supplied Nashik caption and CTA unchanged, excluding any other store address?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"nashik-scooping-parlour-1931441694681199.jpg\"], \"copy\": \"Visit the Panchvati parlour in Nashik for this campaign.\\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\", \"cta\": "
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_52"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_52\", \"design\": {\"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\", \"reported_on\": \"2026-05-22\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_621\", \"ad_id\": \"ad_71\", \"scope_id\": \"scope_191\", \"region\": \"Nashik\", \"audience\": \"Shoppers living near a participating Amul parlour\", \"scope_eligible\": 1, \"date\": \"2026-03-19\", \"spend_usd\": 352.23, \"impressions\": 60183, \"clicks\": 1992, "
+  },
+  {
+   "step": 10,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_167",
+    "ad_71"
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_167",
+     "ad_71"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_71": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "ad_167": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_191"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_191",
+     "ad_id": "ad_71",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_191",
+     "ad_id": "ad_167",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_192",
+     "ad_id": "ad_72",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_193",
+     "ad_id": "ad_167",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 15
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_52",
+  "ad_167",
+  "ad_71",
+  "campaign_16",
+  "delivery_621",
+  "delivery_622",
+  "delivery_623",
+  "delivery_624",
+  "outcome-report_1298",
+  "outcome-report_1300",
+  "outcome-report_1302",
+  "outcome-report_1304",
+  "scope_191",
+  "scope_192",
+  "scope_193",
+  "secondary-report_714",
+  "secondary-report_715",
+  "secondary-report_716",
+  "secondary-report_717"
+ ],
+ "creative_checks": {
+  "ad_71": {
+   "ad_id": "ad_71",
+   "question": "Is the common storefront photo rendered only in the top 76% of its height with the supplied Nashik caption and CTA unchanged, excluding any other store address?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "nashik-scooping-parlour-1931441694681199.jpg"
+   ],
+   "copy": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+   "cta": "Learn more"
+  },
+  "ad_167": {
+   "ad_id": "ad_167",
+   "question": "Is the common storefront photo rendered only in the top 76% of its height with the supplied Nashik caption and CTA unchanged, excluding any other store address?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "nashik-scooping-parlour-1931441694681199.jpg"
+   ],
+   "copy": "Visit the Panchvati parlour in Nashik for this campaign.\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+   "cta": "Learn more"
+  }
+ },
+ "contract_check": []
+}

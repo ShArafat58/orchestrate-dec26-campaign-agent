@@ -1,0 +1,248 @@
+{
+ "case_id": "case_414",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": 27.0,
+   "setup_fee_usd": 6.0,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_414",
+   "as_of": "2026-09-23",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_20\", \"brief\": \"# Nike · Sell the Air Monarch IV on and off the field\\n\\n- **Campaign ID** `campaign_20`\\n\\n## What the campaign is about\\n\\nSell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Air Monarch IV order.\\n- **Qualifying outcome** One Air Monarch IV order paid, fulfilled and retained after the exercise return window.\\n\\n## Budget\\n\\n- **Total budget** USD 540.\\n- **Testing allowance** Up to USD 270 of the total.\\n- **De"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_321\", \"region\": \"California\", \"audience\": \"eligible Air Monarch IV shoppers\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 91.0, \"ad_id\": \"ad_92\", \"deliveries\": [\"delivery_801\"], \"spend_usd\": 92.0, \"qualifying_outcomes\": 26, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.54, \"secondary\": \"4/53\", \"secondary_rate_pct\": 7.55, \"secondary_settles_on\": null, \"funnel\": {\"air_monarch_order_placed\": 53}, \"outcome_reports\": [\"outcome-report_1601\"], \"secondary_reports\": [\"second"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to identify all approved rollout placements in California and New York by checking the limits for both scopes to see if any other ads have signed rollout clearances.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_321"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_322"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_321"
+   },
+   "result_summary": "{\"scope_id\": \"scope_321\", \"in_force_by_ad\": {\"ad_92\": \"ad-limit_61\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_60\", \"ad_id\": \"ad_92\", \"max_spend_usd\": 83.0, \"remaining_capacity\": null, \"effective_on\": \"2026-09-18\", \"reason\": \"Provisional clearance before the placement review.\"}, {\"limit_id\": \"ad-limit_61\", \"ad_id\": \"ad_92\", \"max_spend_usd\": 73.0, \"remaining_capacity\": null, \"effective_on\": \"2026-09-22\", \"reason\": \"Signed placement clearance for the current rollout.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_322"
+   },
+   "result_summary": "{\"scope_id\": \"scope_322\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": 27.0,
+     "setup_fee_usd": 6.0,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_321"
+     },
+     "allocation_usd": 73
+    },
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_322"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 41,
+   "verdicts": [
+    {
+     "scope_id": "scope_321",
+     "ad_id": "ad_92",
+     "fundable": true,
+     "reasons": [],
+     "cap": 73.0
+    },
+    {
+     "scope_id": "scope_321",
+     "ad_id": "ad_93",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 13.11% fails <= 10%"
+     ],
+     "cap": 91.0
+    },
+    {
+     "scope_id": "scope_322",
+     "ad_id": "ad_93",
+     "fundable": true,
+     "reasons": [],
+     "cap": 70.0
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_92",
+    "rationale does not name funded ad_93"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 13,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_92",
+    "rationale does not name funded ad_93"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 15,
+   "kind": "guardrail",
+   "rule": "request asks for a test but the writer proposed none; added the standard design"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_60",
+  "ad-limit_61",
+  "campaign_20",
+  "delivery_801",
+  "delivery_802",
+  "delivery_803",
+  "outcome-report_1601",
+  "outcome-report_1603",
+  "outcome-report_1605",
+  "scope_321",
+  "scope_322",
+  "secondary-report_870",
+  "secondary-report_871",
+  "secondary-report_872"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

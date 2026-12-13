@@ -1,0 +1,239 @@
+{
+ "case_id": "case_480",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_58 is capped by ad-limit_379 (135.0 USD) and ad_61 is capped by ad-limit_381 (67.0 USD); both have already spent 392.72 USD."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_480",
+   "as_of": "2026-04-08",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_13\", \"brief\": \"# Fanout · Publish the first cross-post\\n\\n- **Campaign ID** `campaign_13`\\n\\n## What the campaign is about\\n\\nHelp small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first confirmed cross-post.\\n- **Qualifying outcome** One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\\n\\n## Budget\\n\\n- **Total budget** USD 560.\\n- **Testing a"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_955\", \"region\": \"US Eastern\", \"audience\": \"Workspace admins preparing to publish the same update in two channels\", \"channel\": \"composer_setup_prompt\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_58\", \"deliveries\": [\"delivery_1773\"], \"spend_usd\": 392.72, \"qualifying_outcomes\": 76, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.17, \"secondary\": \"28/320\", \"secondary_rate_pct\": 8.75, \"secondary_settles_on\": null, \"funnel\": {\"announcement_scheduled\": 320}, \"outcome_reports\": [\"o"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify the current spend against the limits for both scopes to determine if any additional spend is available, as the overview suggests they are already over their limits.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_955"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_956"
+     }
+    },
+    {
+     "tool": "get_brief",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_955"
+   },
+   "result_summary": "{\"scope_id\": \"scope_955\", \"in_force_by_ad\": {\"ad_58\": \"ad-limit_379\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_378\", \"ad_id\": \"ad_58\", \"max_spend_usd\": 135.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-02\", \"reason\": \"Provisional allocation before review of workspaces that can connect both assigned test channels.\"}, {\"limit_id\": \"ad-limit_379\", \"ad_id\": \"ad_58\", \"max_spend_usd\": 135.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-07\", \"reason\": \"Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be trans"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_956"
+   },
+   "result_summary": "{\"scope_id\": \"scope_956\", \"in_force_by_ad\": {\"ad_61\": \"ad-limit_381\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_381\", \"ad_id\": \"ad_61\", \"max_spend_usd\": 67.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-07\", \"reason\": \"Approved local backup capacity.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_13\", \"brief\": \"# Fanout · Publish the first cross-post\\n\\n- **Campaign ID** `campaign_13`\\n\\n## What the campaign is about\\n\\nHelp small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first confirmed cross-post.\\n- **Qualifying outcome** One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\\n\\n## Budget\\n\\n- **Total budget** USD 560.\\n- **Testing a"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "I have the spend and limits for the ads in the eligible scopes; both ad_58 and ad_61 have already exceeded their in-force limits (135.0 and 67.0 respectively) with a current spend of 392.72 each, meaning no additional spend is available.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [],
+    "value_per_outcome": {},
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": null,
+    "notes": [
+     "ad_58 is capped by ad-limit_379 (135.0 USD) and ad_61 is capped by ad-limit_381 (67.0 USD); both have already spent 392.72 USD."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_58 is capped by ad-limit_379 (135.0 USD) and ad_61 is capped by ad-limit_381 (67.0 USD); both have already spent 392.72 USD."
+    ]
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_955"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_955",
+     "ad_id": "ad_58",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_956",
+     "ad_id": "ad_61",
+     "fundable": true,
+     "reasons": [],
+     "cap": 67.0
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_58"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_378",
+  "ad-limit_379",
+  "ad-limit_381",
+  "campaign_13",
+  "delivery_1773",
+  "delivery_1774",
+  "outcome-report_3726",
+  "outcome-report_3728",
+  "scope_955",
+  "scope_956",
+  "secondary-report_1842",
+  "secondary-report_1843"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

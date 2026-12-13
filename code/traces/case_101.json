@@ -1,0 +1,268 @@
+{
+ "case_id": "case_101",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_101",
+   "ad_102"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_102": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+   "ad_101": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_101",
+   "as_of": "2026-07-24",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_22\", \"brief\": \"# CHAGEE · Sell the new tiramisu teas\\n\\n- **Campaign ID** `campaign_22`\\n\\n## What the campaign is about\\n\\nSell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled featured-drink order.\\n- **Qualifying outcome** One fulfilled paid order for either featured drink, deduplicated by order ID.\\n\\n## Budget\\n\\n- **Total budget** USD 480.\\n- **Testing allowance** Up "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1113\", \"region\": \"Los Angeles\", \"audience\": \"Local tea shoppers checking what they can order for pickup\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_102\", \"deliveries\": [\"delivery_2005\"], \"spend_usd\": 709.17, \"qualifying_outcomes\": 161, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.4, \"secondary\": \"21/357\", \"secondary_rate_pct\": 5.88, \"secondary_settles_on\": null, \"funnel\": {\"featured_drink_order_placed\": 357}, \"outcome_reports\": [\"outcome-rep"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "We need to inspect the creative images for ad_101 and ad_102 to check if they show a single served cocoa-topped cup of Da Hong Pao with Cap (and no matcha hero or two served drinks).",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_101",
+      "question": "Does the image show a single served cocoa-topped cup of Da Hong Pao with Cap only, with no matcha hero or two served drinks?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_102",
+      "question": "Does the image show a single served cocoa-topped cup of Da Hong Pao with Cap only, with no matcha hero or two served drinks?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101",
+    "question": "Does the image show a single served cocoa-topped cup of Da Hong Pao with Cap only, with no matcha hero or two served drinks?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_101\", \"question\": \"Does the image show a single served cocoa-topped cup of Da Hong Pao with Cap only, with no matcha hero or two served drinks?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"tiramisu-teas-1-1714832280077078-02.jpg\"], \"copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102",
+    "question": "Does the image show a single served cocoa-topped cup of Da Hong Pao with Cap only, with no matcha hero or two served drinks?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_102\", \"question\": \"Does the image show a single served cocoa-topped cup of Da Hong Pao with Cap only, with no matcha hero or two served drinks?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"tiramisu-teas-1-1714832280077078-01.jpg\"], \"copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_101",
+    "ad_102"
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_101",
+     "ad_102"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_102": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+     "ad_101": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_1113"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1113",
+     "ad_id": "ad_102",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1113",
+     "ad_id": "ad_101",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1114",
+     "ad_id": "ad_106",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ad_101",
+  "ad_102",
+  "campaign_22",
+  "delivery_2005",
+  "delivery_2006",
+  "delivery_2007",
+  "outcome-report_4213",
+  "outcome-report_4215",
+  "outcome-report_4217",
+  "scope_1113",
+  "scope_1114",
+  "secondary-report_2068",
+  "secondary-report_2069",
+  "secondary-report_2070"
+ ],
+ "creative_checks": {
+  "ad_101": {
+   "ad_id": "ad_101",
+   "question": "Does the image show a single served cocoa-topped cup of Da Hong Pao with Cap only, with no matcha hero or two served drinks?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "tiramisu-teas-1-1714832280077078-02.jpg"
+   ],
+   "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+   "cta": null
+  },
+  "ad_102": {
+   "ad_id": "ad_102",
+   "question": "Does the image show a single served cocoa-topped cup of Da Hong Pao with Cap only, with no matcha hero or two served drinks?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "tiramisu-teas-1-1714832280077078-01.jpg"
+   ],
+   "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+   "cta": null
+  }
+ },
+ "contract_check": []
+}

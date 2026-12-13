@@ -1,0 +1,231 @@
+{
+ "case_id": "case_593",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_593",
+   "as_of": "2026-11-14",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_30\", \"brief\": \"# GitHub · Get more teams to complete a first GitHub Copilot app workflow\\n\\n- **Campaign ID** `campaign_30`\\n\\n## What the campaign is about\\n\\nGet developers and maintainers in the US Northeast and on the West Coast to download the GitHub Copilot app and complete their first verified workflow in a practice organization.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified completed workflow.\\n- **Qualifying outcome** One first completed starter workflow after an attributed new installation, verified against the exercise’s expected ou"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1041\", \"region\": \"Northeast\", \"audience\": \"Maintainers who opened the Copilot app setup guide\", \"channel\": \"app_acquisition\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_139\", \"deliveries\": [\"delivery_1893\"], \"spend_usd\": 248.28, \"qualifying_outcomes\": 66, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.76, \"secondary\": \"42/411\", \"secondary_rate_pct\": 10.22, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_copilot_app_install\": 411}, \"outcome_reports\": [\"outcome-rep"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 6,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 7,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 8,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1041"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1041",
+     "ad_id": "ad_139",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1041",
+     "ad_id": "ad_140",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1042",
+     "ad_id": "ad_139",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1042",
+     "ad_id": "ad_140",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1043",
+     "ad_id": "ad_139",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1043",
+     "ad_id": "ad_140",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_139"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 10,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_139"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_30",
+  "delivery_1893",
+  "delivery_1894",
+  "delivery_1895",
+  "delivery_1896",
+  "delivery_1897",
+  "delivery_1898",
+  "outcome-report_3982",
+  "outcome-report_3984",
+  "outcome-report_3986",
+  "outcome-report_3988",
+  "outcome-report_3990",
+  "outcome-report_3992",
+  "scope_1041",
+  "scope_1042",
+  "scope_1043",
+  "secondary-report_1962",
+  "secondary-report_1963",
+  "secondary-report_1964",
+  "secondary-report_1965",
+  "secondary-report_1966",
+  "secondary-report_1967"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

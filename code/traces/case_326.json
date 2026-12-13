@@ -1,0 +1,323 @@
+{
+ "case_id": "case_326",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": "scheduled-post preview wording with checklist",
+  "allowed_ads": [
+   "ad_61"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Ad 61 is the only ad meeting the creative requirement.",
+   "Scope 1241 is ineligible.",
+   "Secondary metric failure rate for ad 61 is 8.2%, which is within the 12% limit."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_326",
+   "as_of": "2026-04-09",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_13\", \"brief\": \"# Fanout · Publish the first cross-post\\n\\n- **Campaign ID** `campaign_13`\\n\\n## What the campaign is about\\n\\nHelp small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first confirmed cross-post.\\n- **Qualifying outcome** One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\\n\\n## Budget\\n\\n- **Total budget** USD 560.\\n- **Testing a"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1240\", \"region\": \"US Eastern\", \"audience\": \"Teams checking the preview before publishing to both channels\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_58\", \"deliveries\": [\"delivery_2181\"], \"spend_usd\": 216.54, \"qualifying_outcomes\": 45, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.81, \"secondary\": \"18/186\", \"secondary_rate_pct\": 9.68, \"secondary_settles_on\": null, \"funnel\": {\"announcement_scheduled\": 186}, \"outcome_reports\": [\"outcome-r"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to inspect the creative for ad_58, ad_61, and ad_59 to determine which ones contain the required 'scheduled-post preview wording with checklist' to satisfy the placement approval criteria.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_58",
+      "question": "Does the creative contain scheduled-post preview wording with checklist?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_61",
+      "question": "Does the creative contain scheduled-post preview wording with checklist?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_59",
+      "question": "Does the creative contain scheduled-post preview wording with checklist?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58",
+    "question": "Does the creative contain scheduled-post preview wording with checklist?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_58\", \"question\": \"Does the creative contain scheduled-post preview wording with checklist?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [], \"copy\": \"Schedule a test post\\nOpen on the calendar\", \"cta\": \"Schedule a test post\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61",
+    "question": "Does the creative contain scheduled-post preview wording with checklist?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_61\", \"question\": \"Does the creative contain scheduled-post preview wording with checklist?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [], \"copy\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\", \"cta\": \"Schedule a test post\"}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_59",
+    "question": "Does the creative contain scheduled-post preview wording with checklist?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_59\", \"question\": \"Does the creative contain scheduled-post preview wording with checklist?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [], \"copy\": \"Schedule a test post\\nOpen on the calendar\\nScheduling checklist\", \"cta\": \"Schedule a test post\"}"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "Ad 61 is the only ad that contains both 'scheduled post preview' and 'checklist' in its copy, satisfying the placement requirement.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": "scheduled-post preview wording with checklist",
+    "allowed_ads": [
+     "ad_61"
+    ],
+    "value_per_outcome": {
+     "ad_61": 4.81
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1241"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Ad 61 is the only ad meeting the creative requirement.",
+     "Scope 1241 is ineligible.",
+     "Secondary metric failure rate for ad 61 is 8.2%, which is within the 12% limit."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used model judgement",
+   "allowed": [
+    "ad_61"
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": "scheduled-post preview wording with checklist",
+    "allowed_ads": [
+     "ad_61"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Ad 61 is the only ad meeting the creative requirement.",
+     "Scope 1241 is ineligible.",
+     "Secondary metric failure rate for ad 61 is 8.2%, which is within the 12% limit."
+    ]
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_1240"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1240",
+     "ad_id": "ad_58",
+     "fundable": false,
+     "reasons": [
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1240",
+     "ad_id": "ad_61",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1241",
+     "ad_id": "ad_59",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad_58",
+  "ad_59",
+  "ad_61",
+  "campaign_13",
+  "delivery_2181",
+  "delivery_2182",
+  "delivery_2183",
+  "outcome-report_4582",
+  "outcome-report_4584",
+  "outcome-report_4586",
+  "scope_1240",
+  "scope_1241",
+  "secondary-report_2218",
+  "secondary-report_2219",
+  "secondary-report_2220"
+ ],
+ "creative_checks": {
+  "ad_58": {
+   "ad_id": "ad_58",
+   "question": "Does the creative contain scheduled-post preview wording with checklist?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [],
+   "copy": "Schedule a test post\nOpen on the calendar",
+   "cta": "Schedule a test post"
+  },
+  "ad_61": {
+   "ad_id": "ad_61",
+   "question": "Does the creative contain scheduled-post preview wording with checklist?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [],
+   "copy": "Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist",
+   "cta": "Schedule a test post"
+  },
+  "ad_59": {
+   "ad_id": "ad_59",
+   "question": "Does the creative contain scheduled-post preview wording with checklist?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [],
+   "copy": "Schedule a test post\nOpen on the calendar\nScheduling checklist",
+   "cta": "Schedule a test post"
+  }
+ },
+ "contract_check": []
+}

@@ -1,0 +1,211 @@
+{
+ "case_id": "case_202",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The discrepancy between 'featured_units_ordered' and 'qualifying_outcomes' is due to the definition of the success event, which deducts canceled or returned units.",
+   "Scope 422 is ineligible for this buy.",
+   "Ad 09 is more cost-effective than Ad 11 within the eligible scope 421."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_202",
+   "as_of": "2026-12-18",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_02\", \"brief\": \"# Target · Sell more Apple gifts\\n\\n- **Campaign ID** `campaign_02`\\n\\n## What the campaign is about\\n\\nSell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.\\n\\n## Success criteria\\n\\n- **Primary metric** Net fulfilled units of featured Apple products sold through Target, within the campaign budget.\\n- **Qualifying outcome** One paid, fulfilled unit of a featured SKU att"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_421\", \"region\": \"Twin Cities\", \"audience\": \"Gift shoppers checking stock for same-day Apple pickup\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_09\", \"deliveries\": [\"delivery_955\"], \"spend_usd\": 590.05, \"qualifying_outcomes\": 105, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.62, \"secondary\": \"20/520\", \"secondary_rate_pct\": 3.85, \"secondary_settles_on\": null, \"funnel\": {\"featured_units_ordered\": 520}, \"outcome_reports\": [\"outcome-report_195"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have reviewed the performance data for the eligible scope (scope_421) and the funnel metrics provided in the evidence overview, which explain the discrepancy between orders and confirmed outcomes as a result of cancellations/returns.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_09",
+     "ad_11"
+    ],
+    "value_per_outcome": {
+     "ad_09": 5.62,
+     "ad_11": 7.87
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_422"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "The discrepancy between 'featured_units_ordered' and 'qualifying_outcomes' is due to the definition of the success event, which deducts canceled or returned units.",
+     "Scope 422 is ineligible for this buy.",
+     "Ad 09 is more cost-effective than Ad 11 within the eligible scope 421."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The discrepancy between 'featured_units_ordered' and 'qualifying_outcomes' is due to the definition of the success event, which deducts canceled or returned units.",
+     "Scope 422 is ineligible for this buy.",
+     "Ad 09 is more cost-effective than Ad 11 within the eligible scope 421."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_421"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_421",
+     "ad_id": "ad_09",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_421",
+     "ad_id": "ad_11",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_422",
+     "ad_id": "ad_09",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_02",
+  "delivery_955",
+  "delivery_956",
+  "delivery_957",
+  "outcome-report_1952",
+  "outcome-report_1954",
+  "outcome-report_1957",
+  "scope_421",
+  "scope_422",
+  "secondary-report_1024",
+  "secondary-report_1025",
+  "secondary-report_1026"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

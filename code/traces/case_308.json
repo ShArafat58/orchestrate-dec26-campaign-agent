@@ -1,0 +1,264 @@
+{
+ "case_id": "case_308",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": true,
+  "block_prices": {
+   "scope_482|ad_131": 112.0,
+   "scope_482|ad_132": 55.0
+  },
+  "projection_rounding": true,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": true,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_131 secondary rate 7.92% <= 10% limit",
+   "ad_132 secondary rate 7.04% <= 10% limit",
+   "ad_131 projection: (112/617.33)*70 = 12.7 -> 12",
+   "ad_132 projection: (55/617.33)*98 = 8.7 -> 8",
+   "Only scope_482 is eligible for Texas sandbox enrollment."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_308",
+   "as_of": "2026-08-27",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_28\", \"brief\": \"# LinkedIn · Get B2B marketers to launch their first LinkedIn ad\\n\\n- **Campaign ID** `campaign_28`\\n\\n## What the campaign is about\\n\\nGet B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first campaign published.\\n- **Qualifying outcome** One first campaign per eligible organization reaches published status in the sandbox.\\n\\n## Budget\\n\\n- **Total budget** USD 510.\\n- **Testing allowance"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_482\", \"region\": \"Texas\", \"audience\": \"New advertiser teams who opened the setup checklist\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_131\", \"deliveries\": [\"delivery_1048\"], \"spend_usd\": 617.33, \"qualifying_outcomes\": 70, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 8.82, \"secondary\": \"16/202\", \"secondary_rate_pct\": 7.92, \"secondary_settles_on\": null, \"funnel\": {\"sandbox_campaign_draft_created\": 202}, \"outcome_reports\": [\"outcome-report_21"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have evaluated the available scopes and ad blocks for the Texas sandbox enrollment, ensuring all secondary failure rates are below the 10% limit and calculating projected outcomes based on the provided formula.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": true,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_131",
+     "ad_132"
+    ],
+    "value_per_outcome": {
+     "ad_131": 8.82,
+     "ad_132": 6.3
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_483"
+    ],
+    "fixed_options": [
+     {
+      "name": "ad_131_block",
+      "items": [
+       {
+        "ad_id": "ad_131",
+        "scope_id": "scope_482",
+        "usd": 112.0
+       }
+      ],
+      "projected_outcomes": 12,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     },
+     {
+      "name": "ad_132_block",
+      "items": [
+       {
+        "ad_id": "ad_132",
+        "scope_id": "scope_482",
+        "usd": 55.0
+       }
+      ],
+      "projected_outcomes": 8,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "option_conflicts": [
+     [
+      "ad_131_block",
+      "ad_132_block"
+     ]
+    ],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_131 secondary rate 7.92% <= 10% limit",
+     "ad_132 secondary rate 7.04% <= 10% limit",
+     "ad_131 projection: (112/617.33)*70 = 12.7 -> 12",
+     "ad_132 projection: (55/617.33)*98 = 8.7 -> 8",
+     "Only scope_482 is eligible for Texas sandbox enrollment."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": true,
+    "block_prices": {
+     "scope_482|ad_131": 112.0,
+     "scope_482|ad_132": 55.0
+    },
+    "projection_rounding": true,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": true,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_131 secondary rate 7.92% <= 10% limit",
+     "ad_132 secondary rate 7.04% <= 10% limit",
+     "ad_131 projection: (112/617.33)*70 = 12.7 -> 12",
+     "ad_132 projection: (55/617.33)*98 = 8.7 -> 8",
+     "Only scope_482 is eligible for Texas sandbox enrollment."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "single_block",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_482"
+     },
+     "allocation_usd": 112
+    }
+   ],
+   "unallocated": 8,
+   "verdicts": [
+    {
+     "scope_id": "scope_482",
+     "ad_id": "ad_131",
+     "fundable": true,
+     "reasons": [],
+     "cap": 112.0
+    },
+    {
+     "scope_id": "scope_482",
+     "ad_id": "ad_132",
+     "fundable": true,
+     "reasons": [],
+     "cap": 55.0
+    },
+    {
+     "scope_id": "scope_483",
+     "ad_id": "ad_131",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "no signed block quote for this ad and scope"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer_check",
+   "problems": [
+    "first sentence recommends ['ad_132'] which the plan does not fund"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 9,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 10,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_28",
+  "delivery_1048",
+  "delivery_1049",
+  "delivery_1050",
+  "outcome-report_2170",
+  "outcome-report_2171",
+  "outcome-report_2173",
+  "scope_482",
+  "scope_483",
+  "secondary-report_1117",
+  "secondary-report_1118",
+  "secondary-report_1119"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

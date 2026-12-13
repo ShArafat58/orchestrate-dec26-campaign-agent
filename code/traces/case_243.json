@@ -1,0 +1,239 @@
+{
+ "case_id": "case_243",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ],
+    "cap_usd": 155.0,
+    "effective_on": "2026-06-21",
+    "source": "model"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": 42.0,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Only scope_447 is eligible for this campaign.",
+   "Ad 123 has a return rate of 8.0%, which meets the <= 8% requirement.",
+   "Ad 124 has a return rate of 6.0%, which meets the <= 8% requirement."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_243",
+   "as_of": "2026-06-21",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_26\", \"brief\": \"# Bose · Sell the Bose Coastal Collection before it sells out\\n\\n- **Campaign ID** `campaign_26`\\n\\n## What the campaign is about\\n\\nSell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from eligible orders after returns and ad spend.\\n- **Qualifying outcome** A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\\n\\n## Budget\\n\\n- **Total budget** US"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_447\", \"region\": \"New York\", \"audience\": \"Shoppers looking for Bose Coastal Collection stock\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_123\", \"deliveries\": [\"delivery_994\"], \"spend_usd\": 969.72, \"qualifying_outcomes\": 192, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.05, \"secondary\": \"46/575\", \"secondary_rate_pct\": 8.0, \"secondary_settles_on\": null, \"funnel\": {\"coastal_order_placed\": 580}, \"outcome_reports\": [\"outcome-report_2043\"], \"second"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have identified the eligible scope (scope_447) and the performance metrics for the two ads within that scope, and I will now calculate the net contribution per ad to determine which one to book.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_123",
+     "ad_124"
+    ],
+    "value_per_outcome": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_123",
+       "ad_124"
+      ],
+      "cap_usd": 155.0
+     }
+    ],
+    "exclude_scopes": [
+     "scope_448"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Only scope_447 is eligible for this campaign.",
+     "Ad 123 has a return rate of 8.0%, which meets the <= 8% requirement.",
+     "Ad 124 has a return rate of 6.0%, which meets the <= 8% requirement."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_123",
+       "ad_124"
+      ],
+      "cap_usd": 155.0,
+      "effective_on": "2026-06-21",
+      "source": "model"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": 42.0,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Only scope_447 is eligible for this campaign.",
+     "Ad 123 has a return rate of 8.0%, which meets the <= 8% requirement.",
+     "Ad 124 has a return rate of 6.0%, which meets the <= 8% requirement."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_447"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_447",
+     "ad_id": "ad_123",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_447",
+     "ad_id": "ad_124",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_448",
+     "ad_id": "ad_123",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_26",
+  "delivery_994",
+  "delivery_995",
+  "delivery_996",
+  "outcome-report_2043",
+  "outcome-report_2045",
+  "outcome-report_2047",
+  "scope_447",
+  "scope_448",
+  "secondary-report_1063",
+  "secondary-report_1064",
+  "secondary-report_1065"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

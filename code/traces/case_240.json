@@ -1,0 +1,291 @@
+{
+ "case_id": "case_240",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_135",
+     "ad_136"
+    ],
+    "cap_usd": 125.0,
+    "effective_on": "2026-10-10",
+    "source": "model"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2106",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Delivery 2106 is not a valid benchmark due to mismatched outcome definitions.",
+   "Only scope 1184 is eligible for booking.",
+   "Ad 135 has a lower cost per outcome than ad 136."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_240",
+   "as_of": "2026-10-10",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_29\", \"brief\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified agent-change review.\\n- **Qualifying outcome** Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\\n\\n## Budget\\n\\n- **Total budget** USD 660"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1183\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_2106\"], \"spend_usd\": 401.96, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": [], \"notes\": []}, {\"sc"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will evaluate the reference delivery to determine if it is a valid benchmark and then check the performance of the eligible ads in scope_1184 to provide the final booking parameters.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2106"
+     }
+    },
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_1184"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2106"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2106\", \"scope_id\": \"scope_1183\", \"delivery_date\": \"2026-09-08\", \"impressions\": 25596, \"clicks\": 508, \"interactions\": 1100, \"video_starts\": 5196, \"spend_usd\": 401.96, \"ad_id\": \"ad_135\"}, \"ad_source\": \"campaign\", \"brand\": \"Cursor\", \"ad_copy\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\", \"scope\": {\"scope_id\": \"scope_1183\", \"case_id\": \"case_240\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"channel\": \"facebook_feed\", \"device\""
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1184"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1184\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_2103\"], \"spend_usd\": 425.6, \"qualifying_outcomes\": 76, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.6, \"secondary\": \"16/160\", \"secondary_rate_pct\": 10.0, \"secondary_settles_on\": null, \"funnel\": {\"starter_review_opened\": 160}, \"outcome_reports\": [\"outcome-report_4418\"], \"seco"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "The reference delivery 2106 is not a usable benchmark because its outcome definition (landing_engaged_session) does not match the client's success event (first_submitted_review_of_passing_agent_change), and I have sufficient performance data for the eligible scope 1184 to proceed with booking.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_135",
+     "ad_136"
+    ],
+    "value_per_outcome": {
+     "ad_135": 5.6,
+     "ad_136": 7.09
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_135",
+       "ad_136"
+      ],
+      "cap_usd": 125.0
+     }
+    ],
+    "exclude_scopes": [
+     "scope_1183",
+     "scope_1185"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Delivery 2106 is not a valid benchmark due to mismatched outcome definitions.",
+     "Only scope 1184 is eligible for booking.",
+     "Ad 135 has a lower cost per outcome than ad 136."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_135",
+       "ad_136"
+      ],
+      "cap_usd": 125.0,
+      "effective_on": "2026-10-10",
+      "source": "model"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2106",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Delivery 2106 is not a valid benchmark due to mismatched outcome definitions.",
+     "Only scope 1184 is eligible for booking.",
+     "Ad 135 has a lower cost per outcome than ad 136."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1184"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1183",
+     "ad_id": "ad_135",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1184",
+     "ad_id": "ad_135",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1184",
+     "ad_id": "ad_136",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1185",
+     "ad_id": "ad_136",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "campaign_29",
+  "delivery_2103",
+  "delivery_2104",
+  "delivery_2105",
+  "delivery_2106",
+  "outcome-report_4418",
+  "outcome-report_4420",
+  "outcome-report_4422",
+  "scope_1183",
+  "scope_1184",
+  "scope_1185",
+  "secondary-report_2152",
+  "secondary-report_2153",
+  "secondary-report_2154"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,257 @@
+{
+ "case_id": "case_618",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_618",
+   "as_of": "2026-03-24",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_09\", \"brief\": \"# Samsung · Make the Galaxy switch feel easier\\n\\n- **Campaign ID** `campaign_09`\\n\\n## What the campaign is about\\n\\nIncrease Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Fold8 switcher order.\\n- **Qualifying outcome** Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1447\", \"region\": \"California\", \"audience\": \"People switching to Fold8 who want to keep their chats\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_41\", \"deliveries\": [\"delivery_2459\"], \"spend_usd\": 1671.74, \"qualifying_outcomes\": 308, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.43, \"secondary\": \"28/504\", \"secondary_rate_pct\": 5.56, \"secondary_settles_on\": null, \"funnel\": {\"featured_fold8_order_placed\": 504}, \"outcome_reports\": [\"outcome-repo"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to determine if the proposed creative comparison ('would showing the exact workflow earlier change qualified orders?') is applicable to the current ads and if it should affect today's spend, while also verifying the creative content of the eligible ads.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_41",
+      "delivery_id": "delivery_2459",
+      "question": "Does this ad show a workflow for carrying over conversations?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_42",
+      "delivery_id": "delivery_2460",
+      "question": "Does this ad show a workflow for Quick Share?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41",
+    "delivery_id": "delivery_2459",
+    "question": "Does this ad show a workflow for carrying over conversations?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_41\", \"question\": \"Does this ad show a workflow for carrying over conversations?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2459\", \"media\": [\"fold8-keep-group-chats-1127073049896464.mp4\"], \"copy\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42",
+    "delivery_id": "delivery_2460",
+    "question": "Does this ad show a workflow for Quick Share?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_42\", \"question\": \"Does this ad show a workflow for Quick Share?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2460\", \"media\": [\"fold8-quick-share-2640137879781161.mp4\"], \"copy\": \"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_1447"
+     },
+     "allocation_usd": 95
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_1448"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1447",
+     "ad_id": "ad_41",
+     "fundable": true,
+     "reasons": [],
+     "cap": 95.0
+    },
+    {
+     "scope_id": "scope_1447",
+     "ad_id": "ad_45",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 15.00% fails <= 10%"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1448",
+     "ad_id": "ad_42",
+     "fundable": true,
+     "reasons": [],
+     "cap": 90.0
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "ad_41",
+  "ad_42",
+  "campaign_09",
+  "delivery_2459",
+  "delivery_2460",
+  "delivery_2461",
+  "outcome-report_5154",
+  "outcome-report_5156",
+  "outcome-report_5158",
+  "scope_1447",
+  "scope_1448",
+  "secondary-report_2470",
+  "secondary-report_2471",
+  "secondary-report_2472"
+ ],
+ "creative_checks": {
+  "ad_41": {
+   "ad_id": "ad_41",
+   "question": "Does this ad show a workflow for carrying over conversations?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2459",
+   "media": [
+    "fold8-keep-group-chats-1127073049896464.mp4"
+   ],
+   "copy": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+   "cta": "Learn More"
+  },
+  "ad_42": {
+   "ad_id": "ad_42",
+   "question": "Does this ad show a workflow for Quick Share?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2460",
+   "media": [
+    "fold8-quick-share-2640137879781161.mp4"
+   ],
+   "copy": "Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.",
+   "cta": "Learn More"
+  }
+ },
+ "contract_check": []
+}

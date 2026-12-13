@@ -1,0 +1,257 @@
+{
+ "case_id": "case_402",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_402",
+   "as_of": "2026-12-16",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_15\", \"brief\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified multipack order.\\n- **Qualifying outcome** Count a paid, fulfilled order for the featured pack once.\\n\\n## Budget\\n\\n- **Total budget** USD 720.\\n- **Testing allowance** Up to USD 360 of the total.\\n- **Decision deadlin"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1425\", \"region\": \"Greater London\", \"audience\": \"Grocery shoppers who opened the retailer finder for a festive pack\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 145.0, \"ad_id\": \"ad_67\", \"deliveries\": [\"delivery_2430\"], \"spend_usd\": 1622.61, \"qualifying_outcomes\": 231, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.02, \"secondary\": \"44/825\", \"secondary_rate_pct\": 5.33, \"secondary_settles_on\": null, \"funnel\": {\"retailer_order_started\": 825}, \"outcome_reports\": [\"out"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to investigate the creatives of ad_67 and ad_70 to see if they correspond to the proposed creative comparison regarding retailer availability and the festive montage.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_67",
+      "delivery_id": "delivery_2430",
+      "question": "Does retailer availability appear before the festive montage?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_70",
+      "delivery_id": "delivery_2432",
+      "question": "Does retailer availability appear before the festive montage?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67",
+    "delivery_id": "delivery_2430",
+    "question": "Does retailer availability appear before the festive montage?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_67\", \"question\": \"Does retailer availability appear before the festive montage?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2430\", \"media\": [\"festive-plans-1-1141689365129194.mp4\"], \"copy\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_70",
+    "delivery_id": "delivery_2432",
+    "question": "Does retailer availability appear before the festive montage?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_70\", \"question\": \"Does retailer availability appear before the festive montage?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2432\", \"media\": [\"festive-plans-2-4732549503647523.mp4\"], \"copy\": \"A season full of plans? Red Bull gives you wiiings to do it all and make the most of every festive moment. Red Bull\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1425"
+     },
+     "allocation_usd": 52
+    },
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_1426"
+     },
+     "allocation_usd": 83
+    }
+   ],
+   "unallocated": 10,
+   "verdicts": [
+    {
+     "scope_id": "scope_1425",
+     "ad_id": "ad_67",
+     "fundable": true,
+     "reasons": [],
+     "cap": 52.0
+    },
+    {
+     "scope_id": "scope_1425",
+     "ad_id": "ad_70",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 13.04% fails <= 8%"
+     ],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1426",
+     "ad_id": "ad_68",
+     "fundable": true,
+     "reasons": [],
+     "cap": 83.0
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "ad_67",
+  "ad_70",
+  "campaign_15",
+  "delivery_2430",
+  "delivery_2431",
+  "delivery_2432",
+  "outcome-report_5096",
+  "outcome-report_5098",
+  "outcome-report_5100",
+  "scope_1425",
+  "scope_1426",
+  "secondary-report_2441",
+  "secondary-report_2442",
+  "secondary-report_2443"
+ ],
+ "creative_checks": {
+  "ad_67": {
+   "ad_id": "ad_67",
+   "question": "Does retailer availability appear before the festive montage?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2430",
+   "media": [
+    "festive-plans-1-1141689365129194.mp4"
+   ],
+   "copy": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+   "cta": "Learn more"
+  },
+  "ad_70": {
+   "ad_id": "ad_70",
+   "question": "Does retailer availability appear before the festive montage?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2432",
+   "media": [
+    "festive-plans-2-4732549503647523.mp4"
+   ],
+   "copy": "A season full of plans? Red Bull gives you wiiings to do it all and make the most of every festive moment. Red Bull",
+   "cta": "Learn more"
+  }
+ },
+ "contract_check": []
+}

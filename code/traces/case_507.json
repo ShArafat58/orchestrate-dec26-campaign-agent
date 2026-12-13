@@ -1,0 +1,224 @@
+{
+ "case_id": "case_507",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_507",
+   "as_of": "2026-11-08",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_08\", \"brief\": \"# Apple · Get more shoppers to price a phone trade-in\\n\\n- **Campaign ID** `campaign_08`\\n\\n## What the campaign is about\\n\\nEncourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed eligible trade-in estimate.\\n- **Qualifying outcome** Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.\\n\\n## Budget\\n\\n- **Total budget** USD 780.\\n- **Te"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_586\", \"region\": \"California\", \"audience\": \"Phone owners comparing the upgrade price after trade-in\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_37\", \"deliveries\": [\"delivery_1206\"], \"spend_usd\": 1142.24, \"qualifying_outcomes\": 209, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.47, \"secondary\": \"88/1100\", \"secondary_rate_pct\": 8.0, \"secondary_settles_on\": null, \"funnel\": {\"trade_in_estimate_started\": 1317}, \"outcome_reports\": [\"outcome-report_2"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will check for any limit notes for the eligible scope to ensure there are no hidden constraints before finalizing the budget allocation.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_586"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_586"
+   },
+   "result_summary": "{\"scope_id\": \"scope_586\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I need to verify the spend and outcome data for each ad in the eligible scope to determine which creative is more efficient.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_586"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_586"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_586\", \"region\": \"California\", \"audience\": \"Phone owners comparing the upgrade price after trade-in\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_37\", \"deliveries\": [\"delivery_1206\"], \"spend_usd\": 1142.24, \"qualifying_outcomes\": 209, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.47, \"secondary\": \"88/1100\", \"secondary_rate_pct\": 8.0, \"secondary_settles_on\": null, \"funnel\": {\"trade_in_estimate_started\": 1317}, \"outcome_reports\": [\"outcome-report_2"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 10,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_37",
+     "scope": {
+      "scope_id": "scope_586"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_586",
+     "ad_id": "ad_37",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_586",
+     "ad_id": "ad_38",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_587",
+     "ad_id": "ad_37",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_08",
+  "delivery_1206",
+  "delivery_1207",
+  "delivery_1208",
+  "outcome-report_2523",
+  "outcome-report_2525",
+  "outcome-report_2527",
+  "scope_586",
+  "scope_587",
+  "secondary-report_1275",
+  "secondary-report_1276",
+  "secondary-report_1277"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

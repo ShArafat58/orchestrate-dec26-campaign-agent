@@ -1,0 +1,292 @@
+{
+ "case_id": "case_85",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The secondary metric for Arm B (ad_174) is pending and settles on 2026-10-22, which is after the cutoff and decision deadline, so the creative edit cannot be applied yet."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_85",
+   "as_of": "2026-10-17",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_21\", \"brief\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campaign is about\\n\\nTurn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first app order.\\n- **Qualifying outcome** One paid, fulfilled first order after an attributed new installation.\\n\\n## Budget\\n\\n- **Total budget** USD 740.\\n- **Testing allo"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_213\", \"region\": \"Colorado\", \"audience\": \"Mobile shoppers checking early access in the PUMA app\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_97\", \"deliveries\": [\"delivery_654\"], \"spend_usd\": 476.84, \"qualifying_outcomes\": 84, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.68, \"secondary\": \"63/665\", \"secondary_rate_pct\": 9.47, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_app_install\": 1219}, \"outcome_reports\": [\"outcome-report_1364\"]"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "Inspect the completed A/B test referenced in the case to review fulfilled first app orders.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_85"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_85"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_85\", \"design\": {\"changed_element\": \"This is the PUMA control in Colorado. The caption opens with “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The PUMA control ran on Instagram feed in Colorado on 2026-10-02.\", \"reported_on\": \"2026-10-15\"}"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "Inspect the secondary metric status and settlement date for ad_174 before concluding whether the A/B test is fully settled.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_213"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_213"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_213\", \"region\": \"Colorado\", \"audience\": \"Mobile shoppers checking early access in the PUMA app\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_97\", \"deliveries\": [\"delivery_654\"], \"spend_usd\": 476.84, \"qualifying_outcomes\": 84, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.68, \"secondary\": \"63/665\", \"secondary_rate_pct\": 9.47, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_app_install\": 1219}, \"outcome_reports\": [\"outcome-report_1364\"]"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "The A/B test confirms ad_174 (with the added opening line) outperforms ad_97 on cost per outcome (3.24 vs 5.68), but ad_174's secondary metric (7-day uninstall rate) is still pending and won't settle until 2026-10-22, which is after the decision deadline of 2026-10-21, so I need to check if there ar",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_213"
+     }
+    },
+    {
+     "tool": "get_ad",
+     "args": {
+      "ad_id": "ad_174"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_213"
+   },
+   "result_summary": "{\"scope_id\": \"scope_213\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_ad",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "result_summary": "{\"ad_id\": \"ad_174\", \"brand\": \"PUMA\", \"source\": \"campaign\", \"copy\": \"Check the PUMA app for products you can order during the drop.\\nLooking for early-access drops? Check what’s available in the PUMA app before placing your first order.\", \"cta\": \"Install Now\", \"media\": [\"app-early-access-1829335934289583.jpg\"]}"
+  },
+  {
+   "step": 11,
+   "kind": "model_turn",
+   "thought": "The A/B test secondary metric for Arm B (ad_174) is pending and settles on 2026-10-22, which is after the decision deadline of 2026-10-21 and the cutoff of 2026-10-17, so the team cannot yet apply the proposed creative edit.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 12,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {},
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_214"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "The secondary metric for Arm B (ad_174) is pending and settles on 2026-10-22, which is after the cutoff and decision deadline, so the creative edit cannot be applied yet."
+    ]
+   }
+  },
+  {
+   "step": 13,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The secondary metric for Arm B (ad_174) is pending and settles on 2026-10-22, which is after the cutoff and decision deadline, so the creative edit cannot be applied yet."
+    ]
+   }
+  },
+  {
+   "step": 14,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_213"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_213",
+     "ad_id": "ad_97",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_213",
+     "ad_id": "ad_174",
+     "fundable": false,
+     "reasons": [
+      "secondary metric is pending so the limit cannot be checked"
+     ],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_214",
+     "ad_id": "ad_98",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 16,
+   "kind": "guardrail",
+   "rule": "request asks for a test but the writer proposed none; added the standard design"
+  },
+  {
+   "step": 17,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_85",
+  "ad_174",
+  "campaign_21",
+  "delivery_654",
+  "delivery_655",
+  "delivery_656",
+  "outcome-report_1364",
+  "outcome-report_1366",
+  "outcome-report_1368",
+  "scope_213",
+  "scope_214",
+  "secondary-report_748",
+  "secondary-report_749",
+  "secondary-report_751"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,287 @@
+{
+ "case_id": "case_190",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_102",
+     "ad_101"
+    ],
+    "cap_usd": 135.0,
+    "effective_on": "2026-07-26",
+    "source": "model"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2071",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": true,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "delivery_2071 is not a valid benchmark because it measures outbound clicks rather than fulfilled paid orders.",
+   "No peer ads were found to provide creative inspiration.",
+   "Only scope_1159 is eligible for booking."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_190",
+   "as_of": "2026-07-26",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_22\", \"brief\": \"# CHAGEE · Sell the new tiramisu teas\\n\\n- **Campaign ID** `campaign_22`\\n\\n## What the campaign is about\\n\\nSell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled featured-drink order.\\n- **Qualifying outcome** One fulfilled paid order for either featured drink, deduplicated by order ID.\\n\\n## Budget\\n\\n- **Total budget** USD 480.\\n- **Testing allowance** Up "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1158\", \"region\": \"Los Angeles\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"channel\": \"mixed_retail_placements\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_102\", \"deliveries\": [\"delivery_2071\"], \"spend_usd\": 621.28, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": ["
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to evaluate the reference delivery, check peer ads for creative inspiration, and confirm the performance of eligible ads to determine the best path forward.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2071"
+     }
+    },
+    {
+     "tool": "get_peer_ads",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2071"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2071\", \"scope_id\": \"scope_1158\", \"delivery_date\": \"2026-06-24\", \"impressions\": 35968, \"clicks\": 912, \"interactions\": 1184, \"video_starts\": null, \"spend_usd\": 621.28, \"ad_id\": \"ad_102\"}, \"ad_source\": \"campaign\", \"brand\": \"CHAGEE\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"scope\": {\"scope_id\": \"scope_1158\", \"case_id\": \"case_190\", \"region\": \"Los Angeles\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"channel\": \"mixed_retail_placements\", \"device\": "
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_peer_ads",
+   "args": {},
+   "result_summary": "{\"peer_ads\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "The reference delivery does not measure the success event (fulfilled paid orders), so it cannot be used to set an engagement target, and there are no peer ads available to provide creative inspiration.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_102",
+     "ad_101"
+    ],
+    "value_per_outcome": {
+     "ad_102": 4.33,
+     "ad_101": 5.48
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_102",
+       "ad_101"
+      ],
+      "cap_usd": 135.0
+     }
+    ],
+    "exclude_scopes": [
+     "scope_1158",
+     "scope_1160"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "delivery_2071 is not a valid benchmark because it measures outbound clicks rather than fulfilled paid orders.",
+     "No peer ads were found to provide creative inspiration.",
+     "Only scope_1159 is eligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_102",
+       "ad_101"
+      ],
+      "cap_usd": 135.0,
+      "effective_on": "2026-07-26",
+      "source": "model"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2071",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": true,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "delivery_2071 is not a valid benchmark because it measures outbound clicks rather than fulfilled paid orders.",
+     "No peer ads were found to provide creative inspiration.",
+     "Only scope_1159 is eligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_1159"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1158",
+     "ad_id": "ad_102",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1159",
+     "ad_id": "ad_102",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1159",
+     "ad_id": "ad_101",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1160",
+     "ad_id": "ad_101",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_22",
+  "delivery_2068",
+  "delivery_2069",
+  "delivery_2070",
+  "delivery_2071",
+  "outcome-report_4346",
+  "outcome-report_4348",
+  "outcome-report_4350",
+  "scope_1158",
+  "scope_1159",
+  "scope_1160",
+  "secondary-report_2122",
+  "secondary-report_2123",
+  "secondary-report_2124"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

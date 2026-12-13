@@ -1,0 +1,251 @@
+{
+ "case_id": "case_72",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_1984",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": true,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Reference delivery delivery_1984 from Meesho matches the client success event and can be used to set an engagement target of 7,868 interactions (or 7,098 clicks) for 154 qualifying outcomes.",
+   "Scope scope_1098 in Pune is ineligible and must be excluded."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_72",
+   "as_of": "2026-11-21",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_19\", \"brief\": \"# Flipkart · Turn a Flipkart app visit into a first order\\n\\n- **Campaign ID** `campaign_19`\\n\\n## What the campaign is about\\n\\nGet eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed first app order.\\n- **Qualifying outcome** The first paid, delivered eligible app order after an attributed ad click.\\n\\n## Budget\\n\\n- **Total budget** USD 670.\\n- **Testing allowance** Up to USD 330 of t"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1097\", \"region\": \"Hyderabad\", \"audience\": \"First-time app shoppers browsing clothes with the welcome offer\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_85\", \"deliveries\": [\"delivery_1981\"], \"spend_usd\": 768.74, \"qualifying_outcomes\": 147, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.23, \"secondary\": \"14/224\", \"secondary_rate_pct\": 6.25, \"secondary_settles_on\": null, \"funnel\": {\"first_app_order_started\": 224}, \"outcome_reports\": [\"outcome-report"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "Inspect reference delivery 1984, check peer ads, and get the brief.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_1984"
+     }
+    },
+    {
+     "tool": "get_peer_ads",
+     "args": {}
+    },
+    {
+     "tool": "get_brief",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_1984"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_1984\", \"scope_id\": \"scope_1096\", \"delivery_date\": \"2026-11-10\", \"impressions\": 312970, \"clicks\": 7098, \"interactions\": 7868, \"video_starts\": null, \"spend_usd\": 1387.82, \"ad_id\": \"ad_91\"}, \"ad_source\": \"peer\", \"brand\": \"Meesho\", \"ad_copy\": \"Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\", \"scope\": {\"scope_id\": \"scope_1096\", \"case_id\": null, \"region\": \"Hyderabad\", \"audience\": \"First-time app shoppers browsing clothes with the welcome offer\", \"channel\": \"facebook_feed\", \"de"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_peer_ads",
+   "args": {},
+   "result_summary": "{\"peer_ads\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_19\", \"brief\": \"# Flipkart · Turn a Flipkart app visit into a first order\\n\\n- **Campaign ID** `campaign_19`\\n\\n## What the campaign is about\\n\\nGet eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed first app order.\\n- **Qualifying outcome** The first paid, delivered eligible app order after an attributed ad click.\\n\\n## Budget\\n\\n- **Total budget** USD 670.\\n- **Testing allowance** Up to USD 330 of t"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "I have all the necessary reference delivery details and campaign brief rules to complete the review.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_85": 5.23,
+     "ad_86": 6.46
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1098"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Reference delivery delivery_1984 from Meesho matches the client success event and can be used to set an engagement target of 7,868 interactions (or 7,098 clicks) for 154 qualifying outcomes.",
+     "Scope scope_1098 in Pune is ineligible and must be excluded."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_1984",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": true,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Reference delivery delivery_1984 from Meesho matches the client success event and can be used to set an engagement target of 7,868 interactions (or 7,098 clicks) for 154 qualifying outcomes.",
+     "Scope scope_1098 in Pune is ineligible and must be excluded."
+    ]
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1097"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1097",
+     "ad_id": "ad_85",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1097",
+     "ad_id": "ad_86",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1098",
+     "ad_id": "ad_86",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_19",
+  "delivery_1981",
+  "delivery_1982",
+  "delivery_1983",
+  "delivery_1984",
+  "outcome-report_4163",
+  "outcome-report_4165",
+  "outcome-report_4167",
+  "scope_1097",
+  "scope_1098",
+  "secondary-report_2047",
+  "secondary-report_2048",
+  "secondary-report_2049"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

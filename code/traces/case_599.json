@@ -1,0 +1,282 @@
+{
+ "case_id": "case_599",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": "calendar-first text proof with no checklist",
+  "allowed_ads": [
+   "ad_58",
+   "ad_61"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_599",
+   "as_of": "2026-04-09",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_13\", \"brief\": \"# Fanout · Publish the first cross-post\\n\\n- **Campaign ID** `campaign_13`\\n\\n## What the campaign is about\\n\\nHelp small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first confirmed cross-post.\\n- **Qualifying outcome** One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\\n\\n## Budget\\n\\n- **Total budget** USD 560.\\n- **Testing a"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1358\", \"region\": \"US Eastern\", \"audience\": \"Teams checking the preview before publishing to both channels\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_58\", \"deliveries\": [\"delivery_2342\"], \"spend_usd\": 581.98, \"qualifying_outcomes\": 105, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.54, \"secondary\": \"42/434\", \"secondary_rate_pct\": 9.68, \"secondary_settles_on\": null, \"funnel\": {\"announcement_scheduled\": 434}, \"outcome_reports\": [\"outcome-"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to identify which ad in the eligible scope meets the creative requirement: 'calendar-first text proof with no checklist'.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_58",
+      "question": "Does the shipped creative use calendar-first text proof with no checklist?",
+      "delivery_id": "delivery_2342"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_61",
+      "question": "Does the shipped creative use calendar-first text proof with no checklist?",
+      "delivery_id": "delivery_2343"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1358"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58",
+    "question": "Does the shipped creative use calendar-first text proof with no checklist?",
+    "delivery_id": "delivery_2342"
+   },
+   "result_summary": "{\"ad_id\": \"ad_58\", \"question\": \"Does the shipped creative use calendar-first text proof with no checklist?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2342\", \"media\": [], \"copy\": \"Schedule a test post\\nOpen on the calendar\", \"cta\": \"Schedule a test post\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61",
+    "question": "Does the shipped creative use calendar-first text proof with no checklist?",
+    "delivery_id": "delivery_2343"
+   },
+   "result_summary": "{\"ad_id\": \"ad_61\", \"question\": \"Does the shipped creative use calendar-first text proof with no checklist?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2343\", \"media\": [], \"copy\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\", \"cta\": \"Schedule a test post\"}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1358"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1358\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 10,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 11,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_58",
+    "ad_61"
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": "calendar-first text proof with no checklist",
+    "allowed_ads": [
+     "ad_58",
+     "ad_61"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_1358"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1358",
+     "ad_id": "ad_58",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1358",
+     "ad_id": "ad_61",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1359",
+     "ad_id": "ad_59",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ad_58",
+  "ad_61",
+  "campaign_13",
+  "delivery_2342",
+  "delivery_2343",
+  "delivery_2344",
+  "outcome-report_4918",
+  "outcome-report_4920",
+  "outcome-report_4922",
+  "scope_1358",
+  "scope_1359",
+  "secondary-report_2356",
+  "secondary-report_2357",
+  "secondary-report_2358"
+ ],
+ "creative_checks": {
+  "ad_58": {
+   "ad_id": "ad_58",
+   "question": "Does the shipped creative use calendar-first text proof with no checklist?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2342",
+   "media": [],
+   "copy": "Schedule a test post\nOpen on the calendar",
+   "cta": "Schedule a test post"
+  },
+  "ad_61": {
+   "ad_id": "ad_61",
+   "question": "Does the shipped creative use calendar-first text proof with no checklist?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2343",
+   "media": [],
+   "copy": "Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist",
+   "cta": "Schedule a test post"
+  }
+ },
+ "contract_check": []
+}

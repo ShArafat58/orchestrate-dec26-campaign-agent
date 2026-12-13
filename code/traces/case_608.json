@@ -1,0 +1,257 @@
+{
+ "case_id": "case_608",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_608",
+   "as_of": "2026-03-14",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_06\", \"brief\": \"# AT&T · Switch the whole household\\n\\n- **Campaign ID** `campaign_06`\\n\\n## What the campaign is about\\n\\nGet households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activatio"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1055\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Households pricing a switch while keeping their four phones\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": 0.0, \"ad_id\": \"ad_28\", \"deliveries\": [\"delivery_1920\"], \"spend_usd\": 771.0, \"qualifying_outcomes\": 132, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.84, \"secondary\": \"12/210\", \"secondary_rate_pct\": 5.71, \"secondary_settles_on\": null, \"funnel\": {\"household_switch_started\": 210}, \"outcome_reports\": [\"outcome-re"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will check the limits for scope_1056 to see if there are any binding constraints on the spend.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1056"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1056"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1056\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I will check the campaign brief to ensure I haven't missed any specific requirements or constraints.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_06\", \"brief\": \"# AT&T · Switch the whole household\\n\\n- **Campaign ID** `campaign_06`\\n\\n## What the campaign is about\\n\\nGet households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activatio"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 10,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1056"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1055",
+     "ad_id": "ad_28",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_1055",
+     "ad_id": "ad_29",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_1056",
+     "ad_id": "ad_28",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1056",
+     "ad_id": "ad_29",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1057",
+     "ad_id": "ad_28",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1057",
+     "ad_id": "ad_29",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 16
+  }
+ ],
+ "viewed_sources": [
+  "campaign_06",
+  "delivery_1920",
+  "delivery_1921",
+  "delivery_1922",
+  "delivery_1923",
+  "delivery_1924",
+  "delivery_1925",
+  "outcome-report_4037",
+  "outcome-report_4039",
+  "outcome-report_4041",
+  "outcome-report_4043",
+  "outcome-report_4045",
+  "outcome-report_4047",
+  "scope_1055",
+  "scope_1056",
+  "scope_1057",
+  "secondary-report_1989",
+  "secondary-report_1990",
+  "secondary-report_1991",
+  "secondary-report_1992",
+  "secondary-report_1993",
+  "secondary-report_1994"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

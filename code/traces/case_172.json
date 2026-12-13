@@ -1,0 +1,275 @@
+{
+ "case_id": "case_172",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": "ad_75",
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero.",
+   "ad_75 has zero outcomes in Greater London (scope_406)."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_172",
+   "as_of": "2026-04-22",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_17\", \"brief\": \"# Renault · Get small fleets to a Kangoo test drive\\n\\n- **Campaign ID** `campaign_17`\\n\\n## What the campaign is about\\n\\nGet owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per attended eligible test drive.\\n- **Qualifying outcome** One attended test drive in the featured trim per eligible business.\\n\\n## Budget\\n\\n- **Total budget** USD 810.\\n- **Testing allowance** Up to USD 420 of the to"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_406\", \"region\": \"Greater London\", \"audience\": \"Local tradespeople browsing electric vans for their next lease\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_75\", \"deliveries\": [\"delivery_932\"], \"spend_usd\": 448.88, \"qualifying_outcomes\": 0, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": null, \"secondary\": \"38/244\", \"secondary_rate_pct\": 15.57, \"secondary_settles_on\": null, \"funnel\": {\"test_drive_booked\": 244}, \"outcome_reports\": [\"outcome-repor"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will query the performance for scope_406 and retrieve limits and ad details for ad_75 and ad_76.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_406"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_406"
+     }
+    },
+    {
+     "tool": "get_ad",
+     "args": {
+      "ad_id": "ad_75"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_406"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_406\", \"region\": \"Greater London\", \"audience\": \"Local tradespeople browsing electric vans for their next lease\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_75\", \"deliveries\": [\"delivery_932\"], \"spend_usd\": 448.88, \"qualifying_outcomes\": 0, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": null, \"secondary\": \"38/244\", \"secondary_rate_pct\": 15.57, \"secondary_settles_on\": null, \"funnel\": {\"test_drive_booked\": 244}, \"outcome_reports\": [\"outcome-repor"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_406"
+   },
+   "result_summary": "{\"scope_id\": \"scope_406\", \"in_force_by_ad\": {\"ad_76\": \"ad-limit_88\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_88\", \"ad_id\": \"ad_76\", \"max_spend_usd\": 77.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-21\", \"reason\": \"Current approved ceiling for this delivery line.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_ad",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result_summary": "{\"ad_id\": \"ad_75\", \"brand\": \"Renault\", \"source\": \"campaign\", \"copy\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\", \"cta\": \"Learn More\", \"media\": [\"discover-kangoo-28046608111677272.jpg\"]}"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "I have inspected the ad details and query performance, and now I have all necessary data to generate the planning JSON.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_76"
+    ],
+    "value_per_outcome": {
+     "ad_76": 12.11
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_76"
+      ],
+      "cap_usd": 77.0
+     }
+    ],
+    "exclude_scopes": [
+     "scope_407"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero.",
+     "ad_75 has zero outcomes in Greater London (scope_406)."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": "ad_75",
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero.",
+     "ad_75 has zero outcomes in Greater London (scope_406)."
+    ]
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_406"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78,
+   "verdicts": [
+    {
+     "scope_id": "scope_406",
+     "ad_id": "ad_75",
+     "fundable": false,
+     "reasons": [
+      "settled qualifying count is zero"
+     ],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_406",
+     "ad_id": "ad_76",
+     "fundable": true,
+     "reasons": [],
+     "cap": 77.0
+    },
+    {
+     "scope_id": "scope_407",
+     "ad_id": "ad_75",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 13,
+   "kind": "guardrail",
+   "rule": "request asks for a test but the writer proposed none; added the standard design"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_88",
+  "ad_75",
+  "campaign_17",
+  "delivery_932",
+  "delivery_933",
+  "delivery_934",
+  "outcome-report_1901",
+  "outcome-report_1903",
+  "outcome-report_1905",
+  "scope_406",
+  "scope_407",
+  "secondary-report_1001",
+  "secondary-report_1002",
+  "secondary-report_1003"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

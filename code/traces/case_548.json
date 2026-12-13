@@ -1,0 +1,250 @@
+{
+ "case_id": "case_548",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The disagreement between starter projects and final results is due to the funnel drop-off: not all users who create a starter project successfully publish and verify their project. ad_113 is significantly more efficient at converting starte"
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_548",
+   "as_of": "2026-02-06",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_24\", \"brief\": \"# Lovable · Get first-time builders to publish a working project\\n\\n- **Campaign ID** `campaign_24`\\n\\n## What the campaign is about\\n\\nHelp first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first published project.\\n- **Qualifying outcome** One first project published per builder, with the published URL and prescribed workflow verified.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to USD "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_609\", \"region\": \"Northeast\", \"audience\": \"New Lovable users with a draft they have yet to publish\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_113\", \"deliveries\": [\"delivery_1242\"], \"spend_usd\": 638.8, \"qualifying_outcomes\": 180, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.55, \"secondary\": \"35/480\", \"secondary_rate_pct\": 7.29, \"secondary_settles_on\": null, \"funnel\": {\"starter_project_created\": 480}, \"outcome_reports\": [\"outcome-report_2604\"]"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to check for any active limits or creative requirements for scope_609 before deciding where to allocate the budget.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_609"
+     }
+    },
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_609"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_609"
+   },
+   "result_summary": "{\"scope_id\": \"scope_609\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_609"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_609\", \"region\": \"Northeast\", \"audience\": \"New Lovable users with a draft they have yet to publish\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_113\", \"deliveries\": [\"delivery_1242\"], \"spend_usd\": 638.8, \"qualifying_outcomes\": 180, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.55, \"secondary\": \"35/480\", \"secondary_rate_pct\": 7.29, \"secondary_settles_on\": null, \"funnel\": {\"starter_project_created\": 480}, \"outcome_reports\": [\"outcome-report_2604\"]"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I will query the performance for the entire campaign to see if there are other eligible ads and scopes that might be better candidates for the $145 budget.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_609\", \"region\": \"Northeast\", \"audience\": \"New Lovable users with a draft they have yet to publish\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_113\", \"deliveries\": [\"delivery_1242\"], \"spend_usd\": 638.8, \"qualifying_outcomes\": 180, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.55, \"secondary\": \"35/480\", \"secondary_rate_pct\": 7.29, \"secondary_settles_on\": null, \"funnel\": {\"starter_project_created\": 480}, \"outcome_reports\": [\"outcome-report_2604\"]"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "I have analyzed the performance data for the eligible scope (scope_609) and found that ad_113 has a lower cost per outcome ($3.55) than ad_114 ($5.32), and both satisfy the secondary metric limit of 10%.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 10,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {},
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_610"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": null,
+    "notes": [
+     "The disagreement between starter projects and final results is due to the funnel drop-off: not all users who create a starter project successfully publish and verify their project. ad_113 is significantly more efficient at converting starter projects to verified outcomes than ad_114."
+    ]
+   }
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The disagreement between starter projects and final results is due to the funnel drop-off: not all users who create a starter project successfully publish and verify their project. ad_113 is significantly more efficient at converting starte"
+    ]
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_609"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_609",
+     "ad_id": "ad_113",
+     "fundable": true,
+     "reasons": [],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_609",
+     "ad_id": "ad_114",
+     "fundable": true,
+     "reasons": [],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_610",
+     "ad_id": "ad_113",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_24",
+  "delivery_1242",
+  "delivery_1243",
+  "delivery_1244",
+  "outcome-report_2604",
+  "outcome-report_2606",
+  "outcome-report_2609",
+  "scope_609",
+  "scope_610",
+  "secondary-report_1311",
+  "secondary-report_1312",
+  "secondary-report_1313"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

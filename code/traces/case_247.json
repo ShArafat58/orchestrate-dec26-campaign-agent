@@ -1,0 +1,264 @@
+{
+ "case_id": "case_247",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": true,
+  "block_prices": {
+   "scope_451|ad_131": 53.0,
+   "scope_451|ad_132": 107.0
+  },
+  "projection_rounding": true,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": true,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Both ad_131 and ad_132 meet the secondary failure rate requirement of <= 10%.",
+   "Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.",
+   "ad_131: (53.0 / 590.1) * 140 = 12.57 -> 12 outcomes.",
+   "ad_132: (107.0 / 590.1) * 98 = 17.77 -> 17 outcomes.",
+   "Only scope_451 is eligible for the Texas placement."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_247",
+   "as_of": "2026-08-27",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_28\", \"brief\": \"# LinkedIn · Get B2B marketers to launch their first LinkedIn ad\\n\\n- **Campaign ID** `campaign_28`\\n\\n## What the campaign is about\\n\\nGet B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first campaign published.\\n- **Qualifying outcome** One first campaign per eligible organization reaches published status in the sandbox.\\n\\n## Budget\\n\\n- **Total budget** USD 510.\\n- **Testing allowance"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_451\", \"region\": \"Texas\", \"audience\": \"New advertiser teams who opened the setup checklist\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_131\", \"deliveries\": [\"delivery_1000\"], \"spend_usd\": 590.1, \"qualifying_outcomes\": 140, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.21, \"secondary\": \"16/202\", \"secondary_rate_pct\": 7.92, \"secondary_settles_on\": null, \"funnel\": {\"sandbox_campaign_draft_created\": 202}, \"outcome_reports\": [\"outcome-report_20"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have evaluated the two eligible Texas placement blocks (ad_131 and ad_132) against the secondary metric limit of 10% and calculated the projected outcomes for each based on the provided formula.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": true,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_131",
+     "ad_132"
+    ],
+    "value_per_outcome": {
+     "ad_131": 4.21,
+     "ad_132": 6.02
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_452"
+    ],
+    "fixed_options": [
+     {
+      "name": "ad_131_block",
+      "items": [
+       {
+        "ad_id": "ad_131",
+        "scope_id": "scope_451",
+        "usd": 53.0
+       }
+      ],
+      "projected_outcomes": 12,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     },
+     {
+      "name": "ad_132_block",
+      "items": [
+       {
+        "ad_id": "ad_132",
+        "scope_id": "scope_451",
+        "usd": 107.0
+       }
+      ],
+      "projected_outcomes": 17,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "option_conflicts": [
+     [
+      "ad_131_block",
+      "ad_132_block"
+     ]
+    ],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Both ad_131 and ad_132 meet the secondary failure rate requirement of <= 10%.",
+     "Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.",
+     "ad_131: (53.0 / 590.1) * 140 = 12.57 -> 12 outcomes.",
+     "ad_132: (107.0 / 590.1) * 98 = 17.77 -> 17 outcomes.",
+     "Only scope_451 is eligible for the Texas placement."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": true,
+    "block_prices": {
+     "scope_451|ad_131": 53.0,
+     "scope_451|ad_132": 107.0
+    },
+    "projection_rounding": true,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": true,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Both ad_131 and ad_132 meet the secondary failure rate requirement of <= 10%.",
+     "Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.",
+     "ad_131: (53.0 / 590.1) * 140 = 12.57 -> 12 outcomes.",
+     "ad_132: (107.0 / 590.1) * 98 = 17.77 -> 17 outcomes.",
+     "Only scope_451 is eligible for the Texas placement."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "single_block",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_451"
+     },
+     "allocation_usd": 107
+    }
+   ],
+   "unallocated": 13,
+   "verdicts": [
+    {
+     "scope_id": "scope_451",
+     "ad_id": "ad_131",
+     "fundable": true,
+     "reasons": [],
+     "cap": 53.0
+    },
+    {
+     "scope_id": "scope_451",
+     "ad_id": "ad_132",
+     "fundable": true,
+     "reasons": [],
+     "cap": 107.0
+    },
+    {
+     "scope_id": "scope_452",
+     "ad_id": "ad_131",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "no signed block quote for this ad and scope"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer_check",
+   "problems": [
+    "first sentence recommends ['ad_131'] which the plan does not fund"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 9,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 10,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_28",
+  "delivery_1000",
+  "delivery_1001",
+  "delivery_1002",
+  "outcome-report_2056",
+  "outcome-report_2058",
+  "outcome-report_2061",
+  "scope_451",
+  "scope_452",
+  "secondary-report_1069",
+  "secondary-report_1070",
+  "secondary-report_1071"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

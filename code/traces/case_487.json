@@ -1,0 +1,231 @@
+{
+ "case_id": "case_487",
+ "constraints": {
+  "min_outcomes": 9,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_487",
+   "as_of": "2026-01-27",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_01\", \"brief\": \"# IKEA · Get the free wall-anchoring kit\\n\\n- **Campaign ID** `campaign_01`\\n\\n## What the campaign is about\\n\\nEncourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per unique, eligible, confirmed kit request.\\n- **Qualifying outcome** The exercise’s fulfillment log confirms an eligible kit request. Count each request once.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allo"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_576\", \"region\": \"New York City\", \"audience\": \"Dresser owners who opened the model checker\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_01\", \"deliveries\": [\"delivery_1190\"], \"spend_usd\": 89.35, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"10/105\", \"secondary_rate_pct\": 9.52, \"secondary_settles_on\": null, \"funnel\": {\"kit_request_started\": 105}, \"outcome_reports\": [\"outcome-report_2491\"], \"secondary_re"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify the current limits for the ads in scope_576, especially for ad_05 which already exceeds its listed limit of $60.0.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_576"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_576"
+   },
+   "result_summary": "{\"scope_id\": \"scope_576\", \"in_force_by_ad\": {\"ad_05\": \"ad-limit_114\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_114\", \"ad_id\": \"ad_05\", \"max_spend_usd\": 60.0, \"remaining_capacity\": null, \"effective_on\": \"2026-01-26\", \"reason\": \"Current approved ceiling for this delivery line.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I need to check the performance of the ads to see if any can be booked within the remaining budget and limits.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_576"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_576"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_576\", \"region\": \"New York City\", \"audience\": \"Dresser owners who opened the model checker\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_01\", \"deliveries\": [\"delivery_1190\"], \"spend_usd\": 89.35, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"10/105\", \"secondary_rate_pct\": 9.52, \"secondary_settles_on\": null, \"funnel\": {\"kit_request_started\": 105}, \"outcome_reports\": [\"outcome-report_2491\"], \"secondary_re"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 10,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": 9,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_576"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "verdicts": [
+    {
+     "scope_id": "scope_576",
+     "ad_id": "ad_01",
+     "fundable": false,
+     "reasons": [
+      "qualifying outcome is pending at the cutoff",
+      "fewer than 9 confirmed outcomes"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_576",
+     "ad_id": "ad_05",
+     "fundable": true,
+     "reasons": [],
+     "cap": 60.0
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_05"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 14,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_05"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 9
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_114",
+  "campaign_01",
+  "delivery_1190",
+  "delivery_1191",
+  "outcome-report_2490",
+  "outcome-report_2491",
+  "scope_576",
+  "secondary-report_1259",
+  "secondary-report_1260"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

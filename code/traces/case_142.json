@@ -1,0 +1,248 @@
+{
+ "case_id": "case_142",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2039",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "delivery_2039 is not a usable benchmark because its outcome definition measures outbound clicks rather than retained orders with a featured Creme Bar.",
+   "scope_1135 and scope_1137 are ineligible scopes.",
+   "eligible scope is scope_1136 with max spend 160.0 USD.",
+   "ad_127 and ad_128 are available on scope_1136."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_142",
+   "as_of": "2026-05-09",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_27\", \"brief\": \"# Hershey’s · Sell the new HERSHEY’S Creme Bars\\n\\n- **Campaign ID** `campaign_27`\\n\\n## What the campaign is about\\n\\nSell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained order containing a Creme Bar.\\n- **Qualifying outcome** Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\\n\\n## Budget\\n\\n- **Total budget** USD 620.\\n- **Testing "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1135\", \"region\": \"Northeast\", \"audience\": \"Chocolate shoppers comparing Salted Caramel and Affogato\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_127\", \"deliveries\": [\"delivery_2039\"], \"spend_usd\": 1476.6, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": [], \"notes\": []}, {"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will inspect the reference delivery to determine if it is a usable benchmark for this client campaign.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2039"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2039"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2039\", \"scope_id\": \"scope_1135\", \"delivery_date\": \"2026-04-07\", \"impressions\": 110505, \"clicks\": 3345, \"interactions\": 5010, \"video_starts\": 17295, \"spend_usd\": 1476.6, \"ad_id\": \"ad_127\"}, \"ad_source\": \"campaign\", \"brand\": \"Hershey’s\", \"ad_copy\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\", \"scope\": {\"scope_id\": \"scope_1135\", \"case_id\": \"case_142\", \"region\": \"Northeast\", \"audience\": \"Chocolate shoppers comparing Salted Caramel and Affogato\", \"channel\": \"facebook_feed\", \"device\": \"mo"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The reference delivery outcome report is for outbound clicks rather than retained orders with a featured Creme Bar, so it is not a usable benchmark.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_127": 0.0,
+     "ad_128": 0.0
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1135",
+     "scope_1137"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "delivery_2039 is not a usable benchmark because its outcome definition measures outbound clicks rather than retained orders with a featured Creme Bar.",
+     "scope_1135 and scope_1137 are ineligible scopes.",
+     "eligible scope is scope_1136 with max spend 160.0 USD.",
+     "ad_127 and ad_128 are available on scope_1136."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2039",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "delivery_2039 is not a usable benchmark because its outcome definition measures outbound clicks rather than retained orders with a featured Creme Bar.",
+     "scope_1135 and scope_1137 are ineligible scopes.",
+     "eligible scope is scope_1136 with max spend 160.0 USD.",
+     "ad_127 and ad_128 are available on scope_1136."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_1136"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1135",
+     "ad_id": "ad_127",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1136",
+     "ad_id": "ad_127",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1136",
+     "ad_id": "ad_128",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1137",
+     "ad_id": "ad_128",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_27",
+  "delivery_2036",
+  "delivery_2037",
+  "delivery_2038",
+  "delivery_2039",
+  "outcome-report_4279",
+  "outcome-report_4281",
+  "outcome-report_4283",
+  "scope_1135",
+  "scope_1136",
+  "scope_1137",
+  "secondary-report_2095",
+  "secondary-report_2096",
+  "secondary-report_2097"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

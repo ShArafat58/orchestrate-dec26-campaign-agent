@@ -1,0 +1,209 @@
+{
+ "case_id": "case_281",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": "ad_135",
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": "2026-10-09",
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_135 in scope_469 has zero qualifying outcomes, triggering the recommendation for a follow-up creative test.",
+   "ad_136 is limited by ad-limit_100 with a max spend of 62.0 USD.",
+   "scope_470 is ineligible and excluded from booking."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_281",
+   "as_of": "2026-10-06",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_29\", \"brief\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified agent-change review.\\n- **Qualifying outcome** Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\\n\\n## Budget\\n\\n- **Total budget** USD 660"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_469\", \"region\": \"Northeast\", \"audience\": \"Developers who cloned the starter repo and opened setup\", \"channel\": \"youtube_in_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_1028\"], \"spend_usd\": 440.28, \"qualifying_outcomes\": 0, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": null, \"secondary\": \"52/512\", \"secondary_rate_pct\": 10.16, \"secondary_settles_on\": null, \"funnel\": {\"starter_review_opened\": 512}, \"outcome_reports\": [\"outcome-report_21"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "The current cohort for ad_135 in the eligible scope (scope_469) has zero qualifying outcomes, satisfying the condition to recommend a follow-up creative test.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_136": 11.88
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_470"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": "2026-10-09",
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_135 in scope_469 has zero qualifying outcomes, triggering the recommendation for a follow-up creative test.",
+     "ad_136 is limited by ad-limit_100 with a max spend of 62.0 USD.",
+     "scope_470 is ineligible and excluded from booking."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": "ad_135",
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": "2026-10-09",
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_135 in scope_469 has zero qualifying outcomes, triggering the recommendation for a follow-up creative test.",
+     "ad_136 is limited by ad-limit_100 with a max spend of 62.0 USD.",
+     "scope_470 is ineligible and excluded from booking."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_469"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63,
+   "verdicts": [
+    {
+     "scope_id": "scope_469",
+     "ad_id": "ad_135",
+     "fundable": false,
+     "reasons": [
+      "settled qualifying count is zero"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_469",
+     "ad_id": "ad_136",
+     "fundable": true,
+     "reasons": [],
+     "cap": 62.0
+    },
+    {
+     "scope_id": "scope_470",
+     "ad_id": "ad_135",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_29",
+  "delivery_1028",
+  "delivery_1029",
+  "delivery_1030",
+  "outcome-report_2123",
+  "outcome-report_2125",
+  "outcome-report_2127",
+  "scope_469",
+  "scope_470",
+  "secondary-report_1097",
+  "secondary-report_1098",
+  "secondary-report_1099"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

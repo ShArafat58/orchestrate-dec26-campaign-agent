@@ -1,0 +1,297 @@
+{
+ "case_id": "case_455",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_216",
+   "ad_217"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_216": "The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+   "ad_217": "The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_455",
+   "as_of": "2026-11-19",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_19\", \"brief\": \"# Flipkart · Turn a Flipkart app visit into a first order\\n\\n- **Campaign ID** `campaign_19`\\n\\n## What the campaign is about\\n\\nGet eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed first app order.\\n- **Qualifying outcome** The first paid, delivered eligible app order after an attributed ad click.\\n\\n## Budget\\n\\n- **Total budget** USD 670.\\n- **Testing allowance** Up to USD 330 of t"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1301\", \"region\": \"Hyderabad\", \"audience\": \"Shoppers comparing styles eligible for their first Flipkart order\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_216\", \"deliveries\": [\"delivery_2265\"], \"spend_usd\": 509.04, \"qualifying_outcomes\": 93, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.47, \"secondary\": \"35/469\", \"secondary_rate_pct\": 7.46, \"secondary_settles_on\": null, \"funnel\": {\"first_app_order_started\": 402}, \"outcome_reports\": [\"outcome-re"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to examine the completed A/B test and inspect the delivered creative for both ads to verify which one meets the Telugu body copy requirement.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_455"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_216",
+      "question": "Does the delivered body copy contain Telugu text?",
+      "delivery_id": "delivery_2265"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_217",
+      "question": "Does the delivered body copy contain Telugu text?",
+      "delivery_id": "delivery_2266"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_455"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_455\", \"design\": {\"changed_element\": \"The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"reported_on\": \"2026-11-18\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_2265\", \"ad_id\": \"ad_216\", \"scope_id\": \"scope_1301\", \"region\": \"Hyderabad\", \"audience\": \"Shoppers comparing styles eligible for their f"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_216",
+    "question": "Does the delivered body copy contain Telugu text?",
+    "delivery_id": "delivery_2265"
+   },
+   "result_summary": "{\"ad_id\": \"ad_216\", \"question\": \"Does the delivered body copy contain Telugu text?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2265\", \"media\": [\"apparel-first-order-2747340085716616.jpg\"], \"copy\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_217",
+    "question": "Does the delivered body copy contain Telugu text?",
+    "delivery_id": "delivery_2266"
+   },
+   "result_summary": "{\"ad_id\": \"ad_217\", \"question\": \"Does the delivered body copy contain Telugu text?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2266\", \"media\": [\"apparel-first-order-2747340085716616.jpg\"], \"copy\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_455"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_455\", \"design\": {\"changed_element\": \"The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"reported_on\": \"2026-11-18\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_2265\", \"ad_id\": \"ad_216\", \"scope_id\": \"scope_1301\", \"region\": \"Hyderabad\", \"audience\": \"Shoppers comparing styles eligible for their f"
+  },
+  {
+   "step": 11,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_216",
+    "ad_217"
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_216",
+     "ad_217"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_216": "The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+     "ad_217": "The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_216",
+     "scope": {
+      "scope_id": "scope_1301"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1301",
+     "ad_id": "ad_216",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1301",
+     "ad_id": "ad_217",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1302",
+     "ad_id": "ad_90",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_455",
+  "ad_216",
+  "ad_217",
+  "campaign_19",
+  "delivery_2265",
+  "delivery_2266",
+  "delivery_2267",
+  "outcome-report_4763",
+  "outcome-report_5268",
+  "outcome-report_5269",
+  "scope_1301",
+  "scope_1302",
+  "secondary-report_2290",
+  "secondary-report_2291",
+  "secondary-report_2292"
+ ],
+ "creative_checks": {
+  "ad_216": {
+   "ad_id": "ad_216",
+   "question": "Does the delivered body copy contain Telugu text?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2265",
+   "media": [
+    "apparel-first-order-2747340085716616.jpg"
+   ],
+   "copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+   "cta": "Shop Now"
+  },
+  "ad_217": {
+   "ad_id": "ad_217",
+   "question": "Does the delivered body copy contain Telugu text?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2266",
+   "media": [
+    "apparel-first-order-2747340085716616.jpg"
+   ],
+   "copy": "ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.",
+   "cta": "Shop Now"
+  }
+ },
+ "contract_check": []
+}

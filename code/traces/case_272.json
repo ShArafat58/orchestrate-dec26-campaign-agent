@@ -1,0 +1,242 @@
+{
+ "case_id": "case_272",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The discrepancy between checkout starts and gross orders is likely due to the difference between initial intent and final net fulfillment, which is the qualifying metric.",
+   "Both ads in scope_463 meet the secondary metric requirement of <= 6% late gift fulfillment rate.",
+   "ad_11 is more cost-efficient at $8.81 per outcome compared to ad_09 at $12.02."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_272",
+   "as_of": "2026-12-18",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_02\", \"brief\": \"# Target · Sell more Apple gifts\\n\\n- **Campaign ID** `campaign_02`\\n\\n## What the campaign is about\\n\\nSell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.\\n\\n## Success criteria\\n\\n- **Primary metric** Net fulfilled units of featured Apple products sold through Target, within the campaign budget.\\n- **Qualifying outcome** One paid, fulfilled unit of a featured SKU att"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_463\", \"region\": \"Twin Cities\", \"audience\": \"Gift shoppers checking stock for same-day Apple pickup\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_09\", \"deliveries\": [\"delivery_1019\"], \"spend_usd\": 1718.73, \"qualifying_outcomes\": 143, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 12.02, \"secondary\": \"24/624\", \"secondary_rate_pct\": 3.85, \"secondary_settles_on\": null, \"funnel\": {\"featured_units_ordered\": 624}, \"outcome_reports\": [\"outcome-report_"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to investigate the discrepancy between checkout starts and net fulfilled units for the ads in scope_463 to explain the client's question, then allocate the remaining budget to the most efficient ad.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_463"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_463"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_463\", \"region\": \"Twin Cities\", \"audience\": \"Gift shoppers checking stock for same-day Apple pickup\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_09\", \"deliveries\": [\"delivery_1019\"], \"spend_usd\": 1718.73, \"qualifying_outcomes\": 143, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 12.02, \"secondary\": \"24/624\", \"secondary_rate_pct\": 3.85, \"secondary_settles_on\": null, \"funnel\": {\"featured_units_ordered\": 624}, \"outcome_reports\": [\"outcome-report_"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I have identified the performance data for the eligible scope (scope_463) and the two ads within it, allowing me to calculate the cost per outcome and evaluate the secondary metric constraint.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_09",
+     "ad_11"
+    ],
+    "value_per_outcome": {
+     "ad_09": 12.02,
+     "ad_11": 8.81
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_464"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "The discrepancy between checkout starts and gross orders is likely due to the difference between initial intent and final net fulfillment, which is the qualifying metric.",
+     "Both ads in scope_463 meet the secondary metric requirement of <= 6% late gift fulfillment rate.",
+     "ad_11 is more cost-efficient at $8.81 per outcome compared to ad_09 at $12.02."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The discrepancy between checkout starts and gross orders is likely due to the difference between initial intent and final net fulfillment, which is the qualifying metric.",
+     "Both ads in scope_463 meet the secondary metric requirement of <= 6% late gift fulfillment rate.",
+     "ad_11 is more cost-efficient at $8.81 per outcome compared to ad_09 at $12.02."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_463"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_463",
+     "ad_id": "ad_09",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_463",
+     "ad_id": "ad_11",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_464",
+     "ad_id": "ad_09",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer_check",
+   "problems": [
+    "first sentence recommends ['ad_09'] which the plan does not fund"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_02",
+  "delivery_1019",
+  "delivery_1020",
+  "delivery_1021",
+  "outcome-report_2104",
+  "outcome-report_2105",
+  "outcome-report_2107",
+  "scope_463",
+  "scope_464",
+  "secondary-report_1088",
+  "secondary-report_1089",
+  "secondary-report_1090"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

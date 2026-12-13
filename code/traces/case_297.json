@@ -1,0 +1,249 @@
+{
+ "case_id": "case_297",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Only scope_831 is eligible for additional spend.",
+   "Both ad_127 and ad_128 in scope_831 meet the secondary metric requirement of <= 10% substitution rate.",
+   "ad_127 is the most efficient ad in scope_831 with a cost per outcome of 6.28."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_297",
+   "as_of": "2026-05-08",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_27\", \"brief\": \"# Hershey’s · Sell the new HERSHEY’S Creme Bars\\n\\n- **Campaign ID** `campaign_27`\\n\\n## What the campaign is about\\n\\nSell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained order containing a Creme Bar.\\n- **Qualifying outcome** Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\\n\\n## Budget\\n\\n- **Total budget** USD 620.\\n- **Testing "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_831\", \"region\": \"Northeast\", \"audience\": \"Chocolate shoppers who used the Creme Bars store finder\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_127\", \"deliveries\": [\"delivery_1592\"], \"spend_usd\": 1494.22, \"qualifying_outcomes\": 238, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.28, \"secondary\": \"154/1876\", \"secondary_rate_pct\": 8.21, \"secondary_settles_on\": null, \"funnel\": {\"featured_bar_order_placed\": 1876}, \"outcome_reports\": [\"outcome-report"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have reviewed the performance data for all eligible scopes and ads, and since scope_831 is the only eligible scope with remaining budget capacity, I will identify the most efficient ad within that scope that meets the secondary metric criteria.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_127",
+     "ad_128"
+    ],
+    "value_per_outcome": {
+     "ad_127": 6.28,
+     "ad_128": 11.86
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_832",
+     "scope_833"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Only scope_831 is eligible for additional spend.",
+     "Both ad_127 and ad_128 in scope_831 meet the secondary metric requirement of <= 10% substitution rate.",
+     "ad_127 is the most efficient ad in scope_831 with a cost per outcome of 6.28."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Only scope_831 is eligible for additional spend.",
+     "Both ad_127 and ad_128 in scope_831 meet the secondary metric requirement of <= 10% substitution rate.",
+     "ad_127 is the most efficient ad in scope_831 with a cost per outcome of 6.28."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_831"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_831",
+     "ad_id": "ad_127",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_831",
+     "ad_id": "ad_128",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_832",
+     "ad_id": "ad_127",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_832",
+     "ad_id": "ad_128",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_833",
+     "ad_id": "ad_127",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_833",
+     "ad_id": "ad_128",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 16
+  }
+ ],
+ "viewed_sources": [
+  "campaign_27",
+  "delivery_1592",
+  "delivery_1593",
+  "delivery_1594",
+  "delivery_1595",
+  "delivery_1596",
+  "delivery_1597",
+  "outcome-report_3349",
+  "outcome-report_3351",
+  "outcome-report_3353",
+  "outcome-report_3355",
+  "outcome-report_3357",
+  "outcome-report_3359",
+  "scope_831",
+  "scope_832",
+  "scope_833",
+  "secondary-report_1661",
+  "secondary-report_1662",
+  "secondary-report_1663",
+  "secondary-report_1664",
+  "secondary-report_1665",
+  "secondary-report_1666"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

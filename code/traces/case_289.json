@@ -1,0 +1,244 @@
+{
+ "case_id": "case_289",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Scope 822 is the only eligible scope with remaining budget capacity.",
+   "Ad 136 in scope 822 has the lowest cost per outcome (3.11) and meets the secondary metric requirement (9.41% <= 12%)."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_289",
+   "as_of": "2026-10-09",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_29\", \"brief\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified agent-change review.\\n- **Qualifying outcome** Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\\n\\n## Budget\\n\\n- **Total budget** USD 660"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_821\", \"region\": \"Northeast\", \"audience\": \"Developers who cloned the starter repo and opened setup\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 0.0, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_1576\"], \"spend_usd\": 298.44, \"qualifying_outcomes\": 80, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.73, \"secondary\": \"12/116\", \"secondary_rate_pct\": 10.34, \"secondary_settles_on\": null, \"funnel\": {\"starter_review_opened\": 116}, \"outcome_reports\": [\"outcome-report_3317\"], \""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have identified the eligible scope (scope_822) and the most efficient ad (ad_136) based on the cost per outcome and secondary metric requirements.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_136"
+    ],
+    "value_per_outcome": {
+     "ad_136": 3.11
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_821",
+     "scope_823"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Scope 822 is the only eligible scope with remaining budget capacity.",
+     "Ad 136 in scope 822 has the lowest cost per outcome (3.11) and meets the secondary metric requirement (9.41% <= 12%)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Scope 822 is the only eligible scope with remaining budget capacity.",
+     "Ad 136 in scope 822 has the lowest cost per outcome (3.11) and meets the secondary metric requirement (9.41% <= 12%)."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_822"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_821",
+     "ad_id": "ad_135",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_821",
+     "ad_id": "ad_136",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_822",
+     "ad_id": "ad_135",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_822",
+     "ad_id": "ad_136",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_823",
+     "ad_id": "ad_135",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_823",
+     "ad_id": "ad_136",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 17
+  }
+ ],
+ "viewed_sources": [
+  "campaign_29",
+  "delivery_1576",
+  "delivery_1577",
+  "delivery_1578",
+  "delivery_1579",
+  "delivery_1580",
+  "delivery_1581",
+  "outcome-report_3317",
+  "outcome-report_3319",
+  "outcome-report_3321",
+  "outcome-report_3323",
+  "outcome-report_3325",
+  "outcome-report_3327",
+  "scope_821",
+  "scope_822",
+  "scope_823",
+  "secondary-report_1645",
+  "secondary-report_1646",
+  "secondary-report_1647",
+  "secondary-report_1648",
+  "secondary-report_1649",
+  "secondary-report_1650"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

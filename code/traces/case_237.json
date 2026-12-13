@@ -1,0 +1,272 @@
+{
+ "case_id": "case_237",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_21",
+   "ad_23"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_23": "Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.",
+   "ad_21": "Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_237",
+   "as_of": "2026-12-11",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_04\", \"brief\": \"# Cadbury · Secret Santa Postal Service\\n\\n- **Campaign ID** `campaign_04`\\n\\n## What the campaign is about\\n\\nHelp eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned pos"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1181\", \"region\": \"Greater London\", \"audience\": \"People looking for a participating Secret Santa poster\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_21\", \"deliveries\": [\"delivery_2100\"], \"spend_usd\": 554.64, \"qualifying_outcomes\": 108, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.14, \"secondary\": \"18/360\", \"secondary_rate_pct\": 5.0, \"secondary_settles_on\": null, \"funnel\": {\"gift_claim_started\": 360}, \"outcome_reports\": [\"outcome-report_4412\""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify which ad creative satisfies the silent graphic cut requirement in the first second for the London scope.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_21",
+      "delivery_id": "delivery_2100",
+      "question": "Does the first second show the gift promise and the Cadbury Secret Santa search line without a live performer?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_23",
+      "delivery_id": "delivery_2101",
+      "question": "Does the first second show the gift promise and the Cadbury Secret Santa search line without a live performer?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21",
+    "delivery_id": "delivery_2100",
+    "question": "Does the first second show the gift promise and the Cadbury Secret Santa search line without a live performer?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_21\", \"question\": \"Does the first second show the gift promise and the Cadbury Secret Santa search line without a live performer?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": \"00:00.0–00:06.1\", \"delivery_id\": \"delivery_2100\", \"media\": [\"secret-santa-jeff-6s-1654608049659933.mp4\"], \"copy\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23",
+    "delivery_id": "delivery_2101",
+    "question": "Does the first second show the gift promise and the Cadbury Secret Santa search line without a live performer?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_23\", \"question\": \"Does the first second show the gift promise and the Cadbury Secret Santa search line without a live performer?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": \"00:00.0–00:10.0\", \"delivery_id\": \"delivery_2101\", \"media\": [\"secret-santa-shushing-santa-10s-4489686971290814.mp4\"], \"copy\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_21",
+    "ad_23"
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_21",
+     "ad_23"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_23": "Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.",
+     "ad_21": "Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_1181"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1181",
+     "ad_id": "ad_21",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1181",
+     "ad_id": "ad_23",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1182",
+     "ad_id": "ad_18",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "delivery_2100",
+  "delivery_2101",
+  "delivery_2102",
+  "outcome-report_4412",
+  "outcome-report_4414",
+  "outcome-report_4416",
+  "scope_1181",
+  "scope_1182",
+  "secondary-report_2149",
+  "secondary-report_2150",
+  "secondary-report_2151"
+ ],
+ "creative_checks": {
+  "ad_21": {
+   "ad_id": "ad_21",
+   "question": "Does the first second show the gift promise and the Cadbury Secret Santa search line without a live performer?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": "00:00.0–00:06.1",
+   "delivery_id": "delivery_2100",
+   "media": [
+    "secret-santa-jeff-6s-1654608049659933.mp4"
+   ],
+   "copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+   "cta": "Learn More"
+  },
+  "ad_23": {
+   "ad_id": "ad_23",
+   "question": "Does the first second show the gift promise and the Cadbury Secret Santa search line without a live performer?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": "00:00.0–00:10.0",
+   "delivery_id": "delivery_2101",
+   "media": [
+    "secret-santa-shushing-santa-10s-4489686971290814.mp4"
+   ],
+   "copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+   "cta": "Learn More"
+  }
+ },
+ "contract_check": []
+}

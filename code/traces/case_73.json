@@ -1,0 +1,251 @@
+{
+ "case_id": "case_73",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_1988",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Delivery 1988 is not a usable benchmark because its outcome report measures outbound clicks rather than first submitted reviews of passing agent changes.",
+   "Only scope_1100 is eligible and within budget.",
+   "Ad ad_135 in scope_1100 has a cost per outcome of $4.91 and secondary rate of 10.0%, which is within the 12% limit.",
+   "Ad ad_136 in scope_1100 has a cost per outcome of $6.22 and secondary rate of 9.8%, which is within the 12% limit."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_73",
+   "as_of": "2026-10-10",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_29\", \"brief\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified agent-change review.\\n- **Qualifying outcome** Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\\n\\n## Budget\\n\\n- **Total budget** USD 660"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1099\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_1988\"], \"spend_usd\": 352.28, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": [], \"notes\": []}, {\"sc"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will get the reference delivery details to determine if delivery_1988 is a usable benchmark.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_1988"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_1988"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_1988\", \"scope_id\": \"scope_1099\", \"delivery_date\": \"2026-09-08\", \"impressions\": 31320, \"clicks\": 888, \"interactions\": 1224, \"video_starts\": 5196, \"spend_usd\": 352.28, \"ad_id\": \"ad_135\"}, \"ad_source\": \"campaign\", \"brand\": \"Cursor\", \"ad_copy\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\", \"scope\": {\"scope_id\": \"scope_1099\", \"case_id\": \"case_73\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"channel\": \"facebook_feed\", \"device\":"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The reference delivery measures outbound clicks instead of first submitted reviews of passing agent changes, making it an unusable benchmark.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_135",
+     "ad_136"
+    ],
+    "value_per_outcome": {
+     "ad_135": 4.91,
+     "ad_136": 6.22
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1099",
+     "scope_1101"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Delivery 1988 is not a usable benchmark because its outcome report measures outbound clicks rather than first submitted reviews of passing agent changes.",
+     "Only scope_1100 is eligible and within budget.",
+     "Ad ad_135 in scope_1100 has a cost per outcome of $4.91 and secondary rate of 10.0%, which is within the 12% limit.",
+     "Ad ad_136 in scope_1100 has a cost per outcome of $6.22 and secondary rate of 9.8%, which is within the 12% limit."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_1988",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Delivery 1988 is not a usable benchmark because its outcome report measures outbound clicks rather than first submitted reviews of passing agent changes.",
+     "Only scope_1100 is eligible and within budget.",
+     "Ad ad_135 in scope_1100 has a cost per outcome of $4.91 and secondary rate of 10.0%, which is within the 12% limit.",
+     "Ad ad_136 in scope_1100 has a cost per outcome of $6.22 and secondary rate of 9.8%, which is within the 12% limit."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1100"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1099",
+     "ad_id": "ad_135",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1100",
+     "ad_id": "ad_135",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1100",
+     "ad_id": "ad_136",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1101",
+     "ad_id": "ad_136",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_29",
+  "delivery_1985",
+  "delivery_1986",
+  "delivery_1987",
+  "delivery_1988",
+  "outcome-report_4172",
+  "outcome-report_4174",
+  "outcome-report_4176",
+  "scope_1099",
+  "scope_1100",
+  "scope_1101",
+  "secondary-report_2050",
+  "secondary-report_2051",
+  "secondary-report_2052"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

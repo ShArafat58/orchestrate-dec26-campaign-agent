@@ -1,0 +1,234 @@
+{
+ "case_id": "case_605",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_605",
+   "as_of": "2026-12-17",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_15\", \"brief\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified multipack order.\\n- **Qualifying outcome** Count a paid, fulfilled order for the featured pack once.\\n\\n## Budget\\n\\n- **Total budget** USD 720.\\n- **Testing allowance** Up to USD 360 of the total.\\n- **Decision deadlin"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1053\", \"region\": \"Greater London\", \"audience\": \"Holiday hosts checking Red Bull multipack availability\", \"channel\": \"facebook_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 72.0, \"ad_id\": \"ad_67\", \"deliveries\": [\"delivery_1917\"], \"spend_usd\": 1060.36, \"qualifying_outcomes\": 140, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.57, \"secondary\": \"28/602\", \"secondary_rate_pct\": 4.65, \"secondary_settles_on\": null, \"funnel\": {\"retailer_order_started\": 602}, \"outcome_reports\": [\"outcome-report"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will first verify the limits for the eligible scopes and check the overall performance to confirm the best performing creative.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1053"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1054"
+     }
+    },
+    {
+     "tool": "query_performance",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1053"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1053\", \"in_force_by_ad\": {\"ad_67\": \"ad-limit_466\", \"ad_68\": \"ad-limit_467\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_466\", \"ad_id\": \"ad_67\", \"max_spend_usd\": 72.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-16\", \"reason\": \"Placement approval for this variant and segment.\"}, {\"limit_id\": \"ad-limit_467\", \"ad_id\": \"ad_68\", \"max_spend_usd\": 72.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-16\", \"reason\": \"Placement approval for this variant and segment.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1054"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1054\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1053\", \"region\": \"Greater London\", \"audience\": \"Holiday hosts checking Red Bull multipack availability\", \"channel\": \"facebook_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 72.0, \"ad_id\": \"ad_67\", \"deliveries\": [\"delivery_1917\"], \"spend_usd\": 1060.36, \"qualifying_outcomes\": 140, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.57, \"secondary\": \"28/602\", \"secondary_rate_pct\": 4.65, \"secondary_settles_on\": null, \"funnel\": {\"retailer_order_started\": 602}, \"outcome_reports\": [\"outcome-report"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 10,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_1053"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_1054"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 38,
+   "verdicts": [
+    {
+     "scope_id": "scope_1053",
+     "ad_id": "ad_67",
+     "fundable": true,
+     "reasons": [],
+     "cap": 72.0
+    },
+    {
+     "scope_id": "scope_1053",
+     "ad_id": "ad_68",
+     "fundable": true,
+     "reasons": [],
+     "cap": 72.0
+    },
+    {
+     "scope_id": "scope_1054",
+     "ad_id": "ad_68",
+     "fundable": true,
+     "reasons": [],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_466",
+  "ad-limit_467",
+  "campaign_15",
+  "delivery_1917",
+  "delivery_1918",
+  "delivery_1919",
+  "outcome-report_4030",
+  "outcome-report_4032",
+  "outcome-report_4034",
+  "scope_1053",
+  "scope_1054",
+  "secondary-report_1986",
+  "secondary-report_1987",
+  "secondary-report_1988"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,278 @@
+{
+ "case_id": "case_639",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_639",
+   "as_of": "2026-05-22",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_16\", \"brief\": \"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaign ID** `campaign_16`\\n\\n## What the campaign is about\\n\\nBring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified in-store purchase.\\n- **Qualifying outcome** One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\\n\\n## Budget\\n\\n- **Total budget** USD 450.\\n- **Testing allowance** Up to USD 220 of the total.\\n- **Dec"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1455\", \"region\": \"Nashik\", \"audience\": \"shoppers near participating parlours. Preferred language: Marathi\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"mr-IN\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 150.0, \"ad_id\": \"ad_71\", \"deliveries\": [\"delivery_2472\"], \"spend_usd\": 115.62, \"qualifying_outcomes\": 16, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.23, \"secondary\": \"10/109\", \"secondary_rate_pct\": 9.17, \"secondary_settles_on\": null, \"funnel\": {\"parlour_directions_tap\": 202}, \"outcome_reports\": [\"outcome-repor"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to understand the campaign goals and the results of the historical AB test to make a rollout decision.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    },
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_639"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_16\", \"brief\": \"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaign ID** `campaign_16`\\n\\n## What the campaign is about\\n\\nBring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified in-store purchase.\\n- **Qualifying outcome** One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\\n\\n## Budget\\n\\n- **Total budget** USD 450.\\n- **Testing allowance** Up to USD 220 of the total.\\n- **Dec"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_639"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_639\", \"design\": {\"changed_element\": \"This is the Amul control in Nashik. Arm B contains the change. Primary ad copy language from English to Marathi. The caption opens with “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” The button reads “Learn more”.\", \"held_fixed\": \"The Amul control ran on Facebook feed in Nashik on 2026-05-11. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend.\", \"reported_on\": \"2026-05-20\"}, \"arms\": [{\"arm_id\": \"a"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I need to verify the production rule via limits and inspect the creative asset for the correct address and full-image requirement to determine which ads are eligible for rollout.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1455"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_71",
+      "delivery_id": "delivery_2472",
+      "question": "Does the storefront image show the correct location (Panchvati, Nashik) or no other store address, and is it running in full without crops or alternate artwork?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1455"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1455\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71",
+    "delivery_id": "delivery_2472",
+    "question": "Does the storefront image show the correct location (Panchvati, Nashik) or no other store address, and is it running in full without crops or alternate artwork?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_71\", \"question\": \"Does the storefront image show the correct location (Panchvati, Nashik) or no other store address, and is it running in full without crops or alternate artwork?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2472\", \"media\": [\"nashik-scooping-parlour-1931441694681199.jpg\"], \"copy\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 10,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 12,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_639"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_639\", \"design\": {\"changed_element\": \"This is the Amul control in Nashik. Arm B contains the change. Primary ad copy language from English to Marathi. The caption opens with “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” The button reads “Learn more”.\", \"held_fixed\": \"The Amul control ran on Facebook feed in Nashik on 2026-05-11. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend.\", \"reported_on\": \"2026-05-20\"}, \"arms\": [{\"arm_id\": \"a"
+  },
+  {
+   "step": 13,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 14,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_188",
+     "scope": {
+      "scope_id": "scope_1455"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1455",
+     "ad_id": "ad_71",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1455",
+     "ad_id": "ad_188",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1456",
+     "ad_id": "ad_72",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_639",
+  "ad_71",
+  "campaign_16",
+  "delivery_2472",
+  "delivery_2473",
+  "delivery_2474",
+  "delivery_2475",
+  "outcome-report_5180",
+  "outcome-report_5182",
+  "outcome-report_5184",
+  "outcome-report_5186",
+  "scope_1455",
+  "scope_1456",
+  "secondary-report_2483",
+  "secondary-report_2484",
+  "secondary-report_2485",
+  "secondary-report_2486"
+ ],
+ "creative_checks": {
+  "ad_71": {
+   "ad_id": "ad_71",
+   "question": "Does the storefront image show the correct location (Panchvati, Nashik) or no other store address, and is it running in full without crops or alternate artwork?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2472",
+   "media": [
+    "nashik-scooping-parlour-1931441694681199.jpg"
+   ],
+   "copy": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+   "cta": "Learn more"
+  }
+ },
+ "contract_check": []
+}

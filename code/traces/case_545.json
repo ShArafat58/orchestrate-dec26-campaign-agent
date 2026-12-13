@@ -1,0 +1,242 @@
+{
+ "case_id": "case_545",
+ "constraints": {
+  "min_outcomes": 9,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_545",
+   "as_of": "2026-10-14",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_21\", \"brief\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campaign is about\\n\\nTurn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first app order.\\n- **Qualifying outcome** One paid, fulfilled first order after an attributed new installation.\\n\\n## Budget\\n\\n- **Total budget** USD 740.\\n- **Testing allo"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_608\", \"region\": \"Colorado\", \"audience\": \"Early-access subscribers with no PUMA app purchase\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_97\", \"deliveries\": [\"delivery_1240\"], \"spend_usd\": 118.68, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"5/69\", \"secondary_rate_pct\": 7.25, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_app_install\": 69}, \"outcome_reports\": [\"outcome-report_2601\"], \"sec"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to understand the campaign's full performance and the current limits to determine how to allocate the remaining $130.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    },
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_608"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_21\", \"brief\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campaign is about\\n\\nTurn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first app order.\\n- **Qualifying outcome** One paid, fulfilled first order after an attributed new installation.\\n\\n## Budget\\n\\n- **Total budget** USD 740.\\n- **Testing allo"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_608"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_608\", \"region\": \"Colorado\", \"audience\": \"Early-access subscribers with no PUMA app purchase\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_97\", \"deliveries\": [\"delivery_1240\"], \"spend_usd\": 118.68, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"5/69\", \"secondary_rate_pct\": 7.25, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_app_install\": 69}, \"outcome_reports\": [\"outcome-report_2601\"], \"sec"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I need to check the current limits for scope_608 to see if ad_98 has any remaining capacity and to verify the status of the limit note.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_608"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_608"
+   },
+   "result_summary": "{\"scope_id\": \"scope_608\", \"in_force_by_ad\": {\"ad_98\": \"ad-limit_119\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_119\", \"ad_id\": \"ad_98\", \"max_spend_usd\": 65.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-13\", \"reason\": \"Current approved ceiling for this delivery line.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 10,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": 9,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_608"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65,
+   "verdicts": [
+    {
+     "scope_id": "scope_608",
+     "ad_id": "ad_97",
+     "fundable": false,
+     "reasons": [
+      "qualifying outcome is pending at the cutoff",
+      "fewer than 9 confirmed outcomes"
+     ],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_608",
+     "ad_id": "ad_98",
+     "fundable": true,
+     "reasons": [],
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_98"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 15,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_98"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 16,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 17,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 9
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_119",
+  "campaign_21",
+  "delivery_1240",
+  "delivery_1241",
+  "outcome-report_2600",
+  "outcome-report_2601",
+  "scope_608",
+  "secondary-report_1309",
+  "secondary-report_1310"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

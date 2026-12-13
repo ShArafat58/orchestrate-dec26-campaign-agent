@@ -1,0 +1,265 @@
+{
+ "case_id": "case_467",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_467",
+   "as_of": "2026-06-03",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_03\", \"brief\": \"# Starbucks · From ad click to first app order\\n\\n- **Campaign ID** `campaign_03`\\n\\n## What the campaign is about\\n\\nGet adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compa"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_945\", \"region\": \"Seattle\", \"audience\": \"Nearby iPhone users who checked store hours before their commute\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_13\", \"deliveries\": [\"delivery_1762\"], \"spend_usd\": 1320.44, \"qualifying_outcomes\": 209, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.32, \"secondary\": \"54/729\", \"secondary_rate_pct\": 7.41, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_install\": 729}, \"outcome_reports\": [\"outcome-report"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will start by retrieving the campaign brief to ensure I have all the binding rules and requirements for this request.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_03\", \"brief\": \"# Starbucks · From ad click to first app order\\n\\n- **Campaign ID** `campaign_03`\\n\\n## What the campaign is about\\n\\nGet adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compa"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I need to check the current limits for both scopes to determine if any additional spend is available.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_945"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_946"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_945"
+   },
+   "result_summary": "{\"scope_id\": \"scope_945\", \"in_force_by_ad\": {\"ad_13\": \"ad-limit_361\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_360\", \"ad_id\": \"ad_13\", \"max_spend_usd\": 130.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-28\", \"reason\": \"Provisional allocation before review of participating store pickup slots.\"}, {\"limit_id\": \"ad-limit_361\", \"ad_id\": \"ad_13\", \"max_spend_usd\": 130.0, \"remaining_capacity\": null, \"effective_on\": \"2026-06-02\", \"reason\": \"Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.\"}], \"not_yet_effective\": [{\"limit_id\":"
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_946"
+   },
+   "result_summary": "{\"scope_id\": \"scope_946\", \"in_force_by_ad\": {\"ad_12\": \"ad-limit_363\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_363\", \"ad_id\": \"ad_12\", \"max_spend_usd\": 65.0, \"remaining_capacity\": null, \"effective_on\": \"2026-06-02\", \"reason\": \"Approved local backup capacity.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "I will check the performance of all ads in the eligible scopes to ensure I haven't missed any available capacity, as the current ads appear to have exceeded their limits.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "scope_id": "scope_945"
+    },
+    {
+     "tool": "query_performance",
+     "scope_id": "scope_946"
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_945\", \"region\": \"Seattle\", \"audience\": \"Nearby iPhone users who checked store hours before their commute\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_13\", \"deliveries\": [\"delivery_1762\"], \"spend_usd\": 1320.44, \"qualifying_outcomes\": 209, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.32, \"secondary\": \"54/729\", \"secondary_rate_pct\": 7.41, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_install\": 729}, \"outcome_reports\": [\"outcome-report"
+  },
+  {
+   "step": 11,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 12,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 13,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 14,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 15,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_945"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_945",
+     "ad_id": "ad_13",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_946",
+     "ad_id": "ad_12",
+     "fundable": true,
+     "reasons": [],
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_13"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 17,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_13"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 18,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 19,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_360",
+  "ad-limit_361",
+  "ad-limit_363",
+  "campaign_03",
+  "delivery_1762",
+  "delivery_1763",
+  "outcome-report_3703",
+  "outcome-report_3705",
+  "scope_945",
+  "scope_946",
+  "secondary-report_1831",
+  "secondary-report_1832"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,280 @@
+{
+ "case_id": "case_451",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": 26.0,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": "Cozy Cottage unboxing or gift-focused copy",
+  "allowed_ads": [
+   "ad_50"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_451",
+   "as_of": "2026-12-18",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_11\", \"brief\": \"# Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\\n\\n- **Campaign ID** `campaign_11`\\n\\n## What the campaign is about\\n\\nSell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from fulfilled playset orders after returns and ad spend.\\n- **Qualifying outcome** One paid, fulfilled Barnes & Noble order containing"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1294\", \"region\": \"Northeast\", \"audience\": \"Adults comparing Cozy Cottage and Country Home as gifts\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_50\", \"deliveries\": [\"delivery_2256\"], \"spend_usd\": 719.12, \"qualifying_outcomes\": 88, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 8.17, \"secondary\": \"24/416\", \"secondary_rate_pct\": 5.77, \"secondary_settles_on\": null, \"funnel\": {\"playset_order_placed\": 416}, \"outcome_reports\": [\"outcome-report_4741\"],"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify the placement requirements for the candidate ads in the eligible scope and check for any binding limit notes.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1294"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_50",
+      "delivery_id": "delivery_2256",
+      "question": "Does the shipped creative use Cozy Cottage unboxing or gift-focused copy?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_51",
+      "delivery_id": "delivery_2257",
+      "question": "Does the shipped creative use Cozy Cottage unboxing or gift-focused copy?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1294"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1294\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50",
+    "delivery_id": "delivery_2256",
+    "question": "Does the shipped creative use Cozy Cottage unboxing or gift-focused copy?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_50\", \"question\": \"Does the shipped creative use Cozy Cottage unboxing or gift-focused copy?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2256\", \"media\": [\"calico-critters-cozy-cottage-1540755104503237.mp4\"], \"copy\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\", \"cta\": \"Shop now\"}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51",
+    "delivery_id": "delivery_2257",
+    "question": "Does the shipped creative use Cozy Cottage unboxing or gift-focused copy?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_51\", \"question\": \"Does the shipped creative use Cozy Cottage unboxing or gift-focused copy?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2257\", \"media\": [\"calico-critters-country-home-1589523562945412.mp4\"], \"copy\": \"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_50"
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": 26.0,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": "Cozy Cottage unboxing or gift-focused copy",
+    "allowed_ads": [
+     "ad_50"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1294"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1294",
+     "ad_id": "ad_50",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1294",
+     "ad_id": "ad_51",
+     "fundable": false,
+     "reasons": [
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1295",
+     "ad_id": "ad_53",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "ad_50",
+  "ad_51",
+  "campaign_11",
+  "delivery_2256",
+  "delivery_2257",
+  "delivery_2258",
+  "outcome-report_4741",
+  "outcome-report_4743",
+  "outcome-report_4745",
+  "scope_1294",
+  "scope_1295",
+  "secondary-report_2281",
+  "secondary-report_2282",
+  "secondary-report_2283"
+ ],
+ "creative_checks": {
+  "ad_50": {
+   "ad_id": "ad_50",
+   "question": "Does the shipped creative use Cozy Cottage unboxing or gift-focused copy?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2256",
+   "media": [
+    "calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "copy": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+   "cta": "Shop now"
+  },
+  "ad_51": {
+   "ad_id": "ad_51",
+   "question": "Does the shipped creative use Cozy Cottage unboxing or gift-focused copy?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2257",
+   "media": [
+    "calico-critters-country-home-1589523562945412.mp4"
+   ],
+   "copy": "Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.",
+   "cta": "Shop Now"
+  }
+ },
+ "contract_check": []
+}

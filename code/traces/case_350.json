@@ -1,0 +1,248 @@
+{
+ "case_id": "case_350",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2195",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "delivery_2195 is not a usable benchmark because its outcome definition (outbound clicks) does not match the client's success event (fulfilled_eligible_first_grocery_order).",
+   "Only scope_1249 is eligible for booking.",
+   "ad_81 and ad_82 are eligible for booking in scope_1249."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_350",
+   "as_of": "2026-07-05",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_18\", \"brief\": \"# Amazon · Win the first Amazon Grocery basket\\n\\n- **Campaign ID** `campaign_18`\\n\\n## What the campaign is about\\n\\nGet shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first grocery order.\\n- **Qualifying outcome** One paid, fulfilled first grocery order per eligible customer.\\n\\n## Budget\\n\\n- **Total budget** USD 640.\\n- **Testing allowance** Up to USD 320 of the total.\\n- **Decision deadline*"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1248\", \"region\": \"Atlanta\", \"audience\": \"First-time shoppers pricing their weekly grocery basket\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_81\", \"deliveries\": [\"delivery_2195\"], \"spend_usd\": 907.14, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": [], \"notes\": []}, {\"sco"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will evaluate the reference delivery to determine if it is a valid benchmark for the current campaign's goals and audience.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2195"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2195"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2195\", \"scope_id\": \"scope_1248\", \"delivery_date\": \"2026-06-03\", \"impressions\": 94575, \"clicks\": 3770, \"interactions\": 4381, \"video_starts\": 26429, \"spend_usd\": 907.14, \"ad_id\": \"ad_81\"}, \"ad_source\": \"campaign\", \"brand\": \"Amazon\", \"ad_copy\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"scope\": {\"scope_id\": \"scope_1248\", \"case_id\": \"case_350\", \"region\": \"Atlanta\", \"audience\": \"First-time shoppers pricing their weekly grocery basket\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iO"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The reference delivery 'delivery_2195' measures outbound clicks rather than the client's required 'fulfilled_eligible_first_grocery_order' outcome, making it an invalid benchmark for this campaign.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_81",
+     "ad_82"
+    ],
+    "value_per_outcome": {
+     "ad_81": 3.52,
+     "ad_82": 4.35
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1248",
+     "scope_1250"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "delivery_2195 is not a usable benchmark because its outcome definition (outbound clicks) does not match the client's success event (fulfilled_eligible_first_grocery_order).",
+     "Only scope_1249 is eligible for booking.",
+     "ad_81 and ad_82 are eligible for booking in scope_1249."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2195",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "delivery_2195 is not a usable benchmark because its outcome definition (outbound clicks) does not match the client's success event (fulfilled_eligible_first_grocery_order).",
+     "Only scope_1249 is eligible for booking.",
+     "ad_81 and ad_82 are eligible for booking in scope_1249."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1249"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1248",
+     "ad_id": "ad_81",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1249",
+     "ad_id": "ad_81",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1249",
+     "ad_id": "ad_82",
+     "fundable": true,
+     "reasons": [],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1250",
+     "ad_id": "ad_82",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_18",
+  "delivery_2192",
+  "delivery_2193",
+  "delivery_2194",
+  "delivery_2195",
+  "outcome-report_4606",
+  "outcome-report_4608",
+  "outcome-report_4610",
+  "scope_1248",
+  "scope_1249",
+  "scope_1250",
+  "secondary-report_2227",
+  "secondary-report_2228",
+  "secondary-report_2229"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

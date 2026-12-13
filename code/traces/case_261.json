@@ -1,0 +1,212 @@
+{
+ "case_id": "case_261",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_05 is the only creative meeting the performance criteria across both eligible scopes.",
+   "NYC scope (scope_804) has a 60 USD cap and Chicago (scope_805) has a 35 USD cap.",
+   "Secondary metric (rejection rate) for ad_05 is 9.38% in NYC and 9.73% in Chicago, both below the 12% limit."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_261",
+   "as_of": "2026-01-28",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_01\", \"brief\": \"# IKEA · Get the free wall-anchoring kit\\n\\n- **Campaign ID** `campaign_01`\\n\\n## What the campaign is about\\n\\nEncourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per unique, eligible, confirmed kit request.\\n- **Qualifying outcome** The exercise’s fulfillment log confirms an eligible kit request. Count each request once.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allo"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_804\", \"region\": \"New York City\", \"audience\": \"Dresser owners who opened the model checker\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 60.0, \"ad_id\": \"ad_01\", \"deliveries\": [\"delivery_1551\"], \"spend_usd\": 328.35, \"qualifying_outcomes\": 75, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.38, \"secondary\": \"70/740\", \"secondary_rate_pct\": 9.46, \"secondary_settles_on\": null, \"funnel\": {\"kit_request_started\": 740}, \"outcome_reports\": [\"outcome-report_3262\"], \"secondary_"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have reviewed the performance data and the account note; ad_05 is the top performer in both NYC and Chicago, meeting the secondary metric requirement of <= 12% rejection rate, and I will now finalize the booking parameters.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_05"
+    ],
+    "value_per_outcome": {
+     "ad_05": 3.13
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_05 is the only creative meeting the performance criteria across both eligible scopes.",
+     "NYC scope (scope_804) has a 60 USD cap and Chicago (scope_805) has a 35 USD cap.",
+     "Secondary metric (rejection rate) for ad_05 is 9.38% in NYC and 9.73% in Chicago, both below the 12% limit."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_05 is the only creative meeting the performance criteria across both eligible scopes.",
+     "NYC scope (scope_804) has a 60 USD cap and Chicago (scope_805) has a 35 USD cap.",
+     "Secondary metric (rejection rate) for ad_05 is 9.38% in NYC and 9.73% in Chicago, both below the 12% limit."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_804"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_805"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25,
+   "verdicts": [
+    {
+     "scope_id": "scope_804",
+     "ad_id": "ad_01",
+     "fundable": true,
+     "reasons": [],
+     "cap": 60.0
+    },
+    {
+     "scope_id": "scope_804",
+     "ad_id": "ad_05",
+     "fundable": true,
+     "reasons": [],
+     "cap": 60.0
+    },
+    {
+     "scope_id": "scope_805",
+     "ad_id": "ad_05",
+     "fundable": true,
+     "reasons": [],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "campaign_01",
+  "delivery_1551",
+  "delivery_1552",
+  "delivery_1553",
+  "outcome-report_3262",
+  "outcome-report_3264",
+  "outcome-report_3266",
+  "scope_804",
+  "scope_805",
+  "secondary-report_1620",
+  "secondary-report_1621",
+  "secondary-report_1622"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

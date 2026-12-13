@@ -1,0 +1,231 @@
+{
+ "case_id": "case_65",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Scope 348 is ineligible.",
+   "Scope 347 has ad_58 and ad_61 available with confirmed outcomes and secondary failure rates below the 12% limit."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_65",
+   "as_of": "2026-04-09",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_13\", \"brief\": \"# Fanout · Publish the first cross-post\\n\\n- **Campaign ID** `campaign_13`\\n\\n## What the campaign is about\\n\\nHelp small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first confirmed cross-post.\\n- **Qualifying outcome** One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\\n\\n## Budget\\n\\n- **Total budget** USD 560.\\n- **Testing a"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_347\", \"region\": \"US Eastern\", \"audience\": \"New workspaces preparing a first announcement for two channels\", \"channel\": \"composer_setup_prompt\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_58\", \"deliveries\": [\"delivery_840\"], \"spend_usd\": 300.72, \"qualifying_outcomes\": 69, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.36, \"secondary\": \"27/288\", \"secondary_rate_pct\": 9.38, \"secondary_settles_on\": null, \"funnel\": {\"announcement_scheduled\": 288}, \"outcome_reports\": [\"outco"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will query performance to verify the ads and scope details for scope_347.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_347"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_347"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_347\", \"region\": \"US Eastern\", \"audience\": \"New workspaces preparing a first announcement for two channels\", \"channel\": \"composer_setup_prompt\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_58\", \"deliveries\": [\"delivery_840\"], \"spend_usd\": 300.72, \"qualifying_outcomes\": 69, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.36, \"secondary\": \"27/288\", \"secondary_rate_pct\": 9.38, \"secondary_settles_on\": null, \"funnel\": {\"announcement_scheduled\": 288}, \"outcome_reports\": [\"outco"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I have queried the performance and verified the eligible scopes and ads; now I can formulate the final summary.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_58",
+     "ad_61"
+    ],
+    "value_per_outcome": {
+     "ad_58": 4.36,
+     "ad_61": 5.9
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_348"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Scope 348 is ineligible.",
+     "Scope 347 has ad_58 and ad_61 available with confirmed outcomes and secondary failure rates below the 12% limit."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Scope 348 is ineligible.",
+     "Scope 347 has ad_58 and ad_61 available with confirmed outcomes and secondary failure rates below the 12% limit."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_347"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_347",
+     "ad_id": "ad_58",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_347",
+     "ad_id": "ad_61",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_348",
+     "ad_id": "ad_58",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_13",
+  "delivery_840",
+  "delivery_841",
+  "delivery_842",
+  "outcome-report_1686",
+  "outcome-report_1688",
+  "outcome-report_1691",
+  "scope_347",
+  "scope_348",
+  "secondary-report_909",
+  "secondary-report_910",
+  "secondary-report_911"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

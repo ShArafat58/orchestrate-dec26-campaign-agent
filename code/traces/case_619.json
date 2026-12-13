@@ -1,0 +1,231 @@
+{
+ "case_id": "case_619",
+ "constraints": {
+  "min_outcomes": 10,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_619",
+   "as_of": "2026-07-01",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_18\", \"brief\": \"# Amazon · Win the first Amazon Grocery basket\\n\\n- **Campaign ID** `campaign_18`\\n\\n## What the campaign is about\\n\\nGet shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first grocery order.\\n- **Qualifying outcome** One paid, fulfilled first grocery order per eligible customer.\\n\\n## Budget\\n\\n- **Total budget** USD 640.\\n- **Testing allowance** Up to USD 320 of the total.\\n- **Decision deadline*"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_647\", \"region\": \"Atlanta\", \"audience\": \"New grocery customers who opened the delivery postcode checker\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_81\", \"deliveries\": [\"delivery_1300\"], \"spend_usd\": 106.89, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"9/114\", \"secondary_rate_pct\": 7.89, \"secondary_settles_on\": null, \"funnel\": {\"first_grocery_cart_started\": 114}, \"outcome_reports\": [\"outcome-repor"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify the current limits for scope_647 to understand the spend ceiling for ad_82 and if any other constraints apply.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_647"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_647"
+   },
+   "result_summary": "{\"scope_id\": \"scope_647\", \"in_force_by_ad\": {\"ad_82\": \"ad-limit_127\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_127\", \"ad_id\": \"ad_82\", \"max_spend_usd\": 80.0, \"remaining_capacity\": null, \"effective_on\": \"2026-06-30\", \"reason\": \"Current approved ceiling for this delivery line.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I need to verify the total spend and outcomes for the eligible scope and ads to determine how much of the $160 budget can be allocated, while checking if ad_82's limit is a total cap or an additional one.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_647"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_647"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_647\", \"region\": \"Atlanta\", \"audience\": \"New grocery customers who opened the delivery postcode checker\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_81\", \"deliveries\": [\"delivery_1300\"], \"spend_usd\": 106.89, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"9/114\", \"secondary_rate_pct\": 7.89, \"secondary_settles_on\": null, \"funnel\": {\"first_grocery_cart_started\": 114}, \"outcome_reports\": [\"outcome-repor"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 10,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": 10,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_647"
+     },
+     "allocation_usd": 80
+    }
+   ],
+   "unallocated": 80,
+   "verdicts": [
+    {
+     "scope_id": "scope_647",
+     "ad_id": "ad_81",
+     "fundable": false,
+     "reasons": [
+      "qualifying outcome is pending at the cutoff",
+      "fewer than 10 confirmed outcomes"
+     ],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_647",
+     "ad_id": "ad_82",
+     "fundable": true,
+     "reasons": [],
+     "cap": 80.0
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_82"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 14,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_82"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 15,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 16,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 9
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_127",
+  "campaign_18",
+  "delivery_1300",
+  "delivery_1301",
+  "outcome-report_2736",
+  "outcome-report_2737",
+  "scope_647",
+  "secondary-report_1369",
+  "secondary-report_1370"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,248 @@
+{
+ "case_id": "case_372",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [
+   "single_block model=True text=False"
+  ],
+  "llm_notes": [
+   "Only scope_886 is eligible for booking.",
+   "ad_118 in scope_886 has the lowest cost per outcome (4.69) and meets the secondary return rate requirement (6.0% <= 10%)."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_372",
+   "as_of": "2026-07-17",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_25\", \"brief\": \"# JBL · Sell Soundgear Clips for everyday plans\\n\\n- **Campaign ID** `campaign_25`\\n\\n## What the campaign is about\\n\\nSell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Soundgear Clips order.\\n- **Qualifying outcome** One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.\\n\\n## Budget\\n\\n- **Total budget** USD 570.\\n- **Testing allowance** Up to USD 280 of the total.\\n- **Decision deadline** W"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_885\", \"region\": \"California\", \"audience\": \"JBL shoppers who opened the clips fit guide\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_117\", \"deliveries\": [\"delivery_1670\"], \"spend_usd\": 979.77, \"qualifying_outcomes\": 165, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.94, \"secondary\": \"56/735\", \"secondary_rate_pct\": 7.62, \"secondary_settles_on\": null, \"funnel\": {\"soundgear_order_placed\": 735}, \"outcome_reports\": [\"outcome-report_3511\"], \"secondar"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have identified the eligible scope (scope_886) and the most efficient ad within that scope (ad_118) based on the cost per qualifying outcome and secondary metric constraints.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": true,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_118"
+    ],
+    "value_per_outcome": {
+     "ad_118": 4.69
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_885",
+     "scope_887"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Only scope_886 is eligible for booking.",
+     "ad_118 in scope_886 has the lowest cost per outcome (4.69) and meets the secondary return rate requirement (6.0% <= 10%)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [
+     "single_block model=True text=False"
+    ],
+    "llm_notes": [
+     "Only scope_886 is eligible for booking.",
+     "ad_118 in scope_886 has the lowest cost per outcome (4.69) and meets the secondary return rate requirement (6.0% <= 10%)."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_886"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_885",
+     "ad_id": "ad_117",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_885",
+     "ad_id": "ad_118",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_886",
+     "ad_id": "ad_117",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_886",
+     "ad_id": "ad_118",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_887",
+     "ad_id": "ad_117",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_887",
+     "ad_id": "ad_118",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_25",
+  "delivery_1670",
+  "delivery_1671",
+  "delivery_1672",
+  "delivery_1673",
+  "delivery_1674",
+  "delivery_1675",
+  "outcome-report_3511",
+  "outcome-report_3513",
+  "outcome-report_3515",
+  "outcome-report_3517",
+  "outcome-report_3519",
+  "outcome-report_3521",
+  "scope_885",
+  "scope_886",
+  "scope_887",
+  "secondary-report_1739",
+  "secondary-report_1740",
+  "secondary-report_1741",
+  "secondary-report_1742",
+  "secondary-report_1743",
+  "secondary-report_1744"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

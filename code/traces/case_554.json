@@ -1,0 +1,208 @@
+{
+ "case_id": "case_554",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_554",
+   "as_of": "2026-02-06",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_24\", \"brief\": \"# Lovable · Get first-time builders to publish a working project\\n\\n- **Campaign ID** `campaign_24`\\n\\n## What the campaign is about\\n\\nHelp first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first published project.\\n- **Qualifying outcome** One first project published per builder, with the published URL and prescribed workflow verified.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to USD "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_617\", \"region\": \"Northeast\", \"audience\": \"New Lovable users with a draft they have yet to publish\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_113\", \"deliveries\": [\"delivery_1254\"], \"spend_usd\": 689.76, \"qualifying_outcomes\": 96, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.18, \"secondary\": \"63/864\", \"secondary_rate_pct\": 7.29, \"secondary_settles_on\": null, \"funnel\": {\"starter_project_created\": 864}, \"outcome_reports\": [\"outcome-report_2633\"]"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will start by retrieving the campaign brief and checking for any limits on the eligible scope to ensure all binding rules are captured.",
+   "actions": [
+    {
+     "tool": "get_brief()"
+    },
+    {
+     "tool": "get_limits(scope_id=\"scope_617\")"
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 6,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_617"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_617",
+     "ad_id": "ad_113",
+     "fundable": true,
+     "reasons": [],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_617",
+     "ad_id": "ad_114",
+     "fundable": true,
+     "reasons": [],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_618",
+     "ad_id": "ad_113",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_114"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 11,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_114"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_24",
+  "delivery_1254",
+  "delivery_1255",
+  "delivery_1256",
+  "outcome-report_2632",
+  "outcome-report_2633",
+  "outcome-report_2635",
+  "scope_617",
+  "scope_618",
+  "secondary-report_1323",
+  "secondary-report_1324",
+  "secondary-report_1325"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,276 @@
+{
+ "case_id": "case_285",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ],
+    "cap_usd": 155.0,
+    "effective_on": "2026-06-21",
+    "source": "model"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": 42.0,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2147",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "delivery_2147 is not a usable benchmark because it measures outbound clicks, not retained orders.",
+   "Only scope_1213 is eligible for booking.",
+   "Both ad_123 and ad_124 meet the secondary metric requirement of <= 8% return rate (4.55% and 6.35% respectively)."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_285",
+   "as_of": "2026-06-21",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_26\", \"brief\": \"# Bose · Sell the Bose Coastal Collection before it sells out\\n\\n- **Campaign ID** `campaign_26`\\n\\n## What the campaign is about\\n\\nSell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from eligible orders after returns and ad spend.\\n- **Qualifying outcome** A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\\n\\n## Budget\\n\\n- **Total budget** US"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1212\", \"region\": \"New York\", \"audience\": \"Audio shoppers comparing available Coastal Collection colors\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_123\", \"deliveries\": [\"delivery_2147\"], \"spend_usd\": 772.2, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": [], \"notes\": []},"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to evaluate if delivery_2147 is a valid benchmark by comparing its measurement definitions to the current campaign's requirements.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2147"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2147"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2147\", \"scope_id\": \"scope_1212\", \"delivery_date\": \"2026-05-20\", \"impressions\": 77210, \"clicks\": 3360, \"interactions\": 4790, \"video_starts\": null, \"spend_usd\": 772.2, \"ad_id\": \"ad_123\"}, \"ad_source\": \"campaign\", \"brand\": \"Bose\", \"ad_copy\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\", \"scope\": {\"scope_id\": \"scope_1212\", \"case_id\": \"case_285\", \"region\": \"New York\", \"audience\": \"Audio shoppers comparing available Coastal Collection colors\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \""
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The reference delivery 2147 measures outbound clicks rather than retained orders, making it an invalid benchmark for the client's success event; I will now finalize the booking parameters based on the confirmed performance data for eligible scope 1213.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_123",
+     "ad_124"
+    ],
+    "value_per_outcome": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_123",
+       "ad_124"
+      ],
+      "cap_usd": 155.0
+     }
+    ],
+    "exclude_scopes": [
+     "scope_1212",
+     "scope_1214"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "delivery_2147 is not a usable benchmark because it measures outbound clicks, not retained orders.",
+     "Only scope_1213 is eligible for booking.",
+     "Both ad_123 and ad_124 meet the secondary metric requirement of <= 8% return rate (4.55% and 6.35% respectively)."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_123",
+       "ad_124"
+      ],
+      "cap_usd": 155.0,
+      "effective_on": "2026-06-21",
+      "source": "model"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": 42.0,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2147",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "delivery_2147 is not a usable benchmark because it measures outbound clicks, not retained orders.",
+     "Only scope_1213 is eligible for booking.",
+     "Both ad_123 and ad_124 meet the secondary metric requirement of <= 8% return rate (4.55% and 6.35% respectively)."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_1213"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1212",
+     "ad_id": "ad_123",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1213",
+     "ad_id": "ad_123",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1213",
+     "ad_id": "ad_124",
+     "fundable": true,
+     "reasons": [],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1214",
+     "ad_id": "ad_124",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_26",
+  "delivery_2144",
+  "delivery_2145",
+  "delivery_2146",
+  "delivery_2147",
+  "outcome-report_4503",
+  "outcome-report_4505",
+  "outcome-report_4507",
+  "scope_1212",
+  "scope_1213",
+  "scope_1214",
+  "secondary-report_2188",
+  "secondary-report_2189",
+  "secondary-report_2190"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,276 @@
+{
+ "case_id": "case_274",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_01",
+     "ad_05"
+    ],
+    "cap_usd": 120.0,
+    "effective_on": "2026-01-31",
+    "source": "model"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2132",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "delivery_2132 is not a usable benchmark because its outcome definition (outbound clicks) does not match the client's success event (confirmed_eligible_kit_request).",
+   "Only scope_1202 is eligible for booking.",
+   "Secondary metric (kit_eligibility_rejection_rate) is below the 12% limit for both ads in scope_1202."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_274",
+   "as_of": "2026-01-31",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_01\", \"brief\": \"# IKEA · Get the free wall-anchoring kit\\n\\n- **Campaign ID** `campaign_01`\\n\\n## What the campaign is about\\n\\nEncourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per unique, eligible, confirmed kit request.\\n- **Qualifying outcome** The exercise’s fulfillment log confirms an eligible kit request. Count each request once.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allo"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1201\", \"region\": \"New York City\", \"audience\": \"Households replacing missing IKEA wall anchors\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_01\", \"deliveries\": [\"delivery_2132\"], \"spend_usd\": 476.15, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": [], \"notes\": []}, {\"scope_"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to evaluate if delivery_2132 is a valid benchmark by comparing its measurement definitions to the current campaign's requirements.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2132"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2132"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2132\", \"scope_id\": \"scope_1201\", \"delivery_date\": \"2025-12-30\", \"impressions\": 40165, \"clicks\": 1180, \"interactions\": 1590, \"video_starts\": null, \"spend_usd\": 476.15, \"ad_id\": \"ad_01\"}, \"ad_source\": \"campaign\", \"brand\": \"IKEA\", \"ad_copy\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\", \"scope\": {\"scope_id\": \"scope_1201\", \"case_id\": \"case_274\", \"region\": \"New York City\", \"audience\": \"Households replacing missing IKEA wall anchors\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\":"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The reference delivery 2132 measures outbound clicks rather than confirmed eligible kit requests, making it an invalid benchmark for the current campaign's success event; I have sufficient performance data for the eligible scope 1202 to proceed with booking.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_01",
+     "ad_05"
+    ],
+    "value_per_outcome": {
+     "ad_01": 6.3,
+     "ad_05": 8.4
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_01",
+       "ad_05"
+      ],
+      "cap_usd": 120.0
+     }
+    ],
+    "exclude_scopes": [
+     "scope_1201",
+     "scope_1203"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "delivery_2132 is not a usable benchmark because its outcome definition (outbound clicks) does not match the client's success event (confirmed_eligible_kit_request).",
+     "Only scope_1202 is eligible for booking.",
+     "Secondary metric (kit_eligibility_rejection_rate) is below the 12% limit for both ads in scope_1202."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_01",
+       "ad_05"
+      ],
+      "cap_usd": 120.0,
+      "effective_on": "2026-01-31",
+      "source": "model"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2132",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "delivery_2132 is not a usable benchmark because its outcome definition (outbound clicks) does not match the client's success event (confirmed_eligible_kit_request).",
+     "Only scope_1202 is eligible for booking.",
+     "Secondary metric (kit_eligibility_rejection_rate) is below the 12% limit for both ads in scope_1202."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_1202"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1201",
+     "ad_id": "ad_01",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1202",
+     "ad_id": "ad_01",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1202",
+     "ad_id": "ad_05",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1203",
+     "ad_id": "ad_05",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_01",
+  "delivery_2129",
+  "delivery_2130",
+  "delivery_2131",
+  "delivery_2132",
+  "outcome-report_4472",
+  "outcome-report_4474",
+  "outcome-report_4476",
+  "scope_1201",
+  "scope_1202",
+  "scope_1203",
+  "secondary-report_2176",
+  "secondary-report_2177",
+  "secondary-report_2178"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

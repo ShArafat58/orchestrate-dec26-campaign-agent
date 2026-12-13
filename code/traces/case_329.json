@@ -1,0 +1,251 @@
+{
+ "case_id": "case_329",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_329",
+   "as_of": "2026-05-21",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_16\", \"brief\": \"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaign ID** `campaign_16`\\n\\n## What the campaign is about\\n\\nBring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified in-store purchase.\\n- **Qualifying outcome** One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\\n\\n## Budget\\n\\n- **Total budget** USD 450.\\n- **Testing allowance** Up to USD 220 of the total.\\n- **Dec"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_493\", \"region\": \"Parbhani\", \"audience\": \"People searching for directions to a participating parlour\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-IN\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 150.0, \"ad_id\": \"ad_72\", \"deliveries\": [\"delivery_1066\"], \"spend_usd\": 335.76, \"qualifying_outcomes\": 120, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 2.8, \"secondary\": \"26/325\", \"secondary_rate_pct\": 8.0, \"secondary_settles_on\": null, \"funnel\": {\"parlour_directions_tap\": 325}, \"outcome_reports\": [\"outcome-report_220"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to investigate the discrepancy between parlour direction taps and verified outcomes for the eligible scopes to determine where the $150 budget should be allocated.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_72",
+      "question": "Does the creative accurately reflect the parlour location and directions for Parbhani?",
+      "delivery_id": "delivery_1066"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_71",
+      "question": "Does the creative accurately reflect the parlour location and directions for Nashik?",
+      "delivery_id": "delivery_1067"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72",
+    "question": "Does the creative accurately reflect the parlour location and directions for Parbhani?",
+    "delivery_id": "delivery_1066"
+   },
+   "result_summary": "{\"ad_id\": \"ad_72\", \"question\": \"Does the creative accurately reflect the parlour location and directions for Parbhani?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_1066\", \"media\": [\"parbhani-parlour-1705825387657865.jpg\"], \"copy\": \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71",
+    "question": "Does the creative accurately reflect the parlour location and directions for Nashik?",
+    "delivery_id": "delivery_1067"
+   },
+   "result_summary": "{\"ad_id\": \"ad_71\", \"question\": \"Does the creative accurately reflect the parlour location and directions for Nashik?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_1067\", \"media\": [\"nashik-scooping-parlour-1931441694681199.jpg\"], \"copy\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_493"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_493",
+     "ad_id": "ad_72",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_494",
+     "ad_id": "ad_71",
+     "fundable": true,
+     "reasons": [],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_495",
+     "ad_id": "ad_72",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "delivery_1066",
+  "delivery_1067",
+  "delivery_1068",
+  "outcome-report_2209",
+  "outcome-report_2211",
+  "outcome-report_2214",
+  "scope_493",
+  "scope_494",
+  "scope_495",
+  "secondary-report_1135",
+  "secondary-report_1136",
+  "secondary-report_1137"
+ ],
+ "creative_checks": {
+  "ad_72": {
+   "ad_id": "ad_72",
+   "question": "Does the creative accurately reflect the parlour location and directions for Parbhani?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_1066",
+   "media": [
+    "parbhani-parlour-1705825387657865.jpg"
+   ],
+   "copy": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+   "cta": "Learn more"
+  },
+  "ad_71": {
+   "ad_id": "ad_71",
+   "question": "Does the creative accurately reflect the parlour location and directions for Nashik?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_1067",
+   "media": [
+    "nashik-scooping-parlour-1931441694681199.jpg"
+   ],
+   "copy": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+   "cta": "Learn more"
+  }
+ },
+ "contract_check": []
+}

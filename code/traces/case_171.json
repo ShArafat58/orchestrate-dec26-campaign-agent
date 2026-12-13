@@ -1,0 +1,266 @@
+{
+ "case_id": "case_171",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": "weekend retailer availability multipack video",
+  "allowed_ads": [
+   "ad_67",
+   "ad_68"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_171",
+   "as_of": "2026-12-18",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_15\", \"brief\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified multipack order.\\n- **Qualifying outcome** Count a paid, fulfilled order for the featured pack once.\\n\\n## Budget\\n\\n- **Total budget** USD 720.\\n- **Testing allowance** Up to USD 360 of the total.\\n- **Decision deadlin"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1151\", \"region\": \"Greater London\", \"audience\": \"Adults planning drinks for a holiday gathering\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 145.0, \"ad_id\": \"ad_67\", \"deliveries\": [\"delivery_2058\"], \"spend_usd\": 546.98, \"qualifying_outcomes\": 119, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.6, \"secondary\": \"21/420\", \"secondary_rate_pct\": 5.0, \"secondary_settles_on\": null, \"funnel\": {\"retailer_order_started\": 420}, \"outcome_reports\": [\"outcome-report_4325\"], \"sec"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "We need to inspect the creative for the candidate ads ad_67 and ad_68 to see if they satisfy the requirement of using weekend retailer availability multipack video, specifically checking if retailer availability appears before the festive montage.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_67",
+      "question": "Does the shipped creative use weekend retailer availability multipack video and does retailer availability appear before the festive montage?",
+      "delivery_id": "delivery_2058"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_68",
+      "question": "Does the shipped creative use weekend retailer availability multipack video and does retailer availability appear before the festive montage?",
+      "delivery_id": "delivery_2059"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67",
+    "question": "Does the shipped creative use weekend retailer availability multipack video and does retailer availability appear before the festive montage?",
+    "delivery_id": "delivery_2058"
+   },
+   "result_summary": "{\"ad_id\": \"ad_67\", \"question\": \"Does the shipped creative use weekend retailer availability multipack video and does retailer availability appear before the festive montage?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2058\", \"media\": [\"festive-plans-1-1141689365129194.mp4\"], \"copy\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68",
+    "question": "Does the shipped creative use weekend retailer availability multipack video and does retailer availability appear before the festive montage?",
+    "delivery_id": "delivery_2059"
+   },
+   "result_summary": "{\"ad_id\": \"ad_68\", \"question\": \"Does the shipped creative use weekend retailer availability multipack video and does retailer availability appear before the festive montage?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2059\", \"media\": [\"festive-plans-2-4732549503647523.mp4\"], \"copy\": \"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_67",
+    "ad_68"
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": "weekend retailer availability multipack video",
+    "allowed_ads": [
+     "ad_67",
+     "ad_68"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1151"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1151",
+     "ad_id": "ad_67",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1151",
+     "ad_id": "ad_68",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1152",
+     "ad_id": "ad_70",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "delivery_2058",
+  "delivery_2059",
+  "delivery_2060",
+  "outcome-report_4325",
+  "outcome-report_4327",
+  "outcome-report_4329",
+  "scope_1151",
+  "scope_1152",
+  "secondary-report_2113",
+  "secondary-report_2114",
+  "secondary-report_2115"
+ ],
+ "creative_checks": {
+  "ad_67": {
+   "ad_id": "ad_67",
+   "question": "Does the shipped creative use weekend retailer availability multipack video and does retailer availability appear before the festive montage?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2058",
+   "media": [
+    "festive-plans-1-1141689365129194.mp4"
+   ],
+   "copy": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+   "cta": "Learn more"
+  },
+  "ad_68": {
+   "ad_id": "ad_68",
+   "question": "Does the shipped creative use weekend retailer availability multipack video and does retailer availability appear before the festive montage?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2059",
+   "media": [
+    "festive-plans-2-4732549503647523.mp4"
+   ],
+   "copy": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
+   "cta": "Learn more"
+  }
+ },
+ "contract_check": []
+}

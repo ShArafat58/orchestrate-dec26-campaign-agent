@@ -1,0 +1,291 @@
+{
+ "case_id": "case_528",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_528",
+   "as_of": "2026-10-17",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_21\", \"brief\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campaign is about\\n\\nTurn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first app order.\\n- **Qualifying outcome** One paid, fulfilled first order after an attributed new installation.\\n\\n## Budget\\n\\n- **Total budget** USD 740.\\n- **Testing allo"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_211\", \"region\": \"Colorado\", \"audience\": \"Mobile shoppers checking early access in the PUMA app\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_97\", \"deliveries\": [\"delivery_651\"], \"spend_usd\": 486.92, \"qualifying_outcomes\": 84, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.8, \"secondary\": \"63/665\", \"secondary_rate_pct\": 9.47, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_app_install\": 948}, \"outcome_reports\": [\"outcome-report_1358\"], "
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to review the A/B test results for ab-test_528 to understand the proposed creative edit and its performance.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_528"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_528"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_528\", \"design\": {\"changed_element\": \"This is the PUMA control in Colorado. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” The button reads “Install Now”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The PUMA control ran on Instagram feed in Colorado on 2026-09-04.\", \"reported_on\": \"2026-09-13\""
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I have the A/B test results showing that Arm B (the creative edit) has a significantly lower cost per outcome ($3.31 vs $5.80) and meets the secondary metric limit (8.85% vs 9.47% limit of 10%). I will now check for any active limits on the Colorado scope.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_211"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_211"
+   },
+   "result_summary": "{\"scope_id\": \"scope_211\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "I need to confirm the campaign's success criteria and secondary metric details using get_brief.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_21\", \"brief\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campaign is about\\n\\nTurn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first app order.\\n- **Qualifying outcome** One paid, fulfilled first order after an attributed new installation.\\n\\n## Budget\\n\\n- **Total budget** USD 740.\\n- **Testing allo"
+  },
+  {
+   "step": 10,
+   "kind": "model_turn",
+   "thought": "The A/B test results show that Arm B (ad_174) outperformed Arm A (ad_97) in both cost per outcome and the secondary uninstall rate. The request asks to apply the proposed creative edit (Arm B) in Colorado (scope_211) with a budget of $130. I need to verify the creative requirement using inspect_crea",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_174",
+      "question": "Does the ad copy start with an additional opening line 'Check the PUMA app for products you can order during the drop.' before the text 'Looking for early-access drops?'",
+      "delivery_id": "delivery_652"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 11,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_174",
+    "question": "Does the ad copy start with an additional opening line 'Check the PUMA app for products you can order during the drop.' before the text 'Looking for early-access drops?'",
+    "delivery_id": "delivery_652"
+   },
+   "result_summary": "{\"ad_id\": \"ad_174\", \"question\": \"Does the ad copy start with an additional opening line 'Check the PUMA app for products you can order during the drop.' before the text 'Looking for early-access drops?'\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_652\", \"media\": [\"app-early-access-1829335934289583.jpg\"], \"copy\": \"Check the PUMA app for products you can order during the drop.\\nLooking for early-access drops? Check what’s available in the PUMA app before pl"
+  },
+  {
+   "step": 12,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 14,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_528"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_528\", \"design\": {\"changed_element\": \"This is the PUMA control in Colorado. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” The button reads “Install Now”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The PUMA control ran on Instagram feed in Colorado on 2026-09-04.\", \"reported_on\": \"2026-09-13\""
+  },
+  {
+   "step": 15,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 16,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_174",
+     "scope": {
+      "scope_id": "scope_211"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_211",
+     "ad_id": "ad_97",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_211",
+     "ad_id": "ad_174",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_212",
+     "ad_id": "ad_98",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 18,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_528",
+  "ad_174",
+  "campaign_21",
+  "delivery_651",
+  "delivery_652",
+  "delivery_653",
+  "outcome-report_1358",
+  "outcome-report_1360",
+  "outcome-report_1362",
+  "scope_211",
+  "scope_212",
+  "secondary-report_745",
+  "secondary-report_746",
+  "secondary-report_747"
+ ],
+ "creative_checks": {
+  "ad_174": {
+   "ad_id": "ad_174",
+   "question": "Does the ad copy start with an additional opening line 'Check the PUMA app for products you can order during the drop.' before the text 'Looking for early-access drops?'",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_652",
+   "media": [
+    "app-early-access-1829335934289583.jpg"
+   ],
+   "copy": "Check the PUMA app for products you can order during the drop.\nLooking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+   "cta": "Install Now"
+  }
+ },
+ "contract_check": []
+}

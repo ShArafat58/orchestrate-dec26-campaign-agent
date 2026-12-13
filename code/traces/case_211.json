@@ -1,0 +1,264 @@
+{
+ "case_id": "case_211",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": 26.0,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [
+   "single_block model=True text=False"
+  ],
+  "llm_notes": [
+   "Only scope_770 is eligible for spend.",
+   "Ad_51 in scope_770 has the lowest cost per outcome (4.31) and meets the secondary metric requirement (4.55% <= 8%)."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_211",
+   "as_of": "2026-12-19",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_11\", \"brief\": \"# Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\\n\\n- **Campaign ID** `campaign_11`\\n\\n## What the campaign is about\\n\\nSell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from fulfilled playset orders after returns and ad spend.\\n- **Qualifying outcome** One paid, fulfilled Barnes & Noble order containing"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_769\", \"region\": \"Northeast\", \"audience\": \"Gift buyers who saved a Calico Critters playset\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 0.0, \"ad_id\": \"ad_50\", \"deliveries\": [\"delivery_1490\"], \"spend_usd\": 1570.38, \"qualifying_outcomes\": 308, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.1, \"secondary\": \"26/728\", \"secondary_rate_pct\": 3.57, \"secondary_settles_on\": null, \"funnel\": {\"playset_order_placed\": 728}, \"outcome_reports\": [\"outcome-report_3135\"], \"secondary_re"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have identified the eligible scope (scope_770) and the most efficient ad (ad_51) based on the cost per outcome and secondary metric constraints.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": true,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_51"
+    ],
+    "value_per_outcome": {
+     "ad_51": 26.0
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_769",
+     "scope_771"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Only scope_770 is eligible for spend.",
+     "Ad_51 in scope_770 has the lowest cost per outcome (4.31) and meets the secondary metric requirement (4.55% <= 8%)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": 26.0,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [
+     "single_block model=True text=False"
+    ],
+    "llm_notes": [
+     "Only scope_770 is eligible for spend.",
+     "Ad_51 in scope_770 has the lowest cost per outcome (4.31) and meets the secondary metric requirement (4.55% <= 8%)."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_770"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_769",
+     "ad_id": "ad_50",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_769",
+     "ad_id": "ad_51",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_770",
+     "ad_id": "ad_50",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_770",
+     "ad_id": "ad_51",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_771",
+     "ad_id": "ad_50",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_771",
+     "ad_id": "ad_51",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_51"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 9,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_51"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 16
+  }
+ ],
+ "viewed_sources": [
+  "campaign_11",
+  "delivery_1490",
+  "delivery_1491",
+  "delivery_1492",
+  "delivery_1493",
+  "delivery_1494",
+  "delivery_1495",
+  "outcome-report_3135",
+  "outcome-report_3137",
+  "outcome-report_3139",
+  "outcome-report_3141",
+  "outcome-report_3143",
+  "outcome-report_3145",
+  "scope_769",
+  "scope_770",
+  "scope_771",
+  "secondary-report_1559",
+  "secondary-report_1560",
+  "secondary-report_1561",
+  "secondary-report_1562",
+  "secondary-report_1563",
+  "secondary-report_1564"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

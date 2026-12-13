@@ -1,0 +1,291 @@
+{
+ "case_id": "case_628",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_628",
+   "as_of": "2026-07-01",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_18\", \"brief\": \"# Amazon · Win the first Amazon Grocery basket\\n\\n- **Campaign ID** `campaign_18`\\n\\n## What the campaign is about\\n\\nGet shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first grocery order.\\n- **Qualifying outcome** One paid, fulfilled first grocery order per eligible customer.\\n\\n## Budget\\n\\n- **Total budget** USD 640.\\n- **Testing allowance** Up to USD 320 of the total.\\n- **Decision deadline*"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1449\", \"region\": \"Atlanta\", \"audience\": \"New Amazon Grocery customers checking ZIP-code delivery\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_81\", \"deliveries\": [\"delivery_2462\"], \"spend_usd\": 898.9, \"qualifying_outcomes\": 230, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.91, \"secondary\": \"35/525\", \"secondary_rate_pct\": 6.67, \"secondary_settles_on\": null, \"funnel\": {\"first_grocery_cart_started\": 525}, \"outcome_reports\": [\"outcome-report_5160"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify the creative content of the ads to see if they contain a 'ZIP availability check' and a 'basket example' to determine if the proposed creative comparison is applicable and if it should affect the current spend.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_81",
+      "delivery_id": "delivery_2462",
+      "question": "Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_82",
+      "delivery_id": "delivery_2463",
+      "question": "Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_84",
+      "delivery_id": "delivery_2464",
+      "question": "Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81",
+    "delivery_id": "delivery_2462",
+    "question": "Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_81\", \"question\": \"Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2462\", \"media\": [\"grocery-feeding-a-household-1075967455322605.mp4\"], \"copy\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82",
+    "delivery_id": "delivery_2463",
+    "question": "Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_82\", \"question\": \"Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2463\", \"media\": [\"grocery-fiber-staples-1651592216504856.mp4\"], \"copy\": \"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_84",
+    "delivery_id": "delivery_2464",
+    "question": "Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_84\", \"question\": \"Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2464\", \"media\": [\"grocery-fiber-staples-1651592216504856.mp4\"], \"copy\": \"Fibermaxxing leading to walletmaxxing? Spend less on your latest health trends on Amazon Grocery. 🥬🍎🥕 Spend Less. Amazon Grocery. Shop 1000+ items under $5\", \"cta\": \"Shop No"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1449"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_1450"
+     },
+     "allocation_usd": 90
+    }
+   ],
+   "unallocated": 10,
+   "verdicts": [
+    {
+     "scope_id": "scope_1449",
+     "ad_id": "ad_81",
+     "fundable": true,
+     "reasons": [],
+     "cap": 60.0
+    },
+    {
+     "scope_id": "scope_1449",
+     "ad_id": "ad_84",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 14.95% fails <= 10%"
+     ],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1450",
+     "ad_id": "ad_82",
+     "fundable": true,
+     "reasons": [],
+     "cap": 90.0
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "ad_81",
+  "ad_82",
+  "ad_84",
+  "campaign_18",
+  "delivery_2462",
+  "delivery_2463",
+  "delivery_2464",
+  "outcome-report_5160",
+  "outcome-report_5162",
+  "outcome-report_5164",
+  "scope_1449",
+  "scope_1450",
+  "secondary-report_2473",
+  "secondary-report_2474",
+  "secondary-report_2475"
+ ],
+ "creative_checks": {
+  "ad_81": {
+   "ad_id": "ad_81",
+   "question": "Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2462",
+   "media": [
+    "grocery-feeding-a-household-1075967455322605.mp4"
+   ],
+   "copy": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+   "cta": "Shop Now"
+  },
+  "ad_82": {
+   "ad_id": "ad_82",
+   "question": "Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2463",
+   "media": [
+    "grocery-fiber-staples-1651592216504856.mp4"
+   ],
+   "copy": "Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.",
+   "cta": "Shop Now"
+  },
+  "ad_84": {
+   "ad_id": "ad_84",
+   "question": "Does the ad contain both a ZIP availability check and a basket example, and if so, does the ZIP check appear before the basket example?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2464",
+   "media": [
+    "grocery-fiber-staples-1651592216504856.mp4"
+   ],
+   "copy": "Fibermaxxing leading to walletmaxxing? Spend less on your latest health trends on Amazon Grocery. 🥬🍎🥕 Spend Less. Amazon Grocery. Shop 1000+ items under $5",
+   "cta": "Shop Now"
+  }
+ },
+ "contract_check": []
+}

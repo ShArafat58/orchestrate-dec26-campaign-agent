@@ -1,0 +1,252 @@
+{
+ "case_id": "case_290",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_290",
+   "as_of": "2026-05-06",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_27\", \"brief\": \"# Hershey’s · Sell the new HERSHEY’S Creme Bars\\n\\n- **Campaign ID** `campaign_27`\\n\\n## What the campaign is about\\n\\nSell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained order containing a Creme Bar.\\n- **Qualifying outcome** Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\\n\\n## Budget\\n\\n- **Total budget** USD 620.\\n- **Testing "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_824\", \"region\": \"Northeast\", \"audience\": \"Shoppers browsing both featured Creme Bar flavors\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_127\", \"deliveries\": [\"delivery_1582\"], \"spend_usd\": 1167.48, \"qualifying_outcomes\": 216, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.41, \"secondary\": \"27/423\", \"secondary_rate_pct\": 6.38, \"secondary_settles_on\": null, \"funnel\": {\"featured_bar_order_placed\": 423}, \"outcome_reports\": [\"outcome-report_3329\"]"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to inspect the creative for both ads to ensure they feature the Creme Bar as required by the campaign brief, and then check the remaining capacity for the Midwest scope.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_127",
+      "question": "Does the creative feature a Creme Bar?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_128",
+      "question": "Does the creative feature a Creme Bar?"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_825"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127",
+    "question": "Does the creative feature a Creme Bar?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_127\", \"question\": \"Does the creative feature a Creme Bar?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"creme-bars-15s-1419606686685883.mp4\"], \"copy\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128",
+    "question": "Does the creative feature a Creme Bar?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_128\", \"question\": \"Does the creative feature a Creme Bar?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"creme-bars-6s-1071196952278470.mp4\"], \"copy\": \"Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_825"
+   },
+   "result_summary": "{\"scope_id\": \"scope_825\", \"in_force_by_ad\": {\"ad_128\": \"ad-limit_255\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_255\", \"ad_id\": \"ad_128\", \"max_spend_usd\": 80.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-05\", \"reason\": \"Approved local backup capacity.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_825"
+     },
+     "allocation_usd": 80
+    }
+   ],
+   "unallocated": 80,
+   "verdicts": [
+    {
+     "scope_id": "scope_824",
+     "ad_id": "ad_127",
+     "fundable": false,
+     "reasons": [
+      "ad-limit_253 leaves no spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_825",
+     "ad_id": "ad_128",
+     "fundable": true,
+     "reasons": [],
+     "cap": 80.0
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_255",
+  "ad_127",
+  "ad_128",
+  "campaign_27",
+  "delivery_1582",
+  "delivery_1583",
+  "outcome-report_3329",
+  "outcome-report_3331",
+  "scope_824",
+  "scope_825",
+  "secondary-report_1651",
+  "secondary-report_1652"
+ ],
+ "creative_checks": {
+  "ad_127": {
+   "ad_id": "ad_127",
+   "question": "Does the creative feature a Creme Bar?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "creme-bars-15s-1419606686685883.mp4"
+   ],
+   "copy": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+   "cta": "Shop Now"
+  },
+  "ad_128": {
+   "ad_id": "ad_128",
+   "question": "Does the creative feature a Creme Bar?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "creme-bars-6s-1071196952278470.mp4"
+   ],
+   "copy": "Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.",
+   "cta": "Shop Now"
+  }
+ },
+ "contract_check": []
+}

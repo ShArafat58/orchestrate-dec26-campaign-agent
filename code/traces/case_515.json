@@ -1,0 +1,306 @@
+{
+ "case_id": "case_515",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_72",
+     "ad_71"
+    ],
+    "cap_usd": 150.0,
+    "effective_on": "2026-05-18",
+    "source": "question"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_515",
+   "as_of": "2026-05-19",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_16\", \"brief\": \"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaign ID** `campaign_16`\\n\\n## What the campaign is about\\n\\nBring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified in-store purchase.\\n- **Qualifying outcome** One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\\n\\n## Budget\\n\\n- **Total budget** USD 450.\\n- **Testing allowance** Up to USD 220 of the total.\\n- **Dec"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1437\", \"region\": \"Parbhani\", \"audience\": \"People searching for directions to a participating parlour\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_72\", \"deliveries\": [\"delivery_2445\"], \"spend_usd\": 531.88, \"qualifying_outcomes\": 104, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.11, \"secondary\": \"24/300\", \"secondary_rate_pct\": 8.0, \"secondary_settles_on\": null, \"funnel\": {\"parlour_directions_tap\": 300}, \"outcome_reports\": [\"outcome-report_5126\"],"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify the current limits and any associated notes for the eligible scopes to ensure the shared cap and individual caps are correctly identified.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1437"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1438"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1437"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1437\", \"in_force_by_ad\": {\"ad_72\": \"ad-limit_598\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_597\", \"ad_id\": \"ad_72\", \"max_spend_usd\": 97.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-12\", \"reason\": \"Earlier provisional allocation limit.\"}, {\"limit_id\": \"ad-limit_598\", \"ad_id\": \"ad_72\", \"max_spend_usd\": 85.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-18\", \"reason\": \"Current signed spend clearance for this placement.\"}], \"not_yet_effective\": [{\"limit_id\": \"ad-limit_600\", \"ad_id\": \"ad_72\", \"max_spend_usd\": 150.0, \"effective_on\": \"2026-05-22\", \"reason\": \"N"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1438"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1438\", \"in_force_by_ad\": {\"ad_71\": \"ad-limit_599\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_599\", \"ad_id\": \"ad_71\", \"max_spend_usd\": 65.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-18\", \"reason\": \"Current signed spend clearance for this placement.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I need to verify if ad_71 and ad_72 address the creative question about showing the parlour name first to determine if they can be used for the recommended comparison.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_71",
+      "delivery_id": "delivery_2446",
+      "question": "Does the creative show the correct parlour name first?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_72",
+      "delivery_id": "delivery_2445",
+      "question": "Does the creative show the correct parlour name first?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71",
+    "delivery_id": "delivery_2446",
+    "question": "Does the creative show the correct parlour name first?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_71\", \"question\": \"Does the creative show the correct parlour name first?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2446\", \"media\": [\"nashik-scooping-parlour-1931441694681199.jpg\"], \"copy\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72",
+    "delivery_id": "delivery_2445",
+    "question": "Does the creative show the correct parlour name first?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_72\", \"question\": \"Does the creative show the correct parlour name first?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2445\", \"media\": [\"parbhani-parlour-1705825387657865.jpg\"], \"copy\": \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 10,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_72",
+       "ad_71"
+      ],
+      "cap_usd": 150.0,
+      "effective_on": "2026-05-18",
+      "source": "question"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_1437"
+     },
+     "allocation_usd": 85
+    },
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1438"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1437",
+     "ad_id": "ad_72",
+     "fundable": true,
+     "reasons": [],
+     "cap": 85.0
+    },
+    {
+     "scope_id": "scope_1438",
+     "ad_id": "ad_71",
+     "fundable": true,
+     "reasons": [],
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_597",
+  "ad-limit_598",
+  "ad-limit_599",
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "delivery_2445",
+  "delivery_2446",
+  "outcome-report_5126",
+  "outcome-report_5128",
+  "scope_1437",
+  "scope_1438",
+  "secondary-report_2456",
+  "secondary-report_2457"
+ ],
+ "creative_checks": {
+  "ad_71": {
+   "ad_id": "ad_71",
+   "question": "Does the creative show the correct parlour name first?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2446",
+   "media": [
+    "nashik-scooping-parlour-1931441694681199.jpg"
+   ],
+   "copy": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+   "cta": "Learn more"
+  },
+  "ad_72": {
+   "ad_id": "ad_72",
+   "question": "Does the creative show the correct parlour name first?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2445",
+   "media": [
+    "parbhani-parlour-1705825387657865.jpg"
+   ],
+   "copy": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+   "cta": "Learn more"
+  }
+ },
+ "contract_check": []
+}

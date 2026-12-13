@@ -1,0 +1,246 @@
+{
+ "case_id": "case_169",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "scope_733 is the only eligible scope within budget ($120 cap)",
+   "ad_47 is the most efficient ad in scope_733 with cost_per_outcome of 3.68 and secondary rate 6.29% <= 8% limit"
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_169",
+   "as_of": "2026-08-22",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_10\", \"brief\": \"# NVIDIA · Get infrastructure teams to download the AI factory guide\\n\\n- **Campaign ID** `campaign_10`\\n\\n## What the campaign is about\\n\\nGet infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per unique confirmed AI factory guide download.\\n- **Qualifying outcome** Count the first confirmed delivery of the assigned guide after an eligible attributed click.\\n\\n## Budget\\n\\n- *"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_732\", \"region\": \"Northeast\", \"audience\": \"Infrastructure teams pricing their first DGX deployment\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": 0.0, \"ad_id\": \"ad_46\", \"deliveries\": [\"delivery_1428\"], \"spend_usd\": 231.81, \"qualifying_outcomes\": 51, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.55, \"secondary\": \"9/189\", \"secondary_rate_pct\": 4.76, \"secondary_settles_on\": null, \"funnel\": {\"guide_form_submitted\": 189}, \"outcome_reports\": [\"outcome-report_3007\"], \"seco"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "We have all necessary overview data, performance metrics, and no complex creative inspections or tests needed as the scope is straightforward and visible.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_46",
+     "ad_47"
+    ],
+    "value_per_outcome": {
+     "ad_46": 9.66,
+     "ad_47": 3.68
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_732",
+     "scope_734"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "scope_733 is the only eligible scope within budget ($120 cap)",
+     "ad_47 is the most efficient ad in scope_733 with cost_per_outcome of 3.68 and secondary rate 6.29% <= 8% limit"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "scope_733 is the only eligible scope within budget ($120 cap)",
+     "ad_47 is the most efficient ad in scope_733 with cost_per_outcome of 3.68 and secondary rate 6.29% <= 8% limit"
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_733"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_732",
+     "ad_id": "ad_46",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_732",
+     "ad_id": "ad_47",
+     "fundable": false,
+     "reasons": [
+      "scope has no remaining spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_733",
+     "ad_id": "ad_46",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_733",
+     "ad_id": "ad_47",
+     "fundable": true,
+     "reasons": [],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_734",
+     "ad_id": "ad_46",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_734",
+     "ad_id": "ad_47",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 16
+  }
+ ],
+ "viewed_sources": [
+  "campaign_10",
+  "delivery_1428",
+  "delivery_1429",
+  "delivery_1430",
+  "delivery_1431",
+  "delivery_1432",
+  "delivery_1433",
+  "outcome-report_3007",
+  "outcome-report_3009",
+  "outcome-report_3011",
+  "outcome-report_3013",
+  "outcome-report_3015",
+  "outcome-report_3017",
+  "scope_732",
+  "scope_733",
+  "scope_734",
+  "secondary-report_1497",
+  "secondary-report_1498",
+  "secondary-report_1499",
+  "secondary-report_1500",
+  "secondary-report_1501",
+  "secondary-report_1502"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

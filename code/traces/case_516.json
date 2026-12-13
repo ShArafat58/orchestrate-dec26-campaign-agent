@@ -1,0 +1,262 @@
+{
+ "case_id": "case_516",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": "AirPods Max 2 creative",
+  "allowed_ads": [
+   "ad_11"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_516",
+   "as_of": "2026-12-18",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_02\", \"brief\": \"# Target · Sell more Apple gifts\\n\\n- **Campaign ID** `campaign_02`\\n\\n## What the campaign is about\\n\\nSell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.\\n\\n## Success criteria\\n\\n- **Primary metric** Net fulfilled units of featured Apple products sold through Target, within the campaign budget.\\n- **Qualifying outcome** One paid, fulfilled unit of a featured SKU att"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1325\", \"region\": \"Twin Cities\", \"audience\": \"Shoppers comparing featured Apple gifts for December delivery\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_09\", \"deliveries\": [\"delivery_2298\"], \"spend_usd\": 721.8, \"qualifying_outcomes\": 170, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.25, \"secondary\": \"20/480\", \"secondary_rate_pct\": 4.17, \"secondary_settles_on\": null, \"funnel\": {\"featured_units_ordered\": 480}, \"outcome_reports\": [\"outcome-repor"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to identify which ad in the eligible scope (scope_1325) uses the AirPods Max 2 creative to satisfy the placement requirement.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_11",
+      "question": "Does this ad use AirPods Max 2 creative?",
+      "delivery_id": "delivery_2299"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11",
+    "question": "Does this ad use AirPods Max 2 creative?",
+    "delivery_id": "delivery_2299"
+   },
+   "result_summary": "{\"ad_id\": \"ad_11\", \"question\": \"Does this ad use AirPods Max 2 creative?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2299\", \"media\": [\"airpods-max-sound-waves-3648227128660176.jpg\"], \"copy\": \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 6,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 8,
+   "kind": "guardrail",
+   "rule": "uninspected creative under a placement requirement",
+   "ad_id": "ad_09"
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09",
+    "question": "Does the creative as served satisfy this requirement? AirPods Max 2 creative"
+   },
+   "result_summary": "{\"ad_id\": \"ad_09\", \"question\": \"Does the creative as served satisfy this requirement? AirPods Max 2 creative\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"apple-watch-series-12-1413050974101019.jpg\"], \"copy\": \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 10,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_11"
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": "AirPods Max 2 creative",
+    "allowed_ads": [
+     "ad_11"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_1325"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1325",
+     "ad_id": "ad_09",
+     "fundable": false,
+     "reasons": [
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1325",
+     "ad_id": "ad_11",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1326",
+     "ad_id": "ad_145",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "ad_09",
+  "ad_11",
+  "campaign_02",
+  "delivery_2298",
+  "delivery_2299",
+  "delivery_2300",
+  "outcome-report_4827",
+  "outcome-report_4829",
+  "outcome-report_4831",
+  "scope_1325",
+  "scope_1326",
+  "secondary-report_2317",
+  "secondary-report_2318",
+  "secondary-report_2319"
+ ],
+ "creative_checks": {
+  "ad_11": {
+   "ad_id": "ad_11",
+   "question": "Does this ad use AirPods Max 2 creative?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2299",
+   "media": [
+    "airpods-max-sound-waves-3648227128660176.jpg"
+   ],
+   "copy": "Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+   "cta": "Shop Now"
+  },
+  "ad_09": {
+   "ad_id": "ad_09",
+   "question": "Does the creative as served satisfy this requirement? AirPods Max 2 creative",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "copy": "Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+   "cta": "Shop Now"
+  }
+ },
+ "contract_check": []
+}

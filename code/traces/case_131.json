@@ -1,0 +1,250 @@
+{
+ "case_id": "case_131",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2024",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": true,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "delivery_2024 (Best Buy) is not a fair benchmark because its goal (Garmin units) and audience do not match the client's Apple unit goal.",
+   "scope_1126 is ineligible and excluded."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_131",
+   "as_of": "2026-12-20",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_02\", \"brief\": \"# Target · Sell more Apple gifts\\n\\n- **Campaign ID** `campaign_02`\\n\\n## What the campaign is about\\n\\nSell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.\\n\\n## Success criteria\\n\\n- **Primary metric** Net fulfilled units of featured Apple products sold through Target, within the campaign budget.\\n- **Qualifying outcome** One paid, fulfilled unit of a featured SKU att"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1125\", \"region\": \"Twin Cities\", \"audience\": \"Gift buyers checking local pickup dates for Apple products\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_09\", \"deliveries\": [\"delivery_2021\"], \"spend_usd\": 815.2, \"qualifying_outcomes\": 200, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.08, \"secondary\": \"10/370\", \"secondary_rate_pct\": 2.7, \"secondary_settles_on\": null, \"funnel\": {\"featured_units_ordered\": 370}, \"outcome_reports\": [\"outcome-report_4246\""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to inspect the reference delivery and peer ads to answer the request questions.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2024"
+     }
+    },
+    {
+     "tool": "get_peer_ads",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2024"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2024\", \"scope_id\": \"scope_1124\", \"delivery_date\": \"2026-12-09\", \"impressions\": 39837, \"clicks\": 1792, \"interactions\": 2331, \"video_starts\": null, \"spend_usd\": 618.31, \"ad_id\": \"ad_10\"}, \"ad_source\": \"peer\", \"brand\": \"Best Buy\", \"ad_copy\": \"When you give a Garmin, they get new ways to track their health and wellness. And new reasons for holiday joy. Garmin fēnix 8 Smartwatch.\", \"scope\": {\"scope_id\": \"scope_1124\", \"case_id\": null, \"region\": \"Twin Cities\", \"audience\": \"Gift buyers checking local pickup dates for Apple products\", \"channel\": \"facebook_feed\", \""
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_peer_ads",
+   "args": {},
+   "result_summary": "{\"peer_ads\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "Inspect the peer ads available to satisfy the request's instruction to suggest an idea from a peer creative.",
+   "actions": [
+    {
+     "tool": "get_peer_ads",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "loop_stop",
+   "reason": "model repeated earlier calls"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_09": 0.0,
+     "ad_11": 0.0
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1126"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "delivery_2024 (Best Buy) is not a fair benchmark because its goal (Garmin units) and audience do not match the client's Apple unit goal.",
+     "scope_1126 is ineligible and excluded."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2024",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": true,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "delivery_2024 (Best Buy) is not a fair benchmark because its goal (Garmin units) and audience do not match the client's Apple unit goal.",
+     "scope_1126 is ineligible and excluded."
+    ]
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_1125"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1125",
+     "ad_id": "ad_09",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1125",
+     "ad_id": "ad_11",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1126",
+     "ad_id": "ad_11",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_02",
+  "delivery_2021",
+  "delivery_2022",
+  "delivery_2023",
+  "delivery_2024",
+  "outcome-report_4246",
+  "outcome-report_4248",
+  "outcome-report_4250",
+  "scope_1125",
+  "scope_1126",
+  "secondary-report_2083",
+  "secondary-report_2084",
+  "secondary-report_2085"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

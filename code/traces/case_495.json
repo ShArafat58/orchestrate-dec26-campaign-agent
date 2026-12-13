@@ -1,0 +1,265 @@
+{
+ "case_id": "case_495",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_131",
+     "ad_132"
+    ],
+    "cap_usd": 120.0,
+    "effective_on": "2026-08-24",
+    "source": "question"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_495",
+   "as_of": "2026-08-25",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_28\", \"brief\": \"# LinkedIn · Get B2B marketers to launch their first LinkedIn ad\\n\\n- **Campaign ID** `campaign_28`\\n\\n## What the campaign is about\\n\\nGet B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first campaign published.\\n- **Qualifying outcome** One first campaign per eligible organization reaches published status in the sandbox.\\n\\n## Budget\\n\\n- **Total budget** USD 510.\\n- **Testing allowance"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1433\", \"region\": \"Texas\", \"audience\": \"New advertiser teams who opened the setup checklist\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Linux\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 105.0, \"ad_id\": \"ad_131\", \"deliveries\": [\"delivery_2441\"], \"spend_usd\": 546.0, \"qualifying_outcomes\": 84, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.5, \"secondary\": \"20/240\", \"secondary_rate_pct\": 8.33, \"secondary_settles_on\": null, \"funnel\": {\"sandbox_campaign_draft_created\": 240}, \"outcome_reports\": [\"outcome-report_5118\"],"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify if the ads satisfy the creative requirement regarding the draft-to-publish step and high-level benefit to determine which ads are eligible and how to structure the test.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_131",
+      "question": "does the draft-to-publish step appear before the high-level benefit?",
+      "delivery_id": "delivery_2441"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_132",
+      "question": "does the draft-to-publish step appear before the high-level benefit?",
+      "delivery_id": "delivery_2442"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131",
+    "question": "does the draft-to-publish step appear before the high-level benefit?",
+    "delivery_id": "delivery_2441"
+   },
+   "result_summary": "{\"ad_id\": \"ad_131\", \"question\": \"does the draft-to-publish step appear before the high-level benefit?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2441\", \"media\": [\"designed-to-work-1117316390974202.jpg\"], \"copy\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132",
+    "question": "does the draft-to-publish step appear before the high-level benefit?",
+    "delivery_id": "delivery_2442"
+   },
+   "result_summary": "{\"ad_id\": \"ad_132\", \"question\": \"does the draft-to-publish step appear before the high-level benefit?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2442\", \"media\": [\"views-without-conversions-1132163459198338.jpg\"], \"copy\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\", \"cta\": \"Try the campaign exercise\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_131",
+       "ad_132"
+      ],
+      "cap_usd": 120.0,
+      "effective_on": "2026-08-24",
+      "source": "question"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1433"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_1434"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1433",
+     "ad_id": "ad_131",
+     "fundable": true,
+     "reasons": [],
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_1434",
+     "ad_id": "ad_132",
+     "fundable": true,
+     "reasons": [],
+     "cap": 50.0
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad_131",
+  "ad_132",
+  "campaign_28",
+  "delivery_2441",
+  "delivery_2442",
+  "outcome-report_5118",
+  "outcome-report_5120",
+  "scope_1433",
+  "scope_1434",
+  "secondary-report_2452",
+  "secondary-report_2453"
+ ],
+ "creative_checks": {
+  "ad_131": {
+   "ad_id": "ad_131",
+   "question": "does the draft-to-publish step appear before the high-level benefit?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2441",
+   "media": [
+    "designed-to-work-1117316390974202.jpg"
+   ],
+   "copy": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+   "cta": "Learn More"
+  },
+  "ad_132": {
+   "ad_id": "ad_132",
+   "question": "does the draft-to-publish step appear before the high-level benefit?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2442",
+   "media": [
+    "views-without-conversions-1132163459198338.jpg"
+   ],
+   "copy": "3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads",
+   "cta": "Try the campaign exercise"
+  }
+ },
+ "contract_check": []
+}

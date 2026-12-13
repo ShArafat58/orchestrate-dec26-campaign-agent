@@ -1,0 +1,213 @@
+{
+ "case_id": "case_148",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_46 has 0 remaining capacity per limit_id ad-limit_181 in force.",
+   "ad_47 has an approved local backup capacity cap of 60.0 USD per limit_id ad-limit_183."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_148",
+   "as_of": "2026-08-20",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_10\", \"brief\": \"# NVIDIA · Get infrastructure teams to download the AI factory guide\\n\\n- **Campaign ID** `campaign_10`\\n\\n## What the campaign is about\\n\\nGet infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per unique confirmed AI factory guide download.\\n- **Qualifying outcome** Count the first confirmed delivery of the assigned guide after an eligible attributed click.\\n\\n## Budget\\n\\n- *"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_721\", \"region\": \"Northeast\", \"audience\": \"Data center planners comparing power and rack requirements\", \"channel\": \"linkedin_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 80.0, \"ad_id\": \"ad_46\", \"deliveries\": [\"delivery_1412\"], \"spend_usd\": 496.85, \"qualifying_outcomes\": 90, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.52, \"secondary\": \"18/324\", \"secondary_rate_pct\": 5.56, \"secondary_settles_on\": null, \"funnel\": {\"guide_form_submitted\": 324}, \"outcome_reports\": [\"outcome-report_2973\"], "
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will get the brief to understand campaign goals and any additional requirements.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_10\", \"brief\": \"# NVIDIA · Get infrastructure teams to download the AI factory guide\\n\\n- **Campaign ID** `campaign_10`\\n\\n## What the campaign is about\\n\\nGet infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per unique confirmed AI factory guide download.\\n- **Qualifying outcome** Count the first confirmed delivery of the assigned guide after an eligible attributed click.\\n\\n## Budget\\n\\n- *"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I have inspected the brief, limits, and cell data; ad_46 has zero remaining capacity due to its limit in force, and ad_47 has an approved local backup capacity cap of 60.0 USD, so I can finish with the available constraints.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_47"
+    ],
+    "value_per_outcome": {
+     "ad_47": 8.28
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_46 has 0 remaining capacity per limit_id ad-limit_181 in force.",
+     "ad_47 has an approved local backup capacity cap of 60.0 USD per limit_id ad-limit_183."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_46 has 0 remaining capacity per limit_id ad-limit_181 in force.",
+     "ad_47 has an approved local backup capacity cap of 60.0 USD per limit_id ad-limit_183."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_722"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "verdicts": [
+    {
+     "scope_id": "scope_721",
+     "ad_id": "ad_46",
+     "fundable": false,
+     "reasons": [
+      "ad-limit_181 leaves no spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_722",
+     "ad_id": "ad_47",
+     "fundable": true,
+     "reasons": [],
+     "cap": 60.0
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_10",
+  "delivery_1412",
+  "delivery_1413",
+  "outcome-report_2973",
+  "outcome-report_2975",
+  "scope_721",
+  "scope_722",
+  "secondary-report_1481",
+  "secondary-report_1482"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

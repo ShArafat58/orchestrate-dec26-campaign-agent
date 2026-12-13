@@ -1,0 +1,232 @@
+{
+ "case_id": "case_333",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_72",
+     "ad_71"
+    ],
+    "cap_usd": 135.0,
+    "effective_on": "2026-05-18",
+    "source": "question"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": "2026-05-21",
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The shared cap of $135 effective 2026-05-18 is the binding constraint for ad_72 and ad_71.",
+   "The client has $150 total, but only $135 can be allocated to these ads due to the shared cap.",
+   "The secondary metric (invalid_campaign_code_rate) is currently 8.0% for ad_72 and 9.09% for ad_71, both below the 10% limit."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_333",
+   "as_of": "2026-05-19",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_16\", \"brief\": \"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaign ID** `campaign_16`\\n\\n## What the campaign is about\\n\\nBring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified in-store purchase.\\n- **Qualifying outcome** One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\\n\\n## Budget\\n\\n- **Total budget** USD 450.\\n- **Testing allowance** Up to USD 220 of the total.\\n- **Dec"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1413\", \"region\": \"Parbhani\", \"audience\": \"People searching for directions to a participating parlour\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_72\", \"deliveries\": [\"delivery_2418\"], \"spend_usd\": 677.65, \"qualifying_outcomes\": 130, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.21, \"secondary\": \"30/375\", \"secondary_rate_pct\": 8.0, \"secondary_settles_on\": null, \"funnel\": {\"parlour_directions_tap\": 375}, \"outcome_reports\": [\"outcome-report_5072\"],"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have identified the shared cap of $135 effective as of 2026-05-18, which is lower than the total budget of $150, and I have the performance data for ad_72 and ad_71 to determine the allocation.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_72",
+     "ad_71"
+    ],
+    "value_per_outcome": {
+     "ad_72": 5.21,
+     "ad_71": 6.78
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_72",
+       "ad_71"
+      ],
+      "cap_usd": 135.0
+     }
+    ],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": "2026-05-21",
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "The shared cap of $135 effective 2026-05-18 is the binding constraint for ad_72 and ad_71.",
+     "The client has $150 total, but only $135 can be allocated to these ads due to the shared cap.",
+     "The secondary metric (invalid_campaign_code_rate) is currently 8.0% for ad_72 and 9.09% for ad_71, both below the 10% limit."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_72",
+       "ad_71"
+      ],
+      "cap_usd": 135.0,
+      "effective_on": "2026-05-18",
+      "source": "question"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": "2026-05-21",
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The shared cap of $135 effective 2026-05-18 is the binding constraint for ad_72 and ad_71.",
+     "The client has $150 total, but only $135 can be allocated to these ads due to the shared cap.",
+     "The secondary metric (invalid_campaign_code_rate) is currently 8.0% for ad_72 and 9.09% for ad_71, both below the 10% limit."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_1413"
+     },
+     "allocation_usd": 85
+    },
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1414"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 15,
+   "verdicts": [
+    {
+     "scope_id": "scope_1413",
+     "ad_id": "ad_72",
+     "fundable": true,
+     "reasons": [],
+     "cap": 85.0
+    },
+    {
+     "scope_id": "scope_1414",
+     "ad_id": "ad_71",
+     "fundable": true,
+     "reasons": [],
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_16",
+  "delivery_2418",
+  "delivery_2419",
+  "outcome-report_5072",
+  "outcome-report_5074",
+  "scope_1413",
+  "scope_1414",
+  "secondary-report_2429",
+  "secondary-report_2430"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,232 @@
+{
+ "case_id": "case_260",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": "ad_46",
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_46 outcome status is pending until 2026-08-23, so the condition for a follow-up test is not met.",
+   "scope_458 is ineligible.",
+   "ad_47 is the only eligible ad with confirmed outcomes."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_260",
+   "as_of": "2026-08-19",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_10\", \"brief\": \"# NVIDIA · Get infrastructure teams to download the AI factory guide\\n\\n- **Campaign ID** `campaign_10`\\n\\n## What the campaign is about\\n\\nGet infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per unique confirmed AI factory guide download.\\n- **Qualifying outcome** Count the first confirmed delivery of the assigned guide after an eligible attributed click.\\n\\n## Budget\\n\\n- *"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_457\", \"region\": \"Northeast\", \"audience\": \"Infrastructure teams pricing their first DGX deployment\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_46\", \"deliveries\": [\"delivery_1010\"], \"spend_usd\": 160.35, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"16/290\", \"secondary_rate_pct\": 5.52, \"secondary_settles_on\": null, \"funnel\": {\"guide_form_submitted\": 290}, \"outcome_reports\": [\"outcome-report_2082\"], \"s"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to check the performance of ad_46 in scope_457 to see if the outcome count is settled at zero, as per the account note, before recommending a test.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_457"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_457"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_457\", \"region\": \"Northeast\", \"audience\": \"Infrastructure teams pricing their first DGX deployment\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_46\", \"deliveries\": [\"delivery_1010\"], \"spend_usd\": 160.35, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"16/290\", \"secondary_rate_pct\": 5.52, \"secondary_settles_on\": null, \"funnel\": {\"guide_form_submitted\": 290}, \"outcome_reports\": [\"outcome-report_2082\"], \"s"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The outcome status for ad_46 in scope_457 is pending until 2026-08-23, so it does not have a settled count of zero yet, meaning a follow-up test cannot be recommended per the account note.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_47": 5.29
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_458"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_46 outcome status is pending until 2026-08-23, so the condition for a follow-up test is not met.",
+     "scope_458 is ineligible.",
+     "ad_47 is the only eligible ad with confirmed outcomes."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": "ad_46",
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_46 outcome status is pending until 2026-08-23, so the condition for a follow-up test is not met.",
+     "scope_458 is ineligible.",
+     "ad_47 is the only eligible ad with confirmed outcomes."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_457"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "verdicts": [
+    {
+     "scope_id": "scope_457",
+     "ad_id": "ad_46",
+     "fundable": false,
+     "reasons": [
+      "qualifying outcome is pending at the cutoff"
+     ],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_457",
+     "ad_id": "ad_47",
+     "fundable": true,
+     "reasons": [],
+     "cap": 60.0
+    },
+    {
+     "scope_id": "scope_458",
+     "ad_id": "ad_46",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_10",
+  "delivery_1010",
+  "delivery_1011",
+  "delivery_1012",
+  "outcome-report_2081",
+  "outcome-report_2082",
+  "outcome-report_2085",
+  "scope_457",
+  "scope_458",
+  "secondary-report_1079",
+  "secondary-report_1080",
+  "secondary-report_1081"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

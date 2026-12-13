@@ -1,0 +1,2 @@
+# Optional: only needed to sample frames from video creatives for the vision checks.
+opencv-python-headless>=4.8

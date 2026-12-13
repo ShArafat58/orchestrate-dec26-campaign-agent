@@ -1,0 +1,289 @@
+{
+ "case_id": "case_156",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "All outcome status is confirmed.",
+   "ad_09 is active in scope_725.",
+   "ad_11 is active in scope_725 and scope_726."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_156",
+   "as_of": "2026-12-17",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_02\", \"brief\": \"# Target · Sell more Apple gifts\\n\\n- **Campaign ID** `campaign_02`\\n\\n## What the campaign is about\\n\\nSell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.\\n\\n## Success criteria\\n\\n- **Primary metric** Net fulfilled units of featured Apple products sold through Target, within the campaign budget.\\n- **Qualifying outcome** One paid, fulfilled unit of a featured SKU att"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_725\", \"region\": \"Twin Cities\", \"audience\": \"Holiday shoppers browsing Apple gifts at Target\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 62.0, \"ad_id\": \"ad_09\", \"deliveries\": [\"delivery_1417\"], \"spend_usd\": 1090.65, \"qualifying_outcomes\": 187, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.83, \"secondary\": \"22/913\", \"secondary_rate_pct\": 2.41, \"secondary_settles_on\": null, \"funnel\": {\"featured_units_ordered\": 913}, \"outcome_reports\": [\"outcome-report_2984\"], \""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will query performance and get limits for the campaign scopes to gather all relevant metrics and restrictions before finalizing the decision.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_725"
+     }
+    },
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_726"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_725"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_725"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_725\", \"region\": \"Twin Cities\", \"audience\": \"Holiday shoppers browsing Apple gifts at Target\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 62.0, \"ad_id\": \"ad_09\", \"deliveries\": [\"delivery_1417\"], \"spend_usd\": 1090.65, \"qualifying_outcomes\": 187, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.83, \"secondary\": \"22/913\", \"secondary_rate_pct\": 2.41, \"secondary_settles_on\": null, \"funnel\": {\"featured_units_ordered\": 913}, \"outcome_reports\": [\"outcome-report_2984\"], \""
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_726"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_726\", \"region\": \"Chicago\", \"audience\": \"Holiday shoppers browsing Apple gifts at Target\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 35.0, \"ad_id\": \"ad_11\", \"deliveries\": [\"delivery_1419\"], \"spend_usd\": 1158.85, \"qualifying_outcomes\": 88, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 13.17, \"secondary\": \"22/638\", \"secondary_rate_pct\": 3.45, \"secondary_settles_on\": null, \"funnel\": {\"featured_units_ordered\": 638}, \"outcome_reports\": [\"outcome-report_2988\"], \""
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_725"
+   },
+   "result_summary": "{\"scope_id\": \"scope_725\", \"in_force_by_ad\": {\"ad_09\": \"ad-limit_186\", \"ad_11\": \"ad-limit_187\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_186\", \"ad_id\": \"ad_09\", \"max_spend_usd\": 62.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-16\", \"reason\": \"Placement approval for this variant and segment.\"}, {\"limit_id\": \"ad-limit_187\", \"ad_id\": \"ad_11\", \"max_spend_usd\": 62.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-16\", \"reason\": \"Placement approval for this variant and segment.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "Inspect limits for scope_726 and check if any other tools are needed.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_726"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_726"
+   },
+   "result_summary": "{\"scope_id\": \"scope_726\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 10,
+   "kind": "model_turn",
+   "thought": "The performance data and limits are complete; ad_09 in scope_725 has 187 confirmed outcomes at cost $5.83 and ad_11 in scope_725 has 121 outcomes at $9.01.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_09": 5.83,
+     "ad_11": 9.01
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "All outcome status is confirmed.",
+     "ad_09 is active in scope_725.",
+     "ad_11 is active in scope_725 and scope_726."
+    ]
+   }
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "All outcome status is confirmed.",
+     "ad_09 is active in scope_725.",
+     "ad_11 is active in scope_725 and scope_726."
+    ]
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_725"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_726"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 28,
+   "verdicts": [
+    {
+     "scope_id": "scope_725",
+     "ad_id": "ad_09",
+     "fundable": true,
+     "reasons": [],
+     "cap": 62.0
+    },
+    {
+     "scope_id": "scope_725",
+     "ad_id": "ad_11",
+     "fundable": true,
+     "reasons": [],
+     "cap": 62.0
+    },
+    {
+     "scope_id": "scope_726",
+     "ad_id": "ad_11",
+     "fundable": true,
+     "reasons": [],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_186",
+  "ad-limit_187",
+  "campaign_02",
+  "delivery_1417",
+  "delivery_1418",
+  "delivery_1419",
+  "outcome-report_2984",
+  "outcome-report_2986",
+  "outcome-report_2988",
+  "scope_725",
+  "scope_726",
+  "secondary-report_1486",
+  "secondary-report_1487",
+  "secondary-report_1488"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

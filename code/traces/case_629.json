@@ -1,0 +1,256 @@
+{
+ "case_id": "case_629",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_629",
+   "as_of": "2026-04-23",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_17\", \"brief\": \"# Renault · Get small fleets to a Kangoo test drive\\n\\n- **Campaign ID** `campaign_17`\\n\\n## What the campaign is about\\n\\nGet owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per attended eligible test drive.\\n- **Qualifying outcome** One attended test drive in the featured trim per eligible business.\\n\\n## Budget\\n\\n- **Total budget** USD 810.\\n- **Testing allowance** Up to USD 420 of the to"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1077\", \"region\": \"Greater London\", \"audience\": \"Owner-operators looking up a participating Renault dealer\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"55+\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_75\", \"deliveries\": [\"delivery_1955\"], \"spend_usd\": 290.96, \"qualifying_outcomes\": 88, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.31, \"secondary\": \"60/384\", \"secondary_rate_pct\": 15.62, \"secondary_settles_on\": null, \"funnel\": {\"test_drive_booked\": 384}, \"outcome_reports\": [\"outcome-report_41"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify if the ads feature the 'featured trim' as required by the outcome definition and clarify the nature of the limit for scope_1078.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_75",
+      "delivery_id": "delivery_1955",
+      "question": "Does the creative feature the Kangoo E-Tech in the featured trim?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_76",
+      "delivery_id": "delivery_1956",
+      "question": "Does the creative feature the Kangoo E-Tech in the featured trim?"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1078"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75",
+    "delivery_id": "delivery_1955",
+    "question": "Does the creative feature the Kangoo E-Tech in the featured trim?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_75\", \"question\": \"Does the creative feature the Kangoo E-Tech in the featured trim?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_1955\", \"media\": [\"discover-kangoo-28046608111677272.jpg\"], \"copy\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76",
+    "delivery_id": "delivery_1956",
+    "question": "Does the creative feature the Kangoo E-Tech in the featured trim?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_76\", \"question\": \"Does the creative feature the Kangoo E-Tech in the featured trim?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_1956\", \"media\": [\"kangoo-electric-test-drive-958576530566999.jpg\"], \"copy\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\", \"cta\": \"Book Now\"}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1078"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1078\", \"in_force_by_ad\": {\"ad_76\": \"ad-limit_486\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_486\", \"ad_id\": \"ad_76\", \"max_spend_usd\": 77.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-22\", \"reason\": \"Approved local backup capacity.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_1078"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78,
+   "verdicts": [
+    {
+     "scope_id": "scope_1077",
+     "ad_id": "ad_75",
+     "fundable": false,
+     "reasons": [
+      "ad-limit_484 leaves no spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_1078",
+     "ad_id": "ad_76",
+     "fundable": true,
+     "reasons": [],
+     "cap": 77.0
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_486",
+  "ad_75",
+  "ad_76",
+  "campaign_17",
+  "delivery_1955",
+  "delivery_1956",
+  "outcome-report_4109",
+  "outcome-report_4111",
+  "scope_1077",
+  "scope_1078",
+  "secondary-report_2024",
+  "secondary-report_2025"
+ ],
+ "creative_checks": {
+  "ad_75": {
+   "ad_id": "ad_75",
+   "question": "Does the creative feature the Kangoo E-Tech in the featured trim?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_1955",
+   "media": [
+    "discover-kangoo-28046608111677272.jpg"
+   ],
+   "copy": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+   "cta": "Learn More"
+  },
+  "ad_76": {
+   "ad_id": "ad_76",
+   "question": "Does the creative feature the Kangoo E-Tech in the featured trim?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_1956",
+   "media": [
+    "kangoo-electric-test-drive-958576530566999.jpg"
+   ],
+   "copy": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.",
+   "cta": "Book Now"
+  }
+ },
+ "contract_check": []
+}

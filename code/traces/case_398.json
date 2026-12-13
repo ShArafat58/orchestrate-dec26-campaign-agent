@@ -1,0 +1,260 @@
+{
+ "case_id": "case_398",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_398",
+   "as_of": "2026-10-07",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_29\", \"brief\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified agent-change review.\\n- **Qualifying outcome** Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\\n\\n## Budget\\n\\n- **Total budget** USD 660"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_900\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_1696\"], \"spend_usd\": 446.95, \"qualifying_outcomes\": 110, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.06, \"secondary\": \"49/504\", \"secondary_rate_pct\": 9.72, \"secondary_settles_on\": null, \"funnel\": {\"starter_review_opened\": 504}, \"outcome_reports\": [\"outcome-report_3565\"], \"s"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify the current limits and spend for the eligible ads to determine if any additional capacity remains, as the provided spend exceeds the listed limits in force.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_900"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_901"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_900"
+   },
+   "result_summary": "{\"scope_id\": \"scope_900\", \"in_force_by_ad\": {\"ad_135\": \"ad-limit_321\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_320\", \"ad_id\": \"ad_135\", \"max_spend_usd\": 125.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-01\", \"reason\": \"Provisional allocation before review of worker slots for the assigned tests and review exercise.\"}, {\"limit_id\": \"ad-limit_321\", \"ad_id\": \"ad_135\", \"max_spend_usd\": 125.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-06\", \"reason\": \"Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be tr"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_901"
+   },
+   "result_summary": "{\"scope_id\": \"scope_901\", \"in_force_by_ad\": {\"ad_136\": \"ad-limit_323\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_323\", \"ad_id\": \"ad_136\", \"max_spend_usd\": 62.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-06\", \"reason\": \"Approved local backup capacity.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I need to check the campaign brief to understand the context of the budget and the nature of the limits, as the current spend already exceeds the limits in force.",
+   "actions": [
+    {
+     "tool": "get_brief"
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_29\", \"brief\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified agent-change review.\\n- **Qualifying outcome** Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\\n\\n## Budget\\n\\n- **Total budget** USD 660"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "I need to verify the current performance and spend for each ad to determine how much additional budget can be applied within the limits and secondary metric constraints.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_900\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_1696\"], \"spend_usd\": 446.95, \"qualifying_outcomes\": 110, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.06, \"secondary\": \"49/504\", \"secondary_rate_pct\": 9.72, \"secondary_settles_on\": null, \"funnel\": {\"starter_review_opened\": 504}, \"outcome_reports\": [\"outcome-report_3565\"], \"s"
+  },
+  {
+   "step": 11,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 12,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 13,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 14,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 15,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_900"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_900",
+     "ad_id": "ad_135",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_901",
+     "ad_id": "ad_136",
+     "fundable": true,
+     "reasons": [],
+     "cap": 62.0
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_135"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 17,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_135"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 18,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 19,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_320",
+  "ad-limit_321",
+  "ad-limit_323",
+  "campaign_29",
+  "delivery_1696",
+  "delivery_1697",
+  "outcome-report_3565",
+  "outcome-report_3567",
+  "scope_900",
+  "scope_901",
+  "secondary-report_1765",
+  "secondary-report_1766"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

@@ -1,0 +1,264 @@
+{
+ "case_id": "case_106",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2014",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": true,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_106",
+   "as_of": "2026-07-18",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_25\", \"brief\": \"# JBL · Sell Soundgear Clips for everyday plans\\n\\n- **Campaign ID** `campaign_25`\\n\\n## What the campaign is about\\n\\nSell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Soundgear Clips order.\\n- **Qualifying outcome** One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.\\n\\n## Budget\\n\\n- **Total budget** USD 570.\\n- **Testing allowance** Up to USD 280 of the total.\\n- **Decision deadline** W"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1118\", \"region\": \"California\", \"audience\": \"Earbud shoppers looking at how Soundgear Clips fit\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 150.0, \"ad_id\": \"ad_117\", \"deliveries\": [\"delivery_2011\"], \"spend_usd\": 1003.99, \"qualifying_outcomes\": 195, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.15, \"secondary\": \"29/348\", \"secondary_rate_pct\": 8.33, \"secondary_settles_on\": null, \"funnel\": {\"soundgear_order_placed\": 348}, \"outcome_reports\": [\"outcome-report_4225\"], \"s"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will get the campaign brief, the reference delivery, and the peer ads to inspect the benchmarks and peer inspiration.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    },
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2014"
+     }
+    },
+    {
+     "tool": "get_peer_ads",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_25\", \"brief\": \"# JBL · Sell Soundgear Clips for everyday plans\\n\\n- **Campaign ID** `campaign_25`\\n\\n## What the campaign is about\\n\\nSell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Soundgear Clips order.\\n- **Qualifying outcome** One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.\\n\\n## Budget\\n\\n- **Total budget** USD 570.\\n- **Testing allowance** Up to USD 280 of the total.\\n- **Decision deadline** W"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2014"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2014\", \"scope_id\": \"scope_1117\", \"delivery_date\": \"2026-07-07\", \"impressions\": 32484, \"clicks\": 1104, \"interactions\": 1428, \"video_starts\": null, \"spend_usd\": 338.36, \"ad_id\": \"ad_122\"}, \"ad_source\": \"peer\", \"brand\": \"Anker soundcore\", \"ad_copy\": \"The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested. Anker soundcore AeroClip 2 Clear calls, open ears.\", \"scope\": {\"scope_id\": \"scope_1117\", \"case_id\": null, \"region\": \"California\", \"audience\": \"Earbud shoppers looking at how Soundgear Clips fit\", \"channel\": \"facebook_feed\", \"device\":"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_peer_ads",
+   "args": {},
+   "result_summary": "{\"peer_ads\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "I inspect the peer ad details to find creative inspiration and check whether the reference delivery matches client goals.",
+   "actions": [
+    {
+     "tool": "get_ad",
+     "args": {
+      "ad_id": "ad_122"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_ad",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result_summary": "{\"ad_id\": \"ad_122\", \"brand\": \"Anker soundcore\", \"source\": \"peer\", \"copy\": \"The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested. Anker soundcore AeroClip 2 Clear calls, open ears.\", \"cta\": \"Shop now\", \"media\": [\"aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg\"]}"
+  },
+  {
+   "step": 10,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 11,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 12,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 13,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2014"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2014\", \"scope_id\": \"scope_1117\", \"delivery_date\": \"2026-07-07\", \"impressions\": 32484, \"clicks\": 1104, \"interactions\": 1428, \"video_starts\": null, \"spend_usd\": 338.36, \"ad_id\": \"ad_122\"}, \"ad_source\": \"peer\", \"brand\": \"Anker soundcore\", \"ad_copy\": \"The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested. Anker soundcore AeroClip 2 Clear calls, open ears.\", \"scope\": {\"scope_id\": \"scope_1117\", \"case_id\": null, \"region\": \"California\", \"audience\": \"Earbud shoppers looking at how Soundgear Clips fit\", \"channel\": \"facebook_feed\", \"device\":"
+  },
+  {
+   "step": 14,
+   "kind": "tool",
+   "tool": "get_peer_ads",
+   "args": {},
+   "result_summary": "{\"peer_ads\": []}"
+  },
+  {
+   "step": 15,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2014",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": true,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 16,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1118"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1118",
+     "ad_id": "ad_117",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1118",
+     "ad_id": "ad_118",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1119",
+     "ad_id": "ad_118",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 18,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "ad_122",
+  "campaign_25",
+  "delivery_2011",
+  "delivery_2012",
+  "delivery_2013",
+  "delivery_2014",
+  "outcome-report_4225",
+  "outcome-report_4227",
+  "outcome-report_4229",
+  "scope_1118",
+  "scope_1119",
+  "secondary-report_2074",
+  "secondary-report_2075",
+  "secondary-report_2076"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

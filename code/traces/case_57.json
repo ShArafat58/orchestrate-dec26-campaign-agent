@@ -1,0 +1,242 @@
+{
+ "case_id": "case_57",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_1967",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Reference delivery_1967 is not a usable benchmark because its outcome report measures outbound clicks instead of four active lines and completed ports.",
+   "Scope scope_1084 and scope_1086 are ineligible."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_57",
+   "as_of": "2026-03-15",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_06\", \"brief\": \"# AT&T · Switch the whole household\\n\\n- **Campaign ID** `campaign_06`\\n\\n## What the campaign is about\\n\\nGet households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activatio"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1084\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Family plan shoppers comparing four-line costs\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": false, \"scope_cap_usd\": null, \"ad_id\": \"ad_28\", \"deliveries\": [\"delivery_1967\"], \"spend_usd\": 404.44, \"qualifying_outcomes\": null, \"outcome_status\": \"unavailable\", \"cost_per_outcome\": null, \"secondary\": \"unavailable\", \"secondary_rate_pct\": null, \"secondary_settles_on\": null, \"funnel\": {}, \"outcome_reports\": [], \"secondary_reports\": [], \"notes\": []}, {\"sc"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will get the reference delivery details to check if it's a usable benchmark.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_1967"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_1967"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_1967\", \"scope_id\": \"scope_1084\", \"delivery_date\": \"2026-02-11\", \"impressions\": 26876, \"clicks\": 1044, \"interactions\": 1396, \"video_starts\": null, \"spend_usd\": 404.44, \"ad_id\": \"ad_28\"}, \"ad_source\": \"campaign\", \"brand\": \"AT&T\", \"ad_copy\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\", \"scope\": {\"scope_id\": \"scope_1084\", \"case_id\": \"case_57\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Family plan shoppers comparing four-line costs\", \"channel\""
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The reference extract uses outbound clicks rather than confirmed completed ports, so it is not a usable benchmark.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_28": 5.1,
+     "ad_29": 6.3
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_1084",
+     "scope_1086"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Reference delivery_1967 is not a usable benchmark because its outcome report measures outbound clicks instead of four active lines and completed ports.",
+     "Scope scope_1084 and scope_1086 are ineligible."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_1967",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Reference delivery_1967 is not a usable benchmark because its outcome report measures outbound clicks instead of four active lines and completed ports.",
+     "Scope scope_1084 and scope_1086 are ineligible."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_1085"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1084",
+     "ad_id": "ad_28",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "qualifying outcome is unavailable at the cutoff",
+      "secondary metric is unavailable so the limit cannot be checked"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1085",
+     "ad_id": "ad_28",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1085",
+     "ad_id": "ad_29",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1086",
+     "ad_id": "ad_29",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_06",
+  "delivery_1964",
+  "delivery_1965",
+  "delivery_1966",
+  "delivery_1967",
+  "outcome-report_4128",
+  "outcome-report_4130",
+  "outcome-report_4132",
+  "scope_1084",
+  "scope_1085",
+  "scope_1086",
+  "secondary-report_2032",
+  "secondary-report_2033",
+  "secondary-report_2034"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

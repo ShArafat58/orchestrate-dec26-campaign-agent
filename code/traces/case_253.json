@@ -1,0 +1,196 @@
+{
+ "case_id": "case_253",
+ "constraints": {
+  "min_outcomes": 11,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_67 has 22 confirmed outcomes and a 6.25% cancellation rate, meeting the 11-outcome minimum and 8% secondary limit.",
+   "ad_68 has 13 confirmed outcomes and a 5.41% cancellation rate, meeting the 11-outcome minimum and 8% secondary limit.",
+   "ad_68 is subject to a signed limit note of $72.00 max spend, which is already exceeded by its current spend of $104.45; therefore, ad_68 is ineligible for further booking."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_253",
+   "as_of": "2026-12-16",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_15\", \"brief\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified multipack order.\\n- **Qualifying outcome** Count a paid, fulfilled order for the featured pack once.\\n\\n## Budget\\n\\n- **Total budget** USD 720.\\n- **Testing allowance** Up to USD 360 of the total.\\n- **Decision deadlin"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_453\", \"region\": \"Greater London\", \"audience\": \"Holiday hosts checking Red Bull multipack availability\", \"channel\": \"facebook_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 145.0, \"ad_id\": \"ad_67\", \"deliveries\": [\"delivery_1003\"], \"spend_usd\": 104.45, \"qualifying_outcomes\": 22, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.75, \"secondary\": \"6/96\", \"secondary_rate_pct\": 6.25, \"secondary_settles_on\": null, \"funnel\": {\"retailer_order_started\": 96}, \"outcome_reports\": [\"outcome-report_2066"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have sufficient performance data to evaluate the request against the client's requirements.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": 11,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_67",
+     "ad_68"
+    ],
+    "value_per_outcome": {
+     "ad_67": 4.75,
+     "ad_68": 8.03
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_67 has 22 confirmed outcomes and a 6.25% cancellation rate, meeting the 11-outcome minimum and 8% secondary limit.",
+     "ad_68 has 13 confirmed outcomes and a 5.41% cancellation rate, meeting the 11-outcome minimum and 8% secondary limit.",
+     "ad_68 is subject to a signed limit note of $72.00 max spend, which is already exceeded by its current spend of $104.45; therefore, ad_68 is ineligible for further booking."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": 11,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_67 has 22 confirmed outcomes and a 6.25% cancellation rate, meeting the 11-outcome minimum and 8% secondary limit.",
+     "ad_68 has 13 confirmed outcomes and a 5.41% cancellation rate, meeting the 11-outcome minimum and 8% secondary limit.",
+     "ad_68 is subject to a signed limit note of $72.00 max spend, which is already exceeded by its current spend of $104.45; therefore, ad_68 is ineligible for further booking."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_453"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_453",
+     "ad_id": "ad_67",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_453",
+     "ad_id": "ad_68",
+     "fundable": true,
+     "reasons": [],
+     "cap": 72.0
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 9
+  }
+ ],
+ "viewed_sources": [
+  "campaign_15",
+  "delivery_1003",
+  "delivery_1004",
+  "outcome-report_2064",
+  "outcome-report_2066",
+  "scope_453",
+  "secondary-report_1072",
+  "secondary-report_1073"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

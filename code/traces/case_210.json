@@ -1,0 +1,234 @@
+{
+ "case_id": "case_210",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": "ad_135",
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_135 outcomes are pending until 2026-10-10 and cannot be used to justify spend.",
+   "ad_136 is the only eligible ad with confirmed outcomes.",
+   "The account note regarding ad_135 follow-up testing is not triggered because the current cohort has pending outcomes, not a settled count of zero."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_210",
+   "as_of": "2026-10-06",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_29\", \"brief\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified agent-change review.\\n- **Qualifying outcome** Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\\n\\n## Budget\\n\\n- **Total budget** USD 660"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_427\", \"region\": \"Northeast\", \"audience\": \"Developers who cloned the starter repo and opened setup\", \"channel\": \"youtube_in_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_964\"], \"spend_usd\": 587.85, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"65/640\", \"secondary_rate_pct\": 10.16, \"secondary_settles_on\": null, \"funnel\": {\"starter_review_opened\": 640}, \"outcome_reports\": [\"outcome-report_19"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to check the status of ad_135 in scope_427 to determine if the qualifying outcomes are truly zero, as the outcome status is 'pending' and the qualifying outcomes are null.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_427"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_427"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_427\", \"region\": \"Northeast\", \"audience\": \"Developers who cloned the starter repo and opened setup\", \"channel\": \"youtube_in_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_964\"], \"spend_usd\": 587.85, \"qualifying_outcomes\": null, \"outcome_status\": \"pending\", \"cost_per_outcome\": null, \"secondary\": \"65/640\", \"secondary_rate_pct\": 10.16, \"secondary_settles_on\": null, \"funnel\": {\"starter_review_opened\": 640}, \"outcome_reports\": [\"outcome-report_19"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "The qualifying outcomes for ad_135 in scope_427 are pending until 2026-10-10, so I cannot count them; ad_136 has confirmed outcomes and is eligible for booking.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_136"
+    ],
+    "value_per_outcome": {
+     "ad_136": 12.69
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_428"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_135 outcomes are pending until 2026-10-10 and cannot be used to justify spend.",
+     "ad_136 is the only eligible ad with confirmed outcomes.",
+     "The account note regarding ad_135 follow-up testing is not triggered because the current cohort has pending outcomes, not a settled count of zero."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": "ad_135",
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_135 outcomes are pending until 2026-10-10 and cannot be used to justify spend.",
+     "ad_136 is the only eligible ad with confirmed outcomes.",
+     "The account note regarding ad_135 follow-up testing is not triggered because the current cohort has pending outcomes, not a settled count of zero."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_427"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63,
+   "verdicts": [
+    {
+     "scope_id": "scope_427",
+     "ad_id": "ad_135",
+     "fundable": false,
+     "reasons": [
+      "qualifying outcome is pending at the cutoff"
+     ],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_427",
+     "ad_id": "ad_136",
+     "fundable": true,
+     "reasons": [],
+     "cap": 62.0
+    },
+    {
+     "scope_id": "scope_428",
+     "ad_id": "ad_135",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_29",
+  "delivery_964",
+  "delivery_965",
+  "delivery_966",
+  "outcome-report_1974",
+  "outcome-report_1975",
+  "outcome-report_1978",
+  "scope_427",
+  "scope_428",
+  "secondary-report_1033",
+  "secondary-report_1034",
+  "secondary-report_1035"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

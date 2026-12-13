@@ -1,0 +1,275 @@
+{
+ "case_id": "case_188",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_33",
+   "ad_34"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_34": "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.",
+   "ad_33": "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_188",
+   "as_of": "2026-05-15",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_07\", \"brief\": \"# DailyObjects · Sell the Stack Leatherette case\\n\\n- **Campaign ID** `campaign_07`\\n\\n## What the campaign is about\\n\\nSell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained eligible case order.\\n- **Qualifying outcome** Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.\\n\\n## Budget\\n\\n- **Total budget** USD 460.\\n- **Testing a"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1156\", \"region\": \"Mumbai\", \"audience\": \"iPhone owners comparing case sizes for their model\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 150.0, \"ad_id\": \"ad_33\", \"deliveries\": [\"delivery_2065\"], \"spend_usd\": 539.52, \"qualifying_outcomes\": 128, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.21, \"secondary\": \"32/400\", \"secondary_rate_pct\": 8.0, \"secondary_settles_on\": null, \"funnel\": {\"case_order_placed\": 400}, \"outcome_reports\": [\"outcome-report_4340\"], \"secondary_"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will inspect the creatives for ad_33 and ad_34 to verify whether they satisfy the signed render requirements.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_33",
+      "question": "Does the image show a real hand holding the dark-red case and keep the visible camera cutout, and is there exactly one image without multiple colorways?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_34",
+      "question": "Does the image show a real hand holding the dark-red case and keep the visible camera cutout, and is there exactly one image without multiple colorways?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33",
+    "question": "Does the image show a real hand holding the dark-red case and keep the visible camera cutout, and is there exactly one image without multiple colorways?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_33\", \"question\": \"Does the image show a real hand holding the dark-red case and keep the visible camera cutout, and is there exactly one image without multiple colorways?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"stack-leatherette-fit-and-finish-2566306807184176-01.jpg\", \"stack-leatherette-fit-and-finish-2566306807184176-02.jpg\", \"stack-leatherette-fit-and-finish-2566306807184176-03.jpg\", \"stack-leatherette-fit-and-finish-256630680"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34",
+    "question": "Does the image show a real hand holding the dark-red case and keep the visible camera cutout, and is there exactly one image without multiple colorways?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_34\", \"question\": \"Does the image show a real hand holding the dark-red case and keep the visible camera cutout, and is there exactly one image without multiple colorways?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"stack-leatherette-fit-and-finish-2566306807184176-03.jpg\"], \"copy\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\", \"cta\": null}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_33",
+    "ad_34"
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_33",
+     "ad_34"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_34": "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.",
+     "ad_33": "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1156"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1156",
+     "ad_id": "ad_33",
+     "fundable": true,
+     "reasons": [],
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1156",
+     "ad_id": "ad_34",
+     "fundable": true,
+     "reasons": [],
+     "cap": 118.0
+    },
+    {
+     "scope_id": "scope_1157",
+     "ad_id": "ad_153",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ad_33",
+  "ad_34",
+  "campaign_07",
+  "delivery_2065",
+  "delivery_2066",
+  "delivery_2067",
+  "outcome-report_4340",
+  "outcome-report_4342",
+  "outcome-report_4344",
+  "scope_1156",
+  "scope_1157",
+  "secondary-report_2119",
+  "secondary-report_2120",
+  "secondary-report_2121"
+ ],
+ "creative_checks": {
+  "ad_33": {
+   "ad_id": "ad_33",
+   "question": "Does the image show a real hand holding the dark-red case and keep the visible camera cutout, and is there exactly one image without multiple colorways?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "copy": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+   "cta": null
+  },
+  "ad_34": {
+   "ad_id": "ad_34",
+   "question": "Does the image show a real hand holding the dark-red case and keep the visible camera cutout, and is there exactly one image without multiple colorways?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "stack-leatherette-fit-and-finish-2566306807184176-03.jpg"
+   ],
+   "copy": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+   "cta": null
+  }
+ },
+ "contract_check": []
+}

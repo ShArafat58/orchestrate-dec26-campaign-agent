@@ -1,0 +1,207 @@
+{
+ "case_id": "case_385",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [
+   "single_block model=True text=False"
+  ],
+  "llm_notes": [
+   "Scope 890 limit max_spend_usd 0 with remaining 0; Scope 891 limit max_spend_usd 65 but spend already exceeds cap, so no remaining capacity"
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_385",
+   "as_of": "2026-10-15",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_21\", \"brief\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campaign is about\\n\\nTurn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first app order.\\n- **Qualifying outcome** One paid, fulfilled first order after an attributed new installation.\\n\\n## Budget\\n\\n- **Total budget** USD 740.\\n- **Testing allo"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_890\", \"region\": \"Colorado\", \"audience\": \"New PUMA app users who saved an item from the drop\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_97\", \"deliveries\": [\"delivery_1679\"], \"spend_usd\": 1435.56, \"qualifying_outcomes\": 252, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.7, \"secondary\": \"36/588\", \"secondary_rate_pct\": 6.12, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_app_install\": 588}, \"outcome_reports\": [\"outcome-report_3530\"], \""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "Both scopes have either zero or exhausted limits, so no additional spend is available",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": true,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {},
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Scope 890 limit max_spend_usd 0 with remaining 0; Scope 891 limit max_spend_usd 65 but spend already exceeds cap, so no remaining capacity"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [
+     "single_block model=True text=False"
+    ],
+    "llm_notes": [
+     "Scope 890 limit max_spend_usd 0 with remaining 0; Scope 891 limit max_spend_usd 65 but spend already exceeds cap, so no remaining capacity"
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_891"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65,
+   "verdicts": [
+    {
+     "scope_id": "scope_890",
+     "ad_id": "ad_97",
+     "fundable": false,
+     "reasons": [
+      "ad-limit_315 leaves no spend room"
+     ],
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_891",
+     "ad_id": "ad_98",
+     "fundable": true,
+     "reasons": [],
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_98"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 9,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_98"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_21",
+  "delivery_1679",
+  "delivery_1680",
+  "outcome-report_3530",
+  "outcome-report_3532",
+  "scope_890",
+  "scope_891",
+  "secondary-report_1748",
+  "secondary-report_1749"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

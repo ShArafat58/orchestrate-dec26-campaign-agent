@@ -1,0 +1,253 @@
+{
+ "case_id": "case_63",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": true,
+  "block_prices": {
+   "scope_345|ad_28": 131.0,
+   "scope_345|ad_29": 62.0
+  },
+  "projection_rounding": true,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": true,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "Signed indivisible booking for ad_28 is $131 with 48 outcomes on $414.16 spend (projected outcomes: floor(131 / 414.16 * 48) = 15).",
+   "Signed indivisible booking for ad_29 is $62 with 64 outcomes on $414.16 spend (projected outcomes: floor(62 / 414.16 * 64) = 9).",
+   "Both ads meet the secondary transfer-failure rate limit of <= 10% (ad_28 rate is 7.69%, ad_29 rate is 7.46%).",
+   "Scope scope_346 is ineligible."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_63",
+   "as_of": "2026-03-13",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_06\", \"brief\": \"# AT&T · Switch the whole household\\n\\n- **Campaign ID** `campaign_06`\\n\\n## What the campaign is about\\n\\nGet households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activatio"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_345\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Shoppers checking whether all four phones can switch together\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_28\", \"deliveries\": [\"delivery_837\"], \"spend_usd\": 414.16, \"qualifying_outcomes\": 48, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 8.63, \"secondary\": \"36/468\", \"secondary_rate_pct\": 7.69, \"secondary_settles_on\": null, \"funnel\": {\"household_switch_started\": 468}, \"outcome_reports\": [\"outcome-"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "The request asks to compare two activation blocks in Dallas-Fort Worth and determine which produces more completed four-line households using signed block quotes and historical spend/outcomes, with all necessary data present in the evidence overview.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": true,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_28",
+     "ad_29"
+    ],
+    "value_per_outcome": {
+     "ad_28": 0.0,
+     "ad_29": 0.0
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_346"
+    ],
+    "fixed_options": [
+     {
+      "name": "block_ad_28",
+      "items": [
+       {
+        "ad_id": "ad_28",
+        "scope_id": "scope_345",
+        "usd": 131.0
+       }
+      ],
+      "projected_outcomes": 15,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     },
+     {
+      "name": "block_ad_29",
+      "items": [
+       {
+        "ad_id": "ad_29",
+        "scope_id": "scope_345",
+        "usd": 62.0
+       }
+      ],
+      "projected_outcomes": 9,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "option_conflicts": [
+     [
+      "block_ad_28",
+      "block_ad_29"
+     ]
+    ],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Signed indivisible booking for ad_28 is $131 with 48 outcomes on $414.16 spend (projected outcomes: floor(131 / 414.16 * 48) = 15).",
+     "Signed indivisible booking for ad_29 is $62 with 64 outcomes on $414.16 spend (projected outcomes: floor(62 / 414.16 * 64) = 9).",
+     "Both ads meet the secondary transfer-failure rate limit of <= 10% (ad_28 rate is 7.69%, ad_29 rate is 7.46%).",
+     "Scope scope_346 is ineligible."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": true,
+    "block_prices": {
+     "scope_345|ad_28": 131.0,
+     "scope_345|ad_29": 62.0
+    },
+    "projection_rounding": true,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": true,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "Signed indivisible booking for ad_28 is $131 with 48 outcomes on $414.16 spend (projected outcomes: floor(131 / 414.16 * 48) = 15).",
+     "Signed indivisible booking for ad_29 is $62 with 64 outcomes on $414.16 spend (projected outcomes: floor(62 / 414.16 * 64) = 9).",
+     "Both ads meet the secondary transfer-failure rate limit of <= 10% (ad_28 rate is 7.69%, ad_29 rate is 7.46%).",
+     "Scope scope_346 is ineligible."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "single_block",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_345"
+     },
+     "allocation_usd": 131
+    }
+   ],
+   "unallocated": 14,
+   "verdicts": [
+    {
+     "scope_id": "scope_345",
+     "ad_id": "ad_28",
+     "fundable": true,
+     "reasons": [],
+     "cap": 131.0
+    },
+    {
+     "scope_id": "scope_345",
+     "ad_id": "ad_29",
+     "fundable": true,
+     "reasons": [],
+     "cap": 62.0
+    },
+    {
+     "scope_id": "scope_346",
+     "ad_id": "ad_28",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "no signed block quote for this ad and scope"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "campaign_06",
+  "delivery_837",
+  "delivery_838",
+  "delivery_839",
+  "outcome-report_1681",
+  "outcome-report_1682",
+  "outcome-report_1684",
+  "scope_345",
+  "scope_346",
+  "secondary-report_906",
+  "secondary-report_907",
+  "secondary-report_908"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

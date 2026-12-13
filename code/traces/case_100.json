@@ -1,0 +1,223 @@
+{
+ "case_id": "case_100",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_100",
+   "as_of": "2026-05-05",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_27\", \"brief\": \"# Hershey’s · Sell the new HERSHEY’S Creme Bars\\n\\n- **Campaign ID** `campaign_27`\\n\\n## What the campaign is about\\n\\nSell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained order containing a Creme Bar.\\n- **Qualifying outcome** Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\\n\\n## Budget\\n\\n- **Total budget** USD 620.\\n- **Testing "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1383\", \"region\": \"Northeast\", \"audience\": \"Shoppers browsing both featured Creme Bar flavors\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 160.0, \"ad_id\": \"ad_127\", \"deliveries\": [\"delivery_2378\"], \"spend_usd\": 661.71, \"qualifying_outcomes\": 140, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.73, \"secondary\": \"65/815\", \"secondary_rate_pct\": 7.98, \"secondary_settles_on\": null, \"funnel\": {\"featured_bar_order_placed\": 815}, \"outcome_reports\": [\"outcome-report_4992\"], "
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "Inspect creative for the ad with a creative requirement or check performance if needed; here we inspect ad_127 to check the first-flavor shot question regarding isolated flavor or check whether any specific creative requirement applies.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_127",
+      "question": "Does the video feature an isolated first-flavor shot in the opening frames?",
+      "delivery_id": "delivery_2378"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127",
+    "question": "Does the video feature an isolated first-flavor shot in the opening frames?",
+    "delivery_id": "delivery_2378"
+   },
+   "result_summary": "{\"ad_id\": \"ad_127\", \"question\": \"Does the video feature an isolated first-flavor shot in the opening frames?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2378\", \"media\": [\"creme-bars-15s-1419606686685883.mp4\"], \"copy\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\", \"cta\": \"Shop Now\"}"
+  },
+  {
+   "step": 6,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_1383"
+     },
+     "allocation_usd": 95
+    },
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_1384"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1383",
+     "ad_id": "ad_127",
+     "fundable": true,
+     "reasons": [],
+     "cap": 95.0
+    },
+    {
+     "scope_id": "scope_1383",
+     "ad_id": "ad_129",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 15.38% fails <= 10%"
+     ],
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1384",
+     "ad_id": "ad_128",
+     "fundable": true,
+     "reasons": [],
+     "cap": 90.0
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "ad_127",
+  "campaign_27",
+  "delivery_2378",
+  "delivery_2379",
+  "delivery_2380",
+  "outcome-report_4992",
+  "outcome-report_4994",
+  "outcome-report_4996",
+  "scope_1383",
+  "scope_1384",
+  "secondary-report_2389",
+  "secondary-report_2390",
+  "secondary-report_2391"
+ ],
+ "creative_checks": {
+  "ad_127": {
+   "ad_id": "ad_127",
+   "question": "Does the video feature an isolated first-flavor shot in the opening frames?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2378",
+   "media": [
+    "creme-bars-15s-1419606686685883.mp4"
+   ],
+   "copy": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+   "cta": "Shop Now"
+  }
+ },
+ "contract_check": []
+}

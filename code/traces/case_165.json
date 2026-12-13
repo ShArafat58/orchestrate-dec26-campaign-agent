@@ -1,0 +1,226 @@
+{
+ "case_id": "case_165",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_135",
+     "ad_136"
+    ],
+    "cap_usd": 125.0,
+    "effective_on": "2026-10-05",
+    "source": "question"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The shared cap in force at cutoff (2026-10-06) is $125.00, published on 2026-10-05.",
+   "Individual ad limits in force: ad_135 max spend is $72.00, ad_136 max spend is $53.00."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_165",
+   "as_of": "2026-10-06",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_29\", \"brief\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified agent-change review.\\n- **Qualifying outcome** Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\\n\\n## Budget\\n\\n- **Total budget** USD 660"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1388\", \"region\": \"Northeast\", \"audience\": \"Developers setting up the assigned Cursor starter repo\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_2385\"], \"spend_usd\": 438.06, \"qualifying_outcomes\": 96, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.56, \"secondary\": \"46/506\", \"secondary_rate_pct\": 9.09, \"secondary_settles_on\": null, \"funnel\": {\"starter_review_opened\": 506}, \"outcome_reports\": [\"outcome-report_5006\"],"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have all the necessary limits, shared caps, and performance data to finish the analysis.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {
+     "ad_135": 4.56,
+     "ad_136": 7.3
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_135",
+       "ad_136"
+      ],
+      "cap_usd": 125.0
+     }
+    ],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "The shared cap in force at cutoff (2026-10-06) is $125.00, published on 2026-10-05.",
+     "Individual ad limits in force: ad_135 max spend is $72.00, ad_136 max spend is $53.00."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_135",
+       "ad_136"
+      ],
+      "cap_usd": 125.0,
+      "effective_on": "2026-10-05",
+      "source": "question"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The shared cap in force at cutoff (2026-10-06) is $125.00, published on 2026-10-05.",
+     "Individual ad limits in force: ad_135 max spend is $72.00, ad_136 max spend is $53.00."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1388"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_1389"
+     },
+     "allocation_usd": 53
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1388",
+     "ad_id": "ad_135",
+     "fundable": true,
+     "reasons": [],
+     "cap": 72.0
+    },
+    {
+     "scope_id": "scope_1389",
+     "ad_id": "ad_136",
+     "fundable": true,
+     "reasons": [],
+     "cap": 53.0
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_29",
+  "delivery_2385",
+  "delivery_2386",
+  "outcome-report_5006",
+  "outcome-report_5008",
+  "scope_1388",
+  "scope_1389",
+  "secondary-report_2396",
+  "secondary-report_2397"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

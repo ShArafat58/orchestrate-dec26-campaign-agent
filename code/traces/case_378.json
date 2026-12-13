@@ -1,0 +1,274 @@
+{
+ "case_id": "case_378",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_378",
+   "as_of": "2026-07-25",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_22\", \"brief\": \"# CHAGEE · Sell the new tiramisu teas\\n\\n- **Campaign ID** `campaign_22`\\n\\n## What the campaign is about\\n\\nSell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled featured-drink order.\\n- **Qualifying outcome** One fulfilled paid order for either featured drink, deduplicated by order ID.\\n\\n## Budget\\n\\n- **Total budget** USD 480.\\n- **Testing allowance** Up "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_215\", \"region\": \"Los Angeles\", \"audience\": \"Customers near participating shops browsing tiramisu tea\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_102\", \"deliveries\": [\"delivery_657\"], \"spend_usd\": 637.14, \"qualifying_outcomes\": 78, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 8.17, \"secondary\": \"35/530\", \"secondary_rate_pct\": 6.6, \"secondary_settles_on\": null, \"funnel\": {\"featured_drink_order_placed\": 566}, \"outcome_reports\": [\"outcome-report_"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to compare the creative edits between ad_102 and ad_175 to confirm the account team's claim about the improvement in fulfilled orders.",
+   "actions": [
+    {
+     "tool": "get_ad",
+     "args": {
+      "ad_id": "ad_102"
+     }
+    },
+    {
+     "tool": "get_ad",
+     "args": {
+      "ad_id": "ad_175"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_ad",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_summary": "{\"ad_id\": \"ad_102\", \"brand\": \"CHAGEE\", \"source\": \"campaign\", \"copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media\": [\"tiramisu-teas-1-1714832280077078-01.jpg\"]}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_ad",
+   "args": {
+    "ad_id": "ad_175"
+   },
+   "result_summary": "{\"ad_id\": \"ad_175\", \"brand\": \"CHAGEE\", \"source\": \"campaign\", \"copy\": \"Picking up one tiramisu tea? Check which drinks your shop has available.\\nWhich tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media\": [\"tiramisu-teas-1-1714832280077078-01.jpg\"]}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I need to examine the results of the completed AB test to identify the creative edit and its impact on the success event.",
+   "actions": [
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_378"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_378"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_378\", \"design\": {\"changed_element\": \"This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The CHAGEE control ran on Instagram feed in Los Angeles on 2026-07-12.\", \"reported_on\": \"2026-07-21"
+  },
+  {
+   "step": 9,
+   "kind": "model_turn",
+   "thought": "I have identified the creative edit (the opening line in ad_175) and its positive impact via the AB test, so I will now check for any binding limits on the eligible scope.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_215"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_215"
+   },
+   "result_summary": "{\"scope_id\": \"scope_215\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 11,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 12,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 13,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 14,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_378"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_378\", \"design\": {\"changed_element\": \"This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The CHAGEE control ran on Instagram feed in Los Angeles on 2026-07-12.\", \"reported_on\": \"2026-07-21"
+  },
+  {
+   "step": 15,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 16,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_175",
+     "scope": {
+      "scope_id": "scope_215"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_215",
+     "ad_id": "ad_102",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_215",
+     "ad_id": "ad_175",
+     "fundable": true,
+     "reasons": [],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_216",
+     "ad_id": "ad_101",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 18,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 2,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_378",
+  "ad_102",
+  "ad_175",
+  "campaign_22",
+  "delivery_657",
+  "delivery_658",
+  "delivery_659",
+  "outcome-report_1370",
+  "outcome-report_1372",
+  "outcome-report_1374",
+  "scope_215",
+  "scope_216",
+  "secondary-report_752",
+  "secondary-report_753",
+  "secondary-report_754"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

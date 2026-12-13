@@ -1,0 +1,277 @@
+{
+ "case_id": "case_61",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": "football-season first-app-session explainer",
+  "allowed_ads": [
+   "ad_64"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_61",
+   "as_of": "2026-09-17",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_14\", \"brief\": \"# DraftKings · Get football fans through their first app session\\n\\n- **Campaign ID** `campaign_14`\\n\\n## What the campaign is about\\n\\nGet eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per eligible first app open.\\n- **Qualifying outcome** One attributed first app open after an eligible new install.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to U"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1087\", \"region\": \"designated area A\", \"audience\": \"Eligible first-time app users following football\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 140.0, \"ad_id\": \"ad_63\", \"deliveries\": [\"delivery_1968\"], \"spend_usd\": 635.16, \"qualifying_outcomes\": 78, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 8.14, \"secondary\": \"6/360\", \"secondary_rate_pct\": 1.67, \"secondary_settles_on\": null, \"funnel\": {\"eligible_app_install\": 360}, \"outcome_reports\": [\"outcome-report_4136\"], \"se"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to inspect the creative of ad_64 (which mentions first session) to verify it meets the football-season first-app-session explainer requirement, and check limits for scope_1087.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_64",
+      "question": "Does this creative use a football-season first-app-session explainer?",
+      "delivery_id": "delivery_1969"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1087"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_64",
+    "question": "Does this creative use a football-season first-app-session explainer?",
+    "delivery_id": "delivery_1969"
+   },
+   "result_summary": "{\"ad_id\": \"ad_64\", \"question\": \"Does this creative use a football-season first-app-session explainer?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_1969\", \"media\": [\"football-season-app-1321092556798997.jpg\"], \"copy\": \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\", \"cta\": \"Install Now\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1087"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1087\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "guardrail",
+   "rule": "uninspected creative under a placement requirement",
+   "ad_id": "ad_63"
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_63",
+    "question": "Does the creative as served satisfy this requirement? football-season first-app-session explainer"
+   },
+   "result_summary": "{\"ad_id\": \"ad_63\", \"question\": \"Does the creative as served satisfy this requirement? football-season first-app-session explainer\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"battle-royale-app-1697032385453118.jpg\"], \"copy\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\", \"cta\": \"Install Now\"}"
+  },
+  {
+   "step": 11,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_64"
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": "football-season first-app-session explainer",
+    "allowed_ads": [
+     "ad_64"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1087"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1087",
+     "ad_id": "ad_63",
+     "fundable": false,
+     "reasons": [
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_1087",
+     "ad_id": "ad_64",
+     "fundable": true,
+     "reasons": [],
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_1088",
+     "ad_id": "ad_164",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 15,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "ad_63",
+  "ad_64",
+  "campaign_14",
+  "delivery_1968",
+  "delivery_1969",
+  "delivery_1970",
+  "outcome-report_4136",
+  "outcome-report_4138",
+  "outcome-report_4140",
+  "scope_1087",
+  "scope_1088",
+  "secondary-report_2035",
+  "secondary-report_2036",
+  "secondary-report_2037"
+ ],
+ "creative_checks": {
+  "ad_64": {
+   "ad_id": "ad_64",
+   "question": "Does this creative use a football-season first-app-session explainer?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_1969",
+   "media": [
+    "football-season-app-1321092556798997.jpg"
+   ],
+   "copy": "New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.",
+   "cta": "Install Now"
+  },
+  "ad_63": {
+   "ad_id": "ad_63",
+   "question": "Does the creative as served satisfy this requirement? football-season first-app-session explainer",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "battle-royale-app-1697032385453118.jpg"
+   ],
+   "copy": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+   "cta": "Install Now"
+  }
+ },
+ "contract_check": []
+}

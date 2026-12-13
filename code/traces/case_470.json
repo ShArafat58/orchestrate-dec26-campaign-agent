@@ -1,0 +1,187 @@
+{
+ "case_id": "case_470",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {
+   "ad_101": 5.85,
+   "ad_102": 7.1
+  },
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.6,
+  "single_block": true,
+  "block_prices": {
+   "scope_564|ad_101": 135.0,
+   "scope_564|ad_102": 135.0
+  },
+  "projection_rounding": true,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": true,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_470",
+   "as_of": "2026-07-24",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_22\", \"brief\": \"# CHAGEE · Sell the new tiramisu teas\\n\\n- **Campaign ID** `campaign_22`\\n\\n## What the campaign is about\\n\\nSell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled featured-drink order.\\n- **Qualifying outcome** One fulfilled paid order for either featured drink, deduplicated by order ID.\\n\\n## Budget\\n\\n- **Total budget** USD 480.\\n- **Testing allowance** Up "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_564\", \"region\": \"Los Angeles\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 135.0, \"ad_id\": \"ad_102\", \"deliveries\": [\"delivery_1172\"], \"spend_usd\": 988.47, \"qualifying_outcomes\": 108, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 9.15, \"secondary\": \"35/595\", \"secondary_rate_pct\": 5.88, \"secondary_settles_on\": null, \"funnel\": {\"featured_drink_order_placed\": 595}, \"outcome_reports\": [\"outcom"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 6,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 7,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {
+     "ad_101": 5.85,
+     "ad_102": 7.1
+    },
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.6,
+    "single_block": true,
+    "block_prices": {
+     "scope_564|ad_101": 135.0,
+     "scope_564|ad_102": 135.0
+    },
+    "projection_rounding": true,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": true,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 8,
+   "kind": "plan",
+   "mode": "single_block",
+   "allocations": [],
+   "unallocated": 135,
+   "verdicts": [
+    {
+     "scope_id": "scope_564",
+     "ad_id": "ad_102",
+     "fundable": true,
+     "reasons": [
+      "projected net value is not positive"
+     ],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_564",
+     "ad_id": "ad_101",
+     "fundable": true,
+     "reasons": [
+      "projected net value is not positive"
+     ],
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_565",
+     "ad_id": "ad_102",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "no signed block quote for this ad and scope"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 10,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_22",
+  "delivery_1172",
+  "delivery_1173",
+  "delivery_1174",
+  "outcome-report_2451",
+  "outcome-report_2452",
+  "outcome-report_2454",
+  "scope_564",
+  "scope_565",
+  "secondary-report_1241",
+  "secondary-report_1242",
+  "secondary-report_1243"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

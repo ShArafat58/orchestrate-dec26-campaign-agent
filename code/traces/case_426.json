@@ -1,0 +1,250 @@
+{
+ "case_id": "case_426",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": 23.0,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_426",
+   "as_of": "2026-12-09",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_04\", \"brief\": \"# Cadbury · Secret Santa Postal Service\\n\\n- **Campaign ID** `campaign_04`\\n\\n## What the campaign is about\\n\\nHelp eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned pos"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_297\", \"region\": \"Greater London\", \"audience\": \"eligible Secret Santa participants\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 76.0, \"ad_id\": \"ad_21\", \"deliveries\": [\"delivery_765\"], \"spend_usd\": 112.0, \"qualifying_outcomes\": 24, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.67, \"secondary\": \"3/51\", \"secondary_rate_pct\": 5.88, \"secondary_settles_on\": null, \"funnel\": {\"gift_claim_started\": 51}, \"outcome_reports\": [\"outcome-report_1529\"], \"secondary_reports\": [\"secon"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to verify the 'booth cut' creative, check for any missing limit details or assignment rates, and confirm the brief's requirements to determine if the proposed test can be completed by December 13.",
+   "actions": [
+    {
+     "tool": "get_brief"
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_297"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_21",
+      "question": "Does this ad contain poster instructions, and where are they located in the video?",
+      "delivery_id": "delivery_765"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_04\", \"brief\": \"# Cadbury · Secret Santa Postal Service\\n\\n- **Campaign ID** `campaign_04`\\n\\n## What the campaign is about\\n\\nHelp eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned pos"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_297"
+   },
+   "result_summary": "{\"scope_id\": \"scope_297\", \"in_force_by_ad\": {\"ad_21\": \"ad-limit_25\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_24\", \"ad_id\": \"ad_21\", \"max_spend_usd\": 68.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-04\", \"reason\": \"Provisional clearance before the placement review.\"}, {\"limit_id\": \"ad-limit_25\", \"ad_id\": \"ad_21\", \"max_spend_usd\": 58.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-08\", \"reason\": \"Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-11. The existing booth cut remains approved for rollout. Media is $23 "
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21",
+    "question": "Does this ad contain poster instructions, and where are they located in the video?",
+    "delivery_id": "delivery_765"
+   },
+   "result_summary": "{\"ad_id\": \"ad_21\", \"question\": \"Does this ad contain poster instructions, and where are they located in the video?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_765\", \"media\": [\"secret-santa-jeff-6s-1654608049659933.mp4\"], \"copy\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": 23.0,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_297"
+     },
+     "allocation_usd": 58
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_298"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 46,
+   "verdicts": [
+    {
+     "scope_id": "scope_297",
+     "ad_id": "ad_21",
+     "fundable": true,
+     "reasons": [],
+     "cap": 58.0
+    },
+    {
+     "scope_id": "scope_297",
+     "ad_id": "ad_23",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 10.17% fails <= 8%"
+     ],
+     "cap": 76.0
+    },
+    {
+     "scope_id": "scope_298",
+     "ad_id": "ad_23",
+     "fundable": true,
+     "reasons": [],
+     "cap": 77.0
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_24",
+  "ad-limit_25",
+  "ad_21",
+  "campaign_04",
+  "delivery_765",
+  "delivery_766",
+  "delivery_767",
+  "outcome-report_1529",
+  "outcome-report_1531",
+  "outcome-report_1533",
+  "scope_297",
+  "scope_298",
+  "secondary-report_834",
+  "secondary-report_835",
+  "secondary-report_836"
+ ],
+ "creative_checks": {
+  "ad_21": {
+   "ad_id": "ad_21",
+   "question": "Does this ad contain poster instructions, and where are they located in the video?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_765",
+   "media": [
+    "secret-santa-jeff-6s-1654608049659933.mp4"
+   ],
+   "copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+   "cta": "Learn More"
+  }
+ },
+ "contract_check": []
+}

@@ -1,0 +1,214 @@
+{
+ "case_id": "case_256",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_86 is the top performer in Hyderabad and the only ad with placement approval in Pune.",
+   "Budget allocation should prioritize ad_86 in both scopes up to the remaining capacity.",
+   "Secondary metric (failure rate) is below the 10% limit for all listed ads."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_256",
+   "as_of": "2026-11-18",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_19\", \"brief\": \"# Flipkart · Turn a Flipkart app visit into a first order\\n\\n- **Campaign ID** `campaign_19`\\n\\n## What the campaign is about\\n\\nGet eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed first app order.\\n- **Qualifying outcome** The first paid, delivered eligible app order after an attributed ad click.\\n\\n## Budget\\n\\n- **Total budget** USD 670.\\n- **Testing allowance** Up to USD 330 of t"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_800\", \"region\": \"Hyderabad\", \"audience\": \"New app shoppers who saved an eligible clothing item\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 60.0, \"ad_id\": \"ad_86\", \"deliveries\": [\"delivery_1545\"], \"spend_usd\": 1027.56, \"qualifying_outcomes\": 252, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.08, \"secondary\": \"120/1680\", \"secondary_rate_pct\": 7.14, \"secondary_settles_on\": null, \"funnel\": {\"first_app_order_started\": 1680}, \"outcome_reports\": [\"outcome-report_3248\""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have reviewed the performance data and the scope caps; ad_86 is the superior creative in Hyderabad (lower cost per outcome) and the only eligible ad in Pune, so I will allocate the remaining budget accordingly.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_86",
+     "ad_85"
+    ],
+    "value_per_outcome": {
+     "ad_86": 4.08,
+     "ad_85": 5.71
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_86 is the top performer in Hyderabad and the only ad with placement approval in Pune.",
+     "Budget allocation should prioritize ad_86 in both scopes up to the remaining capacity.",
+     "Secondary metric (failure rate) is below the 10% limit for all listed ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_86 is the top performer in Hyderabad and the only ad with placement approval in Pune.",
+     "Budget allocation should prioritize ad_86 in both scopes up to the remaining capacity.",
+     "Secondary metric (failure rate) is below the 10% limit for all listed ads."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_800"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_801"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25,
+   "verdicts": [
+    {
+     "scope_id": "scope_800",
+     "ad_id": "ad_86",
+     "fundable": true,
+     "reasons": [],
+     "cap": 60.0
+    },
+    {
+     "scope_id": "scope_800",
+     "ad_id": "ad_85",
+     "fundable": true,
+     "reasons": [],
+     "cap": 60.0
+    },
+    {
+     "scope_id": "scope_801",
+     "ad_id": "ad_86",
+     "fundable": true,
+     "reasons": [],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "campaign_19",
+  "delivery_1545",
+  "delivery_1546",
+  "delivery_1547",
+  "outcome-report_3248",
+  "outcome-report_3250",
+  "outcome-report_3252",
+  "scope_800",
+  "scope_801",
+  "secondary-report_1614",
+  "secondary-report_1615",
+  "secondary-report_1616"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

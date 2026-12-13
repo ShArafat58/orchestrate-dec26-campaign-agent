@@ -1,0 +1,321 @@
+{
+ "case_id": "case_126",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_198",
+   "ad_199"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_199": "The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+   "ad_198": "The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_126",
+   "as_of": "2026-02-06",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_24\", \"brief\": \"# Lovable · Get first-time builders to publish a working project\\n\\n- **Campaign ID** `campaign_24`\\n\\n## What the campaign is about\\n\\nHelp first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first published project.\\n- **Qualifying outcome** One first project published per builder, with the published URL and prescribed workflow verified.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to USD "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1120\", \"region\": \"Northeast\", \"audience\": \"First-time Lovable users checking whether their starter project works\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": true, \"scope_cap_usd\": 145.0, \"ad_id\": \"ad_199\", \"deliveries\": [\"delivery_2015\"], \"spend_usd\": 801.9, \"qualifying_outcomes\": 53, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 15.13, \"secondary\": \"36/558\", \"secondary_rate_pct\": 6.45, \"secondary_settles_on\": null, \"funnel\": {\"starter_project_created\": 558}, \"outcome_reports\": [\"outcom"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will inspect the creative for both candidate ads in the Northeast scope to see whether they show the original group-chat problem before introducing the build workflow in the played window.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_199",
+      "question": "Does the played video window show the original group-chat problem before introducing any build workflow?",
+      "delivery_id": "delivery_2015"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_198",
+      "question": "Does the played video window show the original group-chat problem before introducing any build workflow?",
+      "delivery_id": "delivery_2016"
+     }
+    },
+    {
+     "tool": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_126"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_199",
+    "question": "Does the played video window show the original group-chat problem before introducing any build workflow?",
+    "delivery_id": "delivery_2015"
+   },
+   "result_summary": "{\"ad_id\": \"ad_199\", \"question\": \"Does the played video window show the original group-chat problem before introducing any build workflow?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": \"00:00.0–00:05.2\", \"delivery_id\": \"delivery_2015\", \"media\": [\"tools-that-fit-15s-2671352843267916.mp4\"], \"copy\": \"Build the assigned starter workflow, check that it works, and verify the URL after you publish.\", \"cta\": null}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_198",
+    "question": "Does the played video window show the original group-chat problem before introducing any build workflow?",
+    "delivery_id": "delivery_2016"
+   },
+   "result_summary": "{\"ad_id\": \"ad_198\", \"question\": \"Does the played video window show the original group-chat problem before introducing any build workflow?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": \"00:06.3–00:11.5\", \"delivery_id\": \"delivery_2016\", \"media\": [\"tools-that-fit-15s-2671352843267916.mp4\"], \"copy\": \"Build the assigned starter workflow, check that it works, and verify the URL after you publish.\", \"cta\": null}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_126"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_126\", \"design\": {\"changed_element\": \"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"reported_on\": \"2026-02-05\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_2016\", \"ad_id\": \"ad_198\", \"scope_id\": \"scope_1120\", \"region\": \"Northeast\", \"audience\": \"First-time Lovable users checking whether their starter project works\", \"scope_eligi"
+  },
+  {
+   "step": 8,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 9,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_126"
+   },
+   "result_summary": "{\"comparison_id\": \"ab-test_126\", \"design\": {\"changed_element\": \"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"reported_on\": \"2026-02-05\"}, \"arms\": [{\"arm_id\": \"arm_01\", \"deliveries\": [{\"delivery_id\": \"delivery_2016\", \"ad_id\": \"ad_198\", \"scope_id\": \"scope_1120\", \"region\": \"Northeast\", \"audience\": \"First-time Lovable users checking whether their starter project works\", \"scope_eligi"
+  },
+  {
+   "step": 11,
+   "kind": "tool",
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2015"
+   },
+   "result_summary": "{\"delivery_id\": \"delivery_2015\", \"segments\": [{\"segment_id\": \"video-segment_546\", \"window\": \"00:00.0–00:01.7\", \"start_ms\": 0, \"end_ms\": 1663, \"playbacks_at_start\": 13099, \"playbacks_at_end\": 10348, \"retention_pct\": 79.0, \"cta_clicks\": 39, \"cta_clicks_per_100_starts\": 0.3}, {\"segment_id\": \"video-segment_547\", \"window\": \"00:01.7–00:03.7\", \"start_ms\": 1663, \"end_ms\": 3691, \"playbacks_at_start\": 10348, \"playbacks_at_end\": 8121, \"retention_pct\": 78.5, \"cta_clicks\": 66, \"cta_clicks_per_100_starts\": 0.64}, {\"segment_id\": \"video-segment_548\", \"window\": \"00:03.7–00:05.2\", \"start_ms\": 3691, \"end_ms\": 52"
+  },
+  {
+   "step": 12,
+   "kind": "tool",
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2016"
+   },
+   "result_summary": "{\"delivery_id\": \"delivery_2016\", \"segments\": [{\"segment_id\": \"video-segment_543\", \"window\": \"00:06.3–00:08.0\", \"start_ms\": 6300, \"end_ms\": 7963, \"playbacks_at_start\": 17299, \"playbacks_at_end\": 13666, \"retention_pct\": 79.0, \"cta_clicks\": 67, \"cta_clicks_per_100_starts\": 0.39}, {\"segment_id\": \"video-segment_544\", \"window\": \"00:08.0–00:10.0\", \"start_ms\": 7963, \"end_ms\": 9991, \"playbacks_at_start\": 13666, \"playbacks_at_end\": 10725, \"retention_pct\": 78.5, \"cta_clicks\": 112, \"cta_clicks_per_100_starts\": 0.82}, {\"segment_id\": \"video-segment_545\", \"window\": \"00:10.0–00:11.5\", \"start_ms\": 9991, \"end_m"
+  },
+  {
+   "step": 13,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_198",
+    "ad_199"
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_198",
+     "ad_199"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_199": "The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+     "ad_198": "The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 15,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_199",
+     "scope": {
+      "scope_id": "scope_1120"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1120",
+     "ad_id": "ad_199",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1120",
+     "ad_id": "ad_198",
+     "fundable": true,
+     "reasons": [],
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1121",
+     "ad_id": "ad_116",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 17,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 2,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "ab-test_126",
+  "ad_198",
+  "ad_199",
+  "campaign_24",
+  "delivery_2015",
+  "delivery_2016",
+  "delivery_2017",
+  "outcome-report_4238",
+  "outcome-report_5230",
+  "outcome-report_5231",
+  "scope_1120",
+  "scope_1121",
+  "secondary-report_2077",
+  "secondary-report_2078",
+  "secondary-report_2079",
+  "video-segment_543",
+  "video-segment_544",
+  "video-segment_545",
+  "video-segment_546",
+  "video-segment_547",
+  "video-segment_548"
+ ],
+ "creative_checks": {
+  "ad_199": {
+   "ad_id": "ad_199",
+   "question": "Does the played video window show the original group-chat problem before introducing any build workflow?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": "00:00.0–00:05.2",
+   "delivery_id": "delivery_2015",
+   "media": [
+    "tools-that-fit-15s-2671352843267916.mp4"
+   ],
+   "copy": "Build the assigned starter workflow, check that it works, and verify the URL after you publish.",
+   "cta": null
+  },
+  "ad_198": {
+   "ad_id": "ad_198",
+   "question": "Does the played video window show the original group-chat problem before introducing any build workflow?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": "00:06.3–00:11.5",
+   "delivery_id": "delivery_2016",
+   "media": [
+    "tools-that-fit-15s-2671352843267916.mp4"
+   ],
+   "copy": "Build the assigned starter workflow, check that it works, and verify the URL after you publish.",
+   "cta": null
+  }
+ },
+ "contract_check": []
+}

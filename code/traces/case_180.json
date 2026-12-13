@@ -1,0 +1,240 @@
+{
+ "case_id": "case_180",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": 26.0,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "scope_412 is ineligible and excluded from the buy.",
+   "ad_50 has a secondary rate of 8.0% which meets the <= 8% limit.",
+   "ad_51 has a secondary rate of 6.0% which also meets the <= 8% limit."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_180",
+   "as_of": "2026-12-20",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_11\", \"brief\": \"# Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\\n\\n- **Campaign ID** `campaign_11`\\n\\n## What the campaign is about\\n\\nSell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from fulfilled playset orders after returns and ad spend.\\n- **Qualifying outcome** One paid, fulfilled Barnes & Noble order containing"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_411\", \"region\": \"Northeast\", \"audience\": \"Parents and relatives checking store stock for the holiday\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_50\", \"deliveries\": [\"delivery_940\"], \"spend_usd\": 1048.08, \"qualifying_outcomes\": 209, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.01, \"secondary\": \"52/650\", \"secondary_rate_pct\": 8.0, \"secondary_settles_on\": null, \"funnel\": {\"playset_order_placed\": 664}, \"outcome_reports\": [\"outcome-report_1919\"], "
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "Inspect the creative and query performance to evaluate the eligible ads against the request constraints.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "scope_id": "scope_411"
+    },
+    {
+     "tool": "get_brief"
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_411\", \"region\": \"Northeast\", \"audience\": \"Parents and relatives checking store stock for the holiday\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_50\", \"deliveries\": [\"delivery_940\"], \"spend_usd\": 1048.08, \"qualifying_outcomes\": 209, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.01, \"secondary\": \"52/650\", \"secondary_rate_pct\": 8.0, \"secondary_settles_on\": null, \"funnel\": {\"playset_order_placed\": 664}, \"outcome_reports\": [\"outcome-report_1919\"], "
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_11\", \"brief\": \"# Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\\n\\n- **Campaign ID** `campaign_11`\\n\\n## What the campaign is about\\n\\nSell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from fulfilled playset orders after returns and ad spend.\\n- **Qualifying outcome** One paid, fulfilled Barnes & Noble order containing"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I have all the necessary performance data and brief details, so I can now finish and summarize the rules.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_50",
+     "ad_51"
+    ],
+    "value_per_outcome": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "shared_caps": [],
+    "exclude_scopes": [
+     "scope_412"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "scope_412 is ineligible and excluded from the buy.",
+     "ad_50 has a secondary rate of 8.0% which meets the <= 8% limit.",
+     "ad_51 has a secondary rate of 6.0% which also meets the <= 8% limit."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": 26.0,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "scope_412 is ineligible and excluded from the buy.",
+     "ad_50 has a secondary rate of 8.0% which meets the <= 8% limit.",
+     "ad_51 has a secondary rate of 6.0% which also meets the <= 8% limit."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_411"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_411",
+     "ad_id": "ad_50",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_411",
+     "ad_id": "ad_51",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_412",
+     "ad_id": "ad_50",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_11",
+  "delivery_940",
+  "delivery_941",
+  "delivery_942",
+  "outcome-report_1919",
+  "outcome-report_1921",
+  "outcome-report_1923",
+  "scope_411",
+  "scope_412",
+  "secondary-report_1009",
+  "secondary-report_1010",
+  "secondary-report_1011"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

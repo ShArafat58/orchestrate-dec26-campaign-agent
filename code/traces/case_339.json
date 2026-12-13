@@ -1,0 +1,241 @@
+{
+ "case_id": "case_339",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ],
+    "cap_usd": 125.0,
+    "effective_on": "2026-12-18",
+    "source": "model"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": 26.0,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "The discrepancy between orders placed and retained outcomes is due to the return window requirement; ad_50 has a lower cost per outcome ($3.51) compared to ad_51 ($4.56) while both meet the secondary metric limit of 8%."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_339",
+   "as_of": "2026-12-18",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_11\", \"brief\": \"# Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\\n\\n- **Campaign ID** `campaign_11`\\n\\n## What the campaign is about\\n\\nSell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\\n\\n## Success criteria\\n\\n- **Primary metric** Net contribution from fulfilled playset orders after returns and ad spend.\\n- **Qualifying outcome** One paid, fulfilled Barnes & Noble order containing"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_498\", \"region\": \"Northeast\", \"audience\": \"Parents and relatives checking store stock for the holiday\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_50\", \"deliveries\": [\"delivery_1072\"], \"spend_usd\": 1368.15, \"qualifying_outcomes\": 390, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.51, \"secondary\": \"91/1703\", \"secondary_rate_pct\": 5.34, \"secondary_settles_on\": null, \"funnel\": {\"playset_order_placed\": 1703}, \"outcome_reports\": [\"outcome-report_22"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have reviewed the performance data for the eligible scope (scope_498) and the two ads (ad_50 and ad_51) to determine where to allocate the remaining $125 budget based on the qualifying outcome (retained_eligible_playset_order) and the secondary metric (late_gift_delivery_rate).",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_50",
+     "ad_51"
+    ],
+    "value_per_outcome": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_50",
+       "ad_51"
+      ],
+      "cap_usd": 125.0
+     }
+    ],
+    "exclude_scopes": [
+     "scope_499"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "The discrepancy between orders placed and retained outcomes is due to the return window requirement; ad_50 has a lower cost per outcome ($3.51) compared to ad_51 ($4.56) while both meet the secondary metric limit of 8%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_50",
+       "ad_51"
+      ],
+      "cap_usd": 125.0,
+      "effective_on": "2026-12-18",
+      "source": "model"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": 26.0,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "The discrepancy between orders placed and retained outcomes is due to the return window requirement; ad_50 has a lower cost per outcome ($3.51) compared to ad_51 ($4.56) while both meet the secondary metric limit of 8%."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_498"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_498",
+     "ad_id": "ad_50",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_498",
+     "ad_id": "ad_51",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_499",
+     "ad_id": "ad_50",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer_check",
+   "problems": [
+    "first sentence recommends ['ad_51'] which the plan does not fund"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 9,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 10,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_11",
+  "delivery_1072",
+  "delivery_1073",
+  "delivery_1074",
+  "outcome-report_2223",
+  "outcome-report_2225",
+  "outcome-report_2228",
+  "scope_498",
+  "scope_499",
+  "secondary-report_1141",
+  "secondary-report_1142",
+  "secondary-report_1143"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

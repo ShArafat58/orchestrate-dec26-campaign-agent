@@ -1,0 +1,271 @@
+{
+ "case_id": "case_625",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_76"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_76": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+   "ad_75": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_625",
+   "as_of": "2026-04-24",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_17\", \"brief\": \"# Renault · Get small fleets to a Kangoo test drive\\n\\n- **Campaign ID** `campaign_17`\\n\\n## What the campaign is about\\n\\nGet owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per attended eligible test drive.\\n- **Qualifying outcome** One attended test drive in the featured trim per eligible business.\\n\\n## Budget\\n\\n- **Total budget** USD 810.\\n- **Testing allowance** Up to USD 420 of the to"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1375\", \"region\": \"Greater London\", \"audience\": \"Local tradespeople weighing an electric van test drive\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_75\", \"deliveries\": [\"delivery_2366\"], \"spend_usd\": 376.3, \"qualifying_outcomes\": 60, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 6.27, \"secondary\": \"35/250\", \"secondary_rate_pct\": 14.0, \"secondary_settles_on\": null, \"funnel\": {\"test_drive_booked\": 250}, \"outcome_reports\": [\"outcome-report_4968\"], "
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to check if the candidate ads in the Greater London scope (ad_75 and ad_76) meet the signed creative requirements: using 'Book Now' as the CTA, showing the exact E-Tech Electric trim in the artwork, and including a participating-dealer invitation.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_75",
+      "question": "Does this ad use 'Book Now' as the CTA and show the exact E-Tech Electric trim in the artwork itself, and include a participating-dealer invitation?",
+      "delivery_id": "delivery_2366"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_76",
+      "question": "Does this ad use 'Book Now' as the CTA and show the exact E-Tech Electric trim in the artwork itself, and include a participating-dealer invitation?",
+      "delivery_id": "delivery_2367"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75",
+    "question": "Does this ad use 'Book Now' as the CTA and show the exact E-Tech Electric trim in the artwork itself, and include a participating-dealer invitation?",
+    "delivery_id": "delivery_2366"
+   },
+   "result_summary": "{\"ad_id\": \"ad_75\", \"question\": \"Does this ad use 'Book Now' as the CTA and show the exact E-Tech Electric trim in the artwork itself, and include a participating-dealer invitation?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2366\", \"media\": [\"discover-kangoo-28046608111677272.jpg\"], \"copy\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\", \"cta\": \"Learn More\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76",
+    "question": "Does this ad use 'Book Now' as the CTA and show the exact E-Tech Electric trim in the artwork itself, and include a participating-dealer invitation?",
+    "delivery_id": "delivery_2367"
+   },
+   "result_summary": "{\"ad_id\": \"ad_76\", \"question\": \"Does this ad use 'Book Now' as the CTA and show the exact E-Tech Electric trim in the artwork itself, and include a participating-dealer invitation?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2367\", \"media\": [\"kangoo-electric-test-drive-958576530566999.jpg\"], \"copy\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\", \"cta\": \"Book Now\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_76"
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_76"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_76": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+     "ad_75": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_1375"
+     },
+     "allocation_usd": 128
+    }
+   ],
+   "unallocated": 27,
+   "verdicts": [
+    {
+     "scope_id": "scope_1375",
+     "ad_id": "ad_75",
+     "fundable": false,
+     "reasons": [
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1375",
+     "ad_id": "ad_76",
+     "fundable": true,
+     "reasons": [],
+     "cap": 128.0
+    },
+    {
+     "scope_id": "scope_1376",
+     "ad_id": "ad_169",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ad_75",
+  "ad_76",
+  "campaign_17",
+  "delivery_2366",
+  "delivery_2367",
+  "delivery_2368",
+  "outcome-report_4968",
+  "outcome-report_4970",
+  "outcome-report_4972",
+  "scope_1375",
+  "scope_1376",
+  "secondary-report_2377",
+  "secondary-report_2378",
+  "secondary-report_2379"
+ ],
+ "creative_checks": {
+  "ad_75": {
+   "ad_id": "ad_75",
+   "question": "Does this ad use 'Book Now' as the CTA and show the exact E-Tech Electric trim in the artwork itself, and include a participating-dealer invitation?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2366",
+   "media": [
+    "discover-kangoo-28046608111677272.jpg"
+   ],
+   "copy": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+   "cta": "Learn More"
+  },
+  "ad_76": {
+   "ad_id": "ad_76",
+   "question": "Does this ad use 'Book Now' as the CTA and show the exact E-Tech Electric trim in the artwork itself, and include a participating-dealer invitation?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2367",
+   "media": [
+    "kangoo-electric-test-drive-958576530566999.jpg"
+   ],
+   "copy": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.",
+   "cta": "Book Now"
+  }
+ },
+ "contract_check": []
+}

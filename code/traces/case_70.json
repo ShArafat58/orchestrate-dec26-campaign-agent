@@ -1,0 +1,241 @@
+{
+ "case_id": "case_70",
+ "constraints": {
+  "min_outcomes": 8,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_93 has a signed limit of $62 max spend (ad-limit_73, effective 2026-09-22).",
+   "ad_92 has no limit in force.",
+   "Both ads are in the single eligible scope (scope_351, California, iOS, 55+, facebook_feed).",
+   "ad_92: 19 outcomes at $4.18 CPO, 7.89% return rate (3/38).",
+   "ad_93: 10 outcomes at $7.95 CPO, 7.69% return rate (3/39).",
+   "Both ads meet the 8-outcome minimum for proven options.",
+   "Secondary metric (return rate) must be ≤10%; both ads are under that threshold.",
+   "Budget is $125; ad_93 is capped at $62 total spend, so at most $62 can go to ad_93."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_70",
+   "as_of": "2026-09-23",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_20\", \"brief\": \"# Nike · Sell the Air Monarch IV on and off the field\\n\\n- **Campaign ID** `campaign_20`\\n\\n## What the campaign is about\\n\\nSell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Air Monarch IV order.\\n- **Qualifying outcome** One Air Monarch IV order paid, fulfilled and retained after the exercise return window.\\n\\n## Budget\\n\\n- **Total budget** USD 540.\\n- **Testing allowance** Up to USD 270 of the total.\\n- **De"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_351\", \"region\": \"California\", \"audience\": \"Air Monarch IV visitors who opened the size guide\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": true, \"scope_cap_usd\": null, \"ad_id\": \"ad_92\", \"deliveries\": [\"delivery_846\"], \"spend_usd\": 79.45, \"qualifying_outcomes\": 19, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.18, \"secondary\": \"3/38\", \"secondary_rate_pct\": 7.89, \"secondary_settles_on\": null, \"funnel\": {\"air_monarch_order_placed\": 38}, \"outcome_reports\": [\"outcome-report_1703\"], \"secondary_"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to read the full brief and check the limits in force for the eligible scope to confirm what binds at the cutoff.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_351"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_20\", \"brief\": \"# Nike · Sell the Air Monarch IV on and off the field\\n\\n- **Campaign ID** `campaign_20`\\n\\n## What the campaign is about\\n\\nSell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per retained Air Monarch IV order.\\n- **Qualifying outcome** One Air Monarch IV order paid, fulfilled and retained after the exercise return window.\\n\\n## Budget\\n\\n- **Total budget** USD 540.\\n- **Testing allowance** Up to USD 270 of the total.\\n- **De"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_351"
+   },
+   "result_summary": "{\"scope_id\": \"scope_351\", \"in_force_by_ad\": {\"ad_93\": \"ad-limit_73\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_73\", \"ad_id\": \"ad_93\", \"max_spend_usd\": 62.0, \"remaining_capacity\": null, \"effective_on\": \"2026-09-22\", \"reason\": \"Current approved ceiling for this delivery line.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "The request has no creative requirement, no test, no fixed options, and no reference delivery. I have the brief, the limits, and the performance data. I can finish now.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": 8,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "value_per_outcome": {},
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_93"
+      ],
+      "cap_usd": 62.0
+     }
+    ],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": null,
+    "notes": [
+     "ad_93 has a signed limit of $62 max spend (ad-limit_73, effective 2026-09-22).",
+     "ad_92 has no limit in force.",
+     "Both ads are in the single eligible scope (scope_351, California, iOS, 55+, facebook_feed).",
+     "ad_92: 19 outcomes at $4.18 CPO, 7.89% return rate (3/38).",
+     "ad_93: 10 outcomes at $7.95 CPO, 7.69% return rate (3/39).",
+     "Both ads meet the 8-outcome minimum for proven options.",
+     "Secondary metric (return rate) must be ≤10%; both ads are under that threshold.",
+     "Budget is $125; ad_93 is capped at $62 total spend, so at most $62 can go to ad_93."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": 8,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_93 has a signed limit of $62 max spend (ad-limit_73, effective 2026-09-22).",
+     "ad_92 has no limit in force.",
+     "Both ads are in the single eligible scope (scope_351, California, iOS, 55+, facebook_feed).",
+     "ad_92: 19 outcomes at $4.18 CPO, 7.89% return rate (3/38).",
+     "ad_93: 10 outcomes at $7.95 CPO, 7.69% return rate (3/39).",
+     "Both ads meet the 8-outcome minimum for proven options.",
+     "Secondary metric (return rate) must be ≤10%; both ads are under that threshold.",
+     "Budget is $125; ad_93 is capped at $62 total spend, so at most $62 can go to ad_93."
+    ]
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_351"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_351",
+     "ad_id": "ad_92",
+     "fundable": true,
+     "reasons": [],
+     "cap": null
+    },
+    {
+     "scope_id": "scope_351",
+     "ad_id": "ad_93",
+     "fundable": true,
+     "reasons": [],
+     "cap": 62.0
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 9
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_73",
+  "campaign_20",
+  "delivery_846",
+  "delivery_847",
+  "outcome-report_1701",
+  "outcome-report_1703",
+  "scope_351",
+  "secondary-report_915",
+  "secondary-report_916"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

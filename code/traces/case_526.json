@@ -1,0 +1,233 @@
+{
+ "case_id": "case_526",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_526",
+   "as_of": "2026-10-15",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_21\", \"brief\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campaign is about\\n\\nTurn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first app order.\\n- **Qualifying outcome** One paid, fulfilled first order after an attributed new installation.\\n\\n## Budget\\n\\n- **Total budget** USD 740.\\n- **Testing allo"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_990\", \"region\": \"Colorado\", \"audience\": \"Early-access subscribers with no PUMA app purchase\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 65.0, \"ad_id\": \"ad_98\", \"deliveries\": [\"delivery_1821\"], \"spend_usd\": 903.87, \"qualifying_outcomes\": 88, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 10.27, \"secondary\": \"66/834\", \"secondary_rate_pct\": 7.91, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_app_install\": 834}, \"outcome_reports\": [\"outcome-report_3826\"], \"sec"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to identify the best performing creative and check for available capacity and eligibility in the approved markets.",
+   "actions": [
+    {
+     "tool": "query_performance"
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_990"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_991"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_990\", \"region\": \"Colorado\", \"audience\": \"Early-access subscribers with no PUMA app purchase\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 65.0, \"ad_id\": \"ad_98\", \"deliveries\": [\"delivery_1821\"], \"spend_usd\": 903.87, \"qualifying_outcomes\": 88, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 10.27, \"secondary\": \"66/834\", \"secondary_rate_pct\": 7.91, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_app_install\": 834}, \"outcome_reports\": [\"outcome-report_3826\"], \"sec"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_990"
+   },
+   "result_summary": "{\"scope_id\": \"scope_990\", \"in_force_by_ad\": {\"ad_97\": \"ad-limit_407\", \"ad_98\": \"ad-limit_406\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_406\", \"ad_id\": \"ad_98\", \"max_spend_usd\": 65.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-14\", \"reason\": \"Placement approval for this variant and segment.\"}, {\"limit_id\": \"ad-limit_407\", \"ad_id\": \"ad_97\", \"max_spend_usd\": 65.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-14\", \"reason\": \"Placement approval for this variant and segment.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_991"
+   },
+   "result_summary": "{\"scope_id\": \"scope_991\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 10,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_990"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_991"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 30,
+   "verdicts": [
+    {
+     "scope_id": "scope_990",
+     "ad_id": "ad_98",
+     "fundable": true,
+     "reasons": [],
+     "cap": 65.0
+    },
+    {
+     "scope_id": "scope_990",
+     "ad_id": "ad_97",
+     "fundable": true,
+     "reasons": [],
+     "cap": 65.0
+    },
+    {
+     "scope_id": "scope_991",
+     "ad_id": "ad_98",
+     "fundable": true,
+     "reasons": [],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_406",
+  "ad-limit_407",
+  "campaign_21",
+  "delivery_1821",
+  "delivery_1822",
+  "delivery_1823",
+  "outcome-report_3826",
+  "outcome-report_3828",
+  "outcome-report_3830",
+  "scope_990",
+  "scope_991",
+  "secondary-report_1890",
+  "secondary-report_1891",
+  "secondary-report_1892"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

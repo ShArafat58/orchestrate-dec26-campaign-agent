@@ -1,0 +1,283 @@
+{
+ "case_id": "case_601",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": "delivery_2348",
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": true,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_601",
+   "as_of": "2026-06-06",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_03\", \"brief\": \"# Starbucks · From ad click to first app order\\n\\n- **Campaign ID** `campaign_03`\\n\\n## What the campaign is about\\n\\nGet adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compa"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1361\", \"region\": \"Seattle\", \"audience\": \"New iPhone customers checking the Starbucks Rewards offer\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_13\", \"deliveries\": [\"delivery_2345\"], \"spend_usd\": 732.72, \"qualifying_outcomes\": 160, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.58, \"secondary\": \"24/368\", \"secondary_rate_pct\": 6.52, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_install\": 368}, \"outcome_reports\": [\"outcome-report_4924\"], "
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to evaluate the reference delivery for benchmarking, check peer ads for creative inspiration, and look for any binding limit notes for the eligible scope.",
+   "actions": [
+    {
+     "tool": "get_reference_delivery",
+     "args": {
+      "delivery_id": "delivery_2348"
+     }
+    },
+    {
+     "tool": "get_peer_ads",
+     "args": {}
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1361"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2348"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2348\", \"scope_id\": \"scope_1360\", \"delivery_date\": \"2026-05-26\", \"impressions\": 32242, \"clicks\": 1134, \"interactions\": 1554, \"video_starts\": null, \"spend_usd\": 486.43, \"ad_id\": \"ad_17\"}, \"ad_source\": \"peer\", \"brand\": \"Dunkin’\", \"ad_copy\": \"Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.\", \"scope\": {\"scope_id\": \"scope_1360\", \"case_id\": null, \"region\": \"Seattle\", \"audience\": \"New iPhone customers checking the Starbucks Rewards offer\", \"channel\": \"facebook_feed\", \"device\": \"mobile\","
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_peer_ads",
+   "args": {},
+   "result_summary": "{\"peer_ads\": []}"
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1361"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1361\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "I need to compare the Dunkin' reference delivery's outcome definition with the client's to see if it's a valid benchmark, and then determine which client ad is most efficient for the budget.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {
+      "scope_id": "scope_1361"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1361"
+   },
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1361\", \"region\": \"Seattle\", \"audience\": \"New iPhone customers checking the Starbucks Rewards offer\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_13\", \"deliveries\": [\"delivery_2345\"], \"spend_usd\": 732.72, \"qualifying_outcomes\": 160, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.58, \"secondary\": \"24/368\", \"secondary_rate_pct\": 6.52, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_install\": 368}, \"outcome_reports\": [\"outcome-report_4924\"], "
+  },
+  {
+   "step": 10,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 11,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 12,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 13,
+   "kind": "tool",
+   "tool": "get_reference_delivery",
+   "args": {
+    "delivery_id": "delivery_2348"
+   },
+   "result_summary": "{\"delivery\": {\"delivery_id\": \"delivery_2348\", \"scope_id\": \"scope_1360\", \"delivery_date\": \"2026-05-26\", \"impressions\": 32242, \"clicks\": 1134, \"interactions\": 1554, \"video_starts\": null, \"spend_usd\": 486.43, \"ad_id\": \"ad_17\"}, \"ad_source\": \"peer\", \"brand\": \"Dunkin’\", \"ad_copy\": \"Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.\", \"scope\": {\"scope_id\": \"scope_1360\", \"case_id\": null, \"region\": \"Seattle\", \"audience\": \"New iPhone customers checking the Starbucks Rewards offer\", \"channel\": \"facebook_feed\", \"device\": \"mobile\","
+  },
+  {
+   "step": 14,
+   "kind": "tool",
+   "tool": "get_peer_ads",
+   "args": {},
+   "result_summary": "{\"peer_ads\": []}"
+  },
+  {
+   "step": 15,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": "delivery_2348",
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": true,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 16,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_1361"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1361",
+     "ad_id": "ad_13",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1361",
+     "ad_id": "ad_12",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1362",
+     "ad_id": "ad_12",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_13"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 18,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_13"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 19,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 20,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 11
+  }
+ ],
+ "viewed_sources": [
+  "campaign_03",
+  "delivery_2345",
+  "delivery_2346",
+  "delivery_2347",
+  "delivery_2348",
+  "outcome-report_4924",
+  "outcome-report_4926",
+  "outcome-report_4928",
+  "scope_1361",
+  "scope_1362",
+  "secondary-report_2359",
+  "secondary-report_2360",
+  "secondary-report_2361"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

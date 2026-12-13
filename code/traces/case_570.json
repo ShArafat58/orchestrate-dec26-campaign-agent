@@ -1,0 +1,282 @@
+{
+ "case_id": "case_570",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": [
+   "ad_13"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {
+   "ad_12": "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.",
+   "ad_13": "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
+  },
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_570",
+   "as_of": "2026-06-04",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_03\", \"brief\": \"# Starbucks · From ad click to first app order\\n\\n- **Campaign ID** `campaign_03`\\n\\n## What the campaign is about\\n\\nGet adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compa"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1335\", \"region\": \"Seattle\", \"audience\": \"iPhone users looking for coffee they can order ahead\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_13\", \"deliveries\": [\"delivery_2312\"], \"spend_usd\": 732.08, \"qualifying_outcomes\": 104, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.04, \"secondary\": \"24/306\", \"secondary_rate_pct\": 7.84, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_install\": 306}, \"outcome_reports\": [\"outcome-report_4857\"], \"se"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to determine which ad meets the signed placement requirement of being caption-only (no image or video) and including a pickup-time promise in the copy.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_13",
+      "question": "Does this ad have any attached image or video?",
+      "delivery_id": "delivery_2312"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_12",
+      "question": "Does this ad have any attached image or video?",
+      "delivery_id": "delivery_2313"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13",
+    "question": "Does this ad have any attached image or video?",
+    "delivery_id": "delivery_2312"
+   },
+   "result_summary": "{\"ad_id\": \"ad_13\", \"question\": \"Does this ad have any attached image or video?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": \"00:00.0–00:10.0\", \"delivery_id\": \"delivery_2312\", \"media\": [\"scheduled-pickup-1094349916323568.mp4\"], \"copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12",
+    "question": "Does this ad have any attached image or video?",
+    "delivery_id": "delivery_2313"
+   },
+   "result_summary": "{\"ad_id\": \"ad_12\", \"question\": \"Does this ad have any attached image or video?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2313\", \"media\": [], \"copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2312"
+   },
+   "result_summary": "{\"delivery_id\": \"delivery_2312\", \"segments\": [{\"segment_id\": \"video-segment_460\", \"window\": \"00:00.0–00:03.0\", \"start_ms\": 0, \"end_ms\": 3000, \"playbacks_at_start\": 12736, \"playbacks_at_end\": 7911, \"retention_pct\": 62.1, \"cta_clicks\": 54, \"cta_clicks_per_100_starts\": 0.42}, {\"segment_id\": \"video-segment_461\", \"window\": \"00:03.0–00:04.0\", \"start_ms\": 3000, \"end_ms\": 4000, \"playbacks_at_start\": 7911, \"playbacks_at_end\": 7231, \"retention_pct\": 91.4, \"cta_clicks\": 83, \"cta_clicks_per_100_starts\": 1.05}, {\"segment_id\": \"video-segment_462\", \"window\": \"00:04.0–00:07.8\", \"start_ms\": 4000, \"end_ms\": 780"
+  },
+  {
+   "step": 10,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_13"
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_13"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {
+     "ad_12": "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.",
+     "ad_13": "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
+    },
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 12,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_1335"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1335",
+     "ad_id": "ad_13",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1335",
+     "ad_id": "ad_12",
+     "fundable": false,
+     "reasons": [
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1336",
+     "ad_id": "ad_146",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 14,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 12
+  }
+ ],
+ "viewed_sources": [
+  "ad_12",
+  "ad_13",
+  "campaign_03",
+  "delivery_2312",
+  "delivery_2313",
+  "delivery_2314",
+  "outcome-report_4857",
+  "outcome-report_4859",
+  "outcome-report_4861",
+  "scope_1335",
+  "scope_1336",
+  "secondary-report_2329",
+  "secondary-report_2330",
+  "secondary-report_2331",
+  "video-segment_460",
+  "video-segment_461",
+  "video-segment_462",
+  "video-segment_499"
+ ],
+ "creative_checks": {
+  "ad_13": {
+   "ad_id": "ad_13",
+   "question": "Does this ad have any attached image or video?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": "00:00.0–00:10.0",
+   "delivery_id": "delivery_2312",
+   "media": [
+    "scheduled-pickup-1094349916323568.mp4"
+   ],
+   "copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+   "cta": "Install Now"
+  },
+  "ad_12": {
+   "ad_id": "ad_12",
+   "question": "Does this ad have any attached image or video?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2313",
+   "media": [],
+   "copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+   "cta": "Install Now"
+  }
+ },
+ "contract_check": []
+}

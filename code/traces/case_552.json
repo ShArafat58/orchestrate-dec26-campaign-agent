@@ -1,0 +1,273 @@
+{
+ "case_id": "case_552",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_552",
+   "as_of": "2026-09-16",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_14\", \"brief\": \"# DraftKings · Get football fans through their first app session\\n\\n- **Campaign ID** `campaign_14`\\n\\n## What the campaign is about\\n\\nGet eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per eligible first app open.\\n- **Qualifying outcome** One attributed first app open after an eligible new install.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to U"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1013\", \"region\": \"designated area A\", \"audience\": \"Eligible adults exploring their first fantasy football app\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 70.0, \"ad_id\": \"ad_63\", \"deliveries\": [\"delivery_1858\"], \"spend_usd\": 1118.74, \"qualifying_outcomes\": 210, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.33, \"secondary\": \"14/546\", \"secondary_rate_pct\": 2.56, \"secondary_settles_on\": null, \"funnel\": {\"eligible_app_install\": 546}, \"outcome_reports\": [\"outcome-report"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to determine which creative is the best performer for 'eligible attributed first app opens' and identify the available budget room in the approved markets where that creative has supporting delivery results.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "scope_id": "scope_1013"
+    },
+    {
+     "tool": "query_performance",
+     "scope_id": "scope_1014"
+    },
+    {
+     "tool": "get_limits",
+     "scope_id": "scope_1013"
+    },
+    {
+     "tool": "get_limits",
+     "scope_id": "scope_1014"
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1013\", \"region\": \"designated area A\", \"audience\": \"Eligible adults exploring their first fantasy football app\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 70.0, \"ad_id\": \"ad_63\", \"deliveries\": [\"delivery_1858\"], \"spend_usd\": 1118.74, \"qualifying_outcomes\": 210, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.33, \"secondary\": \"14/546\", \"secondary_rate_pct\": 2.56, \"secondary_settles_on\": null, \"funnel\": {\"eligible_app_install\": 546}, \"outcome_reports\": [\"outcome-report"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {},
+   "result_summary": "{\"error\": \"bad arguments for get_limits: tool_get_limits() missing 1 required positional argument: 'scope_id'\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_turn",
+   "thought": "I need to check the limits for both scopes to determine if there is any available room for funding.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1013"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1014"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 8,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1013"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1013\", \"in_force_by_ad\": {\"ad_63\": \"ad-limit_424\", \"ad_64\": \"ad-limit_425\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_424\", \"ad_id\": \"ad_63\", \"max_spend_usd\": 70.0, \"remaining_capacity\": null, \"effective_on\": \"2026-09-15\", \"reason\": \"Placement approval for this variant and segment.\"}, {\"limit_id\": \"ad-limit_425\", \"ad_id\": \"ad_64\", \"max_spend_usd\": 70.0, \"remaining_capacity\": null, \"effective_on\": \"2026-09-15\", \"reason\": \"Placement approval for this variant and segment.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1014"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1014\", \"in_force_by_ad\": {}, \"visible_limits\": [], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 10,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 11,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 12,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 13,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1013"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1014"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 35,
+   "verdicts": [
+    {
+     "scope_id": "scope_1013",
+     "ad_id": "ad_63",
+     "fundable": true,
+     "reasons": [],
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_1013",
+     "ad_id": "ad_64",
+     "fundable": true,
+     "reasons": [],
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_1014",
+     "ad_id": "ad_64",
+     "fundable": true,
+     "reasons": [],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_64",
+    "rationale does not name funded ad_63"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 15,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_64",
+    "rationale does not name funded ad_63"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 16,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 17,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_424",
+  "ad-limit_425",
+  "campaign_14",
+  "delivery_1858",
+  "delivery_1859",
+  "delivery_1860",
+  "outcome-report_3905",
+  "outcome-report_3907",
+  "outcome-report_3909",
+  "scope_1013",
+  "scope_1014",
+  "secondary-report_1927",
+  "secondary-report_1928",
+  "secondary-report_1929"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

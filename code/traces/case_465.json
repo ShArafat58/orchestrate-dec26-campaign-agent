@@ -1,0 +1,287 @@
+{
+ "case_id": "case_465",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_465",
+   "as_of": "2026-11-04",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_08\", \"brief\": \"# Apple · Get more shoppers to price a phone trade-in\\n\\n- **Campaign ID** `campaign_08`\\n\\n## What the campaign is about\\n\\nEncourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed eligible trade-in estimate.\\n- **Qualifying outcome** Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.\\n\\n## Budget\\n\\n- **Total budget** USD 780.\\n- **Te"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1431\", \"region\": \"California\", \"audience\": \"Phone owners checking an upgrade trade-in estimate\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_37\", \"deliveries\": [\"delivery_2438\"], \"spend_usd\": 1336.8, \"qualifying_outcomes\": 190, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.04, \"secondary\": \"40/640\", \"secondary_rate_pct\": 6.25, \"secondary_settles_on\": null, \"funnel\": {\"trade_in_estimate_started\": 640}, \"outcome_reports\": [\"outcome-report_5112\"],"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will check the campaign brief to see if there is a specific value per outcome or any other binding rules not mentioned in the overview.",
+   "actions": [
+    {
+     "tool": "get_brief",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_08\", \"brief\": \"# Apple · Get more shoppers to price a phone trade-in\\n\\n- **Campaign ID** `campaign_08`\\n\\n## What the campaign is about\\n\\nEncourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed eligible trade-in estimate.\\n- **Qualifying outcome** Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.\\n\\n## Budget\\n\\n- **Total budget** USD 780.\\n- **Te"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I have the performance data and limits for the ads in the two markets, but I will call query_performance to ensure no other eligible ads exist in these scopes before finalizing the allocation.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 7,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1431\", \"region\": \"California\", \"audience\": \"Phone owners checking an upgrade trade-in estimate\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 155.0, \"ad_id\": \"ad_37\", \"deliveries\": [\"delivery_2438\"], \"spend_usd\": 1336.8, \"qualifying_outcomes\": 190, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 7.04, \"secondary\": \"40/640\", \"secondary_rate_pct\": 6.25, \"secondary_settles_on\": null, \"funnel\": {\"trade_in_estimate_started\": 640}, \"outcome_reports\": [\"outcome-report_5112\"],"
+  },
+  {
+   "step": 8,
+   "kind": "model_turn",
+   "thought": "I need to determine the optimal spend split for $155 across California and New York, considering the current performance and ad limits, and evaluate the proposed creative test.",
+   "actions": [
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1431"
+     }
+    },
+    {
+     "tool": "get_limits",
+     "args": {
+      "scope_id": "scope_1432"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 9,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1431"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1431\", \"in_force_by_ad\": {\"ad_37\": \"ad-limit_586\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_585\", \"ad_id\": \"ad_37\", \"max_spend_usd\": 72.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-28\", \"reason\": \"Earlier provisional allocation limit.\"}, {\"limit_id\": \"ad-limit_586\", \"ad_id\": \"ad_37\", \"max_spend_usd\": 57.0, \"remaining_capacity\": null, \"effective_on\": \"2026-11-03\", \"reason\": \"Current signed spend clearance for this placement.\"}], \"not_yet_effective\": [{\"limit_id\": \"ad-limit_588\", \"ad_id\": \"ad_37\", \"max_spend_usd\": 155.0, \"effective_on\": \"2026-11-09\", \"reason\": \"N"
+  },
+  {
+   "step": 10,
+   "kind": "tool",
+   "tool": "get_limits",
+   "args": {
+    "scope_id": "scope_1432"
+   },
+   "result_summary": "{\"scope_id\": \"scope_1432\", \"in_force_by_ad\": {\"ad_38\": \"ad-limit_587\"}, \"visible_limits\": [{\"limit_id\": \"ad-limit_587\", \"ad_id\": \"ad_38\", \"max_spend_usd\": 88.0, \"remaining_capacity\": null, \"effective_on\": \"2026-11-03\", \"reason\": \"Current signed spend clearance for this placement.\"}], \"not_yet_effective\": []}"
+  },
+  {
+   "step": 11,
+   "kind": "model_turn",
+   "thought": "",
+   "actions": null,
+   "finished": false
+  },
+  {
+   "step": 12,
+   "kind": "loop_stop",
+   "reason": "model returned no actions and no finish"
+  },
+  {
+   "step": 13,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 14,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 15,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_37",
+     "scope": {
+      "scope_id": "scope_1431"
+     },
+     "allocation_usd": 57
+    },
+    {
+     "ad_variant_id": "ad_38",
+     "scope": {
+      "scope_id": "scope_1432"
+     },
+     "allocation_usd": 88
+    }
+   ],
+   "unallocated": 10,
+   "verdicts": [
+    {
+     "scope_id": "scope_1431",
+     "ad_id": "ad_37",
+     "fundable": true,
+     "reasons": [],
+     "cap": 57.0
+    },
+    {
+     "scope_id": "scope_1431",
+     "ad_id": "ad_154",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 13.40% fails <= 8%"
+     ],
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1432",
+     "ad_id": "ad_38",
+     "fundable": true,
+     "reasons": [],
+     "cap": 88.0
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_38",
+    "rationale does not name funded ad_37"
+   ],
+   "action": "one corrective retry"
+  },
+  {
+   "step": 17,
+   "kind": "writer_check",
+   "problems": [
+    "rationale does not name funded ad_38",
+    "rationale does not name funded ad_37"
+   ],
+   "action": "template rationale used"
+  },
+  {
+   "step": 18,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 19,
+   "kind": "guardrail",
+   "rule": "request asks for a test but the writer proposed none; added the standard design"
+  },
+  {
+   "step": 20,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "ad-limit_585",
+  "ad-limit_586",
+  "ad-limit_587",
+  "campaign_08",
+  "delivery_2438",
+  "delivery_2439",
+  "delivery_2440",
+  "outcome-report_5112",
+  "outcome-report_5114",
+  "outcome-report_5116",
+  "scope_1431",
+  "scope_1432",
+  "secondary-report_2449",
+  "secondary-report_2450",
+  "secondary-report_2451"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

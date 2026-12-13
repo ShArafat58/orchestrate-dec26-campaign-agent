@@ -1,0 +1,253 @@
+{
+ "case_id": "case_122",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": 27.0,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": false,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_122",
+   "as_of": "2026-07-22",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_22\", \"brief\": \"# CHAGEE · Sell the new tiramisu teas\\n\\n- **Campaign ID** `campaign_22`\\n\\n## What the campaign is about\\n\\nSell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled featured-drink order.\\n- **Qualifying outcome** One fulfilled paid order for either featured drink, deduplicated by order ID.\\n\\n## Budget\\n\\n- **Total budget** USD 480.\\n- **Testing allowance** Up "
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_325\", \"region\": \"Los Angeles\", \"audience\": \"adults in participating shops’ pickup areas\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 86.0, \"ad_id\": \"ad_102\", \"deliveries\": [\"delivery_807\"], \"spend_usd\": 106.0, \"qualifying_outcomes\": 21, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 5.05, \"secondary\": \"2/48\", \"secondary_rate_pct\": 4.17, \"secondary_settles_on\": null, \"funnel\": {\"featured_drink_order_placed\": 48}, \"outcome_reports\": [\"outcome-report_1613\"], \"secondary_r"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I will inspect the creative for ad_101 and ad_102 to verify if they feature a larger product crop.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_101",
+      "question": "Does the creative feature a larger product crop of the oolong tiramisu drink?"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_102",
+      "question": "Does the creative feature a larger product crop of the oolong tiramisu drink?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101",
+    "question": "Does the creative feature a larger product crop of the oolong tiramisu drink?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_101\", \"question\": \"Does the creative feature a larger product crop of the oolong tiramisu drink?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"tiramisu-teas-1-1714832280077078-02.jpg\"], \"copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102",
+    "question": "Does the creative feature a larger product crop of the oolong tiramisu drink?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_102\", \"question\": \"Does the creative feature a larger product crop of the oolong tiramisu drink?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"tiramisu-teas-1-1714832280077078-01.jpg\"], \"copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": 27.0,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": false,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 10,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_325"
+     },
+     "allocation_usd": 68
+    },
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_326"
+     },
+     "allocation_usd": 71
+    }
+   ],
+   "unallocated": 37,
+   "verdicts": [
+    {
+     "scope_id": "scope_325",
+     "ad_id": "ad_102",
+     "fundable": true,
+     "reasons": [],
+     "cap": 68.0
+    },
+    {
+     "scope_id": "scope_325",
+     "ad_id": "ad_101",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 10.71% fails <= 8%"
+     ],
+     "cap": 86.0
+    },
+    {
+     "scope_id": "scope_326",
+     "ad_id": "ad_101",
+     "fundable": true,
+     "reasons": [],
+     "cap": 71.0
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 12,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 13
+  }
+ ],
+ "viewed_sources": [
+  "ad_101",
+  "ad_102",
+  "campaign_22",
+  "delivery_807",
+  "delivery_808",
+  "delivery_809",
+  "outcome-report_1613",
+  "outcome-report_1615",
+  "outcome-report_1617",
+  "scope_325",
+  "scope_326",
+  "secondary-report_876",
+  "secondary-report_877",
+  "secondary-report_878"
+ ],
+ "creative_checks": {
+  "ad_101": {
+   "ad_id": "ad_101",
+   "question": "Does the creative feature a larger product crop of the oolong tiramisu drink?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "tiramisu-teas-1-1714832280077078-02.jpg"
+   ],
+   "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+   "cta": null
+  },
+  "ad_102": {
+   "ad_id": "ad_102",
+   "question": "Does the creative feature a larger product crop of the oolong tiramisu drink?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "tiramisu-teas-1-1714832280077078-01.jpg"
+   ],
+   "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+   "cta": null
+  }
+ },
+ "contract_check": []
+}

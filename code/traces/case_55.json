@@ -1,0 +1,216 @@
+{
+ "case_id": "case_55",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": "ad_46",
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_55",
+   "as_of": "2026-08-19",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_10\", \"brief\": \"# NVIDIA · Get infrastructure teams to download the AI factory guide\\n\\n- **Campaign ID** `campaign_10`\\n\\n## What the campaign is about\\n\\nGet infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per unique confirmed AI factory guide download.\\n- **Qualifying outcome** Count the first confirmed delivery of the assigned guide after an eligible attributed click.\\n\\n## Budget\\n\\n- *"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_338\", \"region\": \"Northeast\", \"audience\": \"Infrastructure teams pricing their first DGX deployment\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": true, \"scope_cap_usd\": 120.0, \"ad_id\": \"ad_46\", \"deliveries\": [\"delivery_828\"], \"spend_usd\": 266.9, \"qualifying_outcomes\": 0, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": null, \"secondary\": \"40/725\", \"secondary_rate_pct\": 5.52, \"secondary_settles_on\": null, \"funnel\": {\"guide_form_submitted\": 725}, \"outcome_reports\": [\"outcome-report_1661\"], \"seco"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "Inspect the creative for ad_46 to verify the requested AI factory guide placement since the account note recommends a follow-up test only if its current cohort has a settled count of zero.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_46",
+      "question": "Does the creative show the NVIDIA DGX guide or mention AI factory planning clearly?"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46",
+    "question": "Does the creative show the NVIDIA DGX guide or mention AI factory planning clearly?"
+   },
+   "result_summary": "{\"ad_id\": \"ad_46\", \"question\": \"Does the creative show the NVIDIA DGX guide or mention AI factory planning clearly?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": null, \"media\": [\"ai-factory-build-1713723466935127.jpg\"], \"copy\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\", \"cta\": \"Learn more\"}"
+  },
+  {
+   "step": 6,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": "ad_46",
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_338"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "verdicts": [
+    {
+     "scope_id": "scope_338",
+     "ad_id": "ad_46",
+     "fundable": false,
+     "reasons": [
+      "settled qualifying count is zero"
+     ],
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_338",
+     "ad_id": "ad_47",
+     "fundable": true,
+     "reasons": [],
+     "cap": 60.0
+    },
+    {
+     "scope_id": "scope_339",
+     "ad_id": "ad_46",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 1,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "ad_46",
+  "campaign_10",
+  "delivery_828",
+  "delivery_829",
+  "delivery_830",
+  "outcome-report_1659",
+  "outcome-report_1661",
+  "outcome-report_1663",
+  "scope_338",
+  "scope_339",
+  "secondary-report_897",
+  "secondary-report_898",
+  "secondary-report_899"
+ ],
+ "creative_checks": {
+  "ad_46": {
+   "ad_id": "ad_46",
+   "question": "Does the creative show the NVIDIA DGX guide or mention AI factory planning clearly?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": null,
+   "media": [
+    "ai-factory-build-1713723466935127.jpg"
+   ],
+   "copy": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+   "cta": "Learn more"
+  }
+ },
+ "contract_check": []
+}

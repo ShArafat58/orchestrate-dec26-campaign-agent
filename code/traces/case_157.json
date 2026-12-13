@@ -1,0 +1,266 @@
+{
+ "case_id": "case_157",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": "first app order browsing wording and visual",
+  "allowed_ads": [
+   "ad_97",
+   "ad_98"
+  ],
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": false,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_157",
+   "as_of": "2026-10-16",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_21\", \"brief\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campaign is about\\n\\nTurn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per fulfilled first app order.\\n- **Qualifying outcome** One paid, fulfilled first order after an attributed new installation.\\n\\n## Budget\\n\\n- **Total budget** USD 740.\\n- **Testing allo"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1141\", \"region\": \"Colorado\", \"audience\": \"First-time PUMA app shoppers comparing items in the drop\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": true, \"scope_cap_usd\": 130.0, \"ad_id\": \"ad_97\", \"deliveries\": [\"delivery_2044\"], \"spend_usd\": 513.18, \"qualifying_outcomes\": 114, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.5, \"secondary\": \"24/324\", \"secondary_rate_pct\": 7.41, \"secondary_settles_on\": null, \"funnel\": {\"attributed_new_app_install\": 324}, \"outcome_reports\": [\"outcome-report_42"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "We need to inspect the creative of the candidate ads in the eligible scope to see which one satisfies the required first app order browsing wording and visual.",
+   "actions": [
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_97",
+      "question": "Does the shipped creative use first app order browsing wording and visual?",
+      "delivery_id": "delivery_2044"
+     }
+    },
+    {
+     "tool": "inspect_creative",
+     "args": {
+      "ad_id": "ad_98",
+      "question": "Does the shipped creative use first app order browsing wording and visual?",
+      "delivery_id": "delivery_2045"
+     }
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97",
+    "question": "Does the shipped creative use first app order browsing wording and visual?",
+    "delivery_id": "delivery_2044"
+   },
+   "result_summary": "{\"ad_id\": \"ad_97\", \"question\": \"Does the shipped creative use first app order browsing wording and visual?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2044\", \"media\": [\"app-early-access-1829335934289583.jpg\"], \"copy\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\", \"cta\": \"Install Now\"}"
+  },
+  {
+   "step": 6,
+   "kind": "tool",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98",
+    "question": "Does the shipped creative use first app order browsing wording and visual?",
+    "delivery_id": "delivery_2045"
+   },
+   "result_summary": "{\"ad_id\": \"ad_98\", \"question\": \"Does the shipped creative use first app order browsing wording and visual?\", \"satisfies\": null, \"evidence\": \"vision unavailable (no frames available); judged from copy and file names only\", \"method\": \"text_only\", \"played_window\": null, \"delivery_id\": \"delivery_2045\", \"media\": [\"app-exclusive-drops-1080446293931056.jpg\"], \"copy\": \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\", \"cta\": \"Install Now\"}"
+  },
+  {
+   "step": 7,
+   "kind": "model_error",
+   "where": "agent_step",
+   "error": "agent_step: not in cache (cache-only run)"
+  },
+  {
+   "step": 8,
+   "kind": "finish",
+   "path": "model_failed",
+   "finish": null
+  },
+  {
+   "step": 9,
+   "kind": "guardrail",
+   "rule": "vision gave no verdict; used copy and file-name match",
+   "allowed": [
+    "ad_97",
+    "ad_98"
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": "first app order browsing wording and visual",
+    "allowed_ads": [
+     "ad_97",
+     "ad_98"
+    ],
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": false,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": []
+   }
+  },
+  {
+   "step": 11,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1141"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1141",
+     "ad_id": "ad_97",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1141",
+     "ad_id": "ad_98",
+     "fundable": true,
+     "reasons": [],
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1142",
+     "ad_id": "ad_99",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking",
+      "creative does not satisfy the placement requirement"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "kind": "writer",
+   "path": "template",
+   "error": "writer: not in cache (cache-only run)"
+  },
+  {
+   "step": 13,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "ad_97",
+  "ad_98",
+  "campaign_21",
+  "delivery_2044",
+  "delivery_2045",
+  "delivery_2046",
+  "outcome-report_4295",
+  "outcome-report_4297",
+  "outcome-report_4299",
+  "scope_1141",
+  "scope_1142",
+  "secondary-report_2101",
+  "secondary-report_2102",
+  "secondary-report_2103"
+ ],
+ "creative_checks": {
+  "ad_97": {
+   "ad_id": "ad_97",
+   "question": "Does the shipped creative use first app order browsing wording and visual?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2044",
+   "media": [
+    "app-early-access-1829335934289583.jpg"
+   ],
+   "copy": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+   "cta": "Install Now"
+  },
+  "ad_98": {
+   "ad_id": "ad_98",
+   "question": "Does the shipped creative use first app order browsing wording and visual?",
+   "satisfies": null,
+   "evidence": "vision unavailable (no frames available); judged from copy and file names only",
+   "method": "text_only",
+   "played_window": null,
+   "delivery_id": "delivery_2045",
+   "media": [
+    "app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "copy": "Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.",
+   "cta": "Install Now"
+  }
+ },
+ "contract_check": []
+}

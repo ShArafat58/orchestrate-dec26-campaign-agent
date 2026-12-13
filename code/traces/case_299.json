@@ -1,0 +1,243 @@
+{
+ "case_id": "case_299",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ads": [
+     "ad_135",
+     "ad_136"
+    ],
+    "cap_usd": 125.0,
+    "effective_on": "2026-10-10",
+    "source": "model"
+   }
+  ],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [
+   "single_block model=True text=False"
+  ],
+  "llm_notes": [
+   "Both ad_135 (12.0%) and ad_136 (10.0%) satisfy the secondary metric constraint of <= 12% failure rate.",
+   "ad_135 is the more cost-effective choice at $4.47 per outcome compared to $5.78 for ad_136.",
+   "Only scope_478 is eligible for booking."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_299",
+   "as_of": "2026-10-10",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_29\", \"brief\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified agent-change review.\\n- **Qualifying outcome** Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\\n\\n## Budget\\n\\n- **Total budget** USD 660"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_478\", \"region\": \"Northeast\", \"audience\": \"Developers reviewing how to run the starter repo tests\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Linux\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": true, \"scope_cap_usd\": 125.0, \"ad_id\": \"ad_135\", \"deliveries\": [\"delivery_1042\"], \"spend_usd\": 688.24, \"qualifying_outcomes\": 154, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 4.47, \"secondary\": \"54/450\", \"secondary_rate_pct\": 12.0, \"secondary_settles_on\": null, \"funnel\": {\"starter_review_opened\": 455}, \"outcome_reports\": [\"outcome-report_2155\""
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I have identified the eligible ad scope and performance metrics for the two ads in scope_478, and I can now determine which ad meets the secondary metric constraint of <= 12% failure rate while offering the best cost per outcome.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 5,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": true,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_135",
+     "ad_136"
+    ],
+    "value_per_outcome": {
+     "ad_135": 4.47,
+     "ad_136": 5.78
+    },
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_135",
+       "ad_136"
+      ],
+      "cap_usd": 125.0
+     }
+    ],
+    "exclude_scopes": [
+     "scope_479"
+    ],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "Both ad_135 (12.0%) and ad_136 (10.0%) satisfy the secondary metric constraint of <= 12% failure rate.",
+     "ad_135 is the more cost-effective choice at $4.47 per outcome compared to $5.78 for ad_136.",
+     "Only scope_478 is eligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_135",
+       "ad_136"
+      ],
+      "cap_usd": 125.0,
+      "effective_on": "2026-10-10",
+      "source": "model"
+     }
+    ],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [
+     "single_block model=True text=False"
+    ],
+    "llm_notes": [
+     "Both ad_135 (12.0%) and ad_136 (10.0%) satisfy the secondary metric constraint of <= 12% failure rate.",
+     "ad_135 is the more cost-effective choice at $4.47 per outcome compared to $5.78 for ad_136.",
+     "Only scope_478 is eligible for booking."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_478"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_478",
+     "ad_id": "ad_135",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_478",
+     "ad_id": "ad_136",
+     "fundable": true,
+     "reasons": [],
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_479",
+     "ad_id": "ad_135",
+     "fundable": false,
+     "reasons": [
+      "scope is not eligible for booking"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 9,
+   "kind": "output",
+   "creatives": 0,
+   "comparisons": 0,
+   "refs": 10
+  }
+ ],
+ "viewed_sources": [
+  "campaign_29",
+  "delivery_1042",
+  "delivery_1043",
+  "delivery_1044",
+  "outcome-report_2155",
+  "outcome-report_2157",
+  "outcome-report_2159",
+  "scope_478",
+  "scope_479",
+  "secondary-report_1111",
+  "secondary-report_1112",
+  "secondary-report_1113"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}

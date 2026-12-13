@@ -1,0 +1,235 @@
+{
+ "case_id": "case_205",
+ "constraints": {
+  "min_outcomes": null,
+  "shared_caps": [],
+  "value_per_outcome": {},
+  "default_value_per_outcome": null,
+  "incentive_per_outcome": 0.0,
+  "single_block": false,
+  "block_prices": {},
+  "projection_rounding": false,
+  "required_creative": null,
+  "allowed_ads": null,
+  "test_only_if_zero_ad": null,
+  "reference_delivery": null,
+  "test": {
+   "min_media_per_arm_usd": null,
+   "setup_fee_usd": null,
+   "review_by": null,
+   "result_date": null,
+   "sample_per_arm": null
+  },
+  "wants_comparison": true,
+  "wants_creative": true,
+  "wants_peer_idea": false,
+  "settled_secondary_only": false,
+  "limit_requirements": {},
+  "fixed_options": [],
+  "option_conflicts": [],
+  "disagreements": [],
+  "llm_notes": [
+   "ad_164 is excluded due to a secondary metric rate of 9.57%, which exceeds the 5% limit.",
+   "ad_63 and ad_64 are the only eligible ads.",
+   "The test is awaiting approval and does not affect today's spend."
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "start",
+   "case_id": "case_205",
+   "as_of": "2026-09-15",
+   "provider": null,
+   "model": null,
+   "model_available": true
+  },
+  {
+   "step": 2,
+   "kind": "tool",
+   "tool": "get_brief",
+   "args": {},
+   "result_summary": "{\"campaign_id\": \"campaign_14\", \"brief\": \"# DraftKings · Get football fans through their first app session\\n\\n- **Campaign ID** `campaign_14`\\n\\n## What the campaign is about\\n\\nGet eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per eligible first app open.\\n- **Qualifying outcome** One attributed first app open after an eligible new install.\\n\\n## Budget\\n\\n- **Total budget** USD 600.\\n- **Testing allowance** Up to U"
+  },
+  {
+   "step": 3,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1392\", \"region\": \"designated area A\", \"audience\": \"Eligible adults viewing the lineup guide for a first contest\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 140.0, \"ad_id\": \"ad_63\", \"deliveries\": [\"delivery_2390\"], \"spend_usd\": 860.97, \"qualifying_outcomes\": 275, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.13, \"secondary\": \"18/642\", \"secondary_rate_pct\": 2.8, \"secondary_settles_on\": null, \"funnel\": {\"eligible_app_install\": 642}, \"outcome_reports\": [\"outcome-repor"
+  },
+  {
+   "step": 4,
+   "kind": "model_turn",
+   "thought": "I need to determine the current performance and limits for the eligible ads to allocate the $140 budget, noting that the proposed test is not yet approved and thus should not affect today's spend.",
+   "actions": [
+    {
+     "tool": "query_performance",
+     "args": {}
+    }
+   ],
+   "finished": false
+  },
+  {
+   "step": 5,
+   "kind": "tool",
+   "tool": "query_performance",
+   "args": {},
+   "result_summary": "{\"cells\": [{\"scope_id\": \"scope_1392\", \"region\": \"designated area A\", \"audience\": \"Eligible adults viewing the lineup guide for a first contest\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": true, \"scope_cap_usd\": 140.0, \"ad_id\": \"ad_63\", \"deliveries\": [\"delivery_2390\"], \"spend_usd\": 860.97, \"qualifying_outcomes\": 275, \"outcome_status\": \"confirmed\", \"cost_per_outcome\": 3.13, \"secondary\": \"18/642\", \"secondary_rate_pct\": 2.8, \"secondary_settles_on\": null, \"funnel\": {\"eligible_app_install\": 642}, \"outcome_reports\": [\"outcome-repor"
+  },
+  {
+   "step": 6,
+   "kind": "model_turn",
+   "thought": "I have evaluated the performance data and the current spend limits for the eligible ads, noting that ad_164 exceeds the secondary metric limit of 5% and ad_63 and ad_64 are within limits.",
+   "actions": null,
+   "finished": true
+  },
+  {
+   "step": 7,
+   "kind": "finish",
+   "path": "model",
+   "finish": {
+    "min_outcomes": null,
+    "single_block": false,
+    "required_creative": null,
+    "allowed_ads": [
+     "ad_63",
+     "ad_64"
+    ],
+    "value_per_outcome": {
+     "ad_63": 3.13,
+     "ad_64": 4.35
+    },
+    "shared_caps": [],
+    "exclude_scopes": [],
+    "fixed_options": [],
+    "option_conflicts": [],
+    "test_spec": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "notes": [
+     "ad_164 is excluded due to a secondary metric rate of 9.57%, which exceeds the 5% limit.",
+     "ad_63 and ad_64 are the only eligible ads.",
+     "The test is awaiting approval and does not affect today's spend."
+    ]
+   }
+  },
+  {
+   "step": 8,
+   "kind": "constraints",
+   "constraints": {
+    "min_outcomes": null,
+    "shared_caps": [],
+    "value_per_outcome": {},
+    "default_value_per_outcome": null,
+    "incentive_per_outcome": 0.0,
+    "single_block": false,
+    "block_prices": {},
+    "projection_rounding": false,
+    "required_creative": null,
+    "allowed_ads": null,
+    "test_only_if_zero_ad": null,
+    "reference_delivery": null,
+    "test": {
+     "min_media_per_arm_usd": null,
+     "setup_fee_usd": null,
+     "review_by": null,
+     "result_date": null,
+     "sample_per_arm": null
+    },
+    "wants_comparison": true,
+    "wants_creative": true,
+    "wants_peer_idea": false,
+    "settled_secondary_only": false,
+    "limit_requirements": {},
+    "fixed_options": [],
+    "option_conflicts": [],
+    "disagreements": [],
+    "llm_notes": [
+     "ad_164 is excluded due to a secondary metric rate of 9.57%, which exceeds the 5% limit.",
+     "ad_63 and ad_64 are the only eligible ads.",
+     "The test is awaiting approval and does not affect today's spend."
+    ]
+   }
+  },
+  {
+   "step": 9,
+   "kind": "plan",
+   "mode": "greedy",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1392"
+     },
+     "allocation_usd": 85
+    },
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1393"
+     },
+     "allocation_usd": 55
+    }
+   ],
+   "unallocated": 0,
+   "verdicts": [
+    {
+     "scope_id": "scope_1392",
+     "ad_id": "ad_63",
+     "fundable": true,
+     "reasons": [],
+     "cap": 85.0
+    },
+    {
+     "scope_id": "scope_1392",
+     "ad_id": "ad_164",
+     "fundable": false,
+     "reasons": [
+      "secondary rate 9.57% fails <= 5%"
+     ],
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_1393",
+     "ad_id": "ad_64",
+     "fundable": true,
+     "reasons": [],
+     "cap": 80.0
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "writer",
+   "path": "model"
+  },
+  {
+   "step": 11,
+   "kind": "output",
+   "creatives": 1,
+   "comparisons": 1,
+   "refs": 14
+  }
+ ],
+ "viewed_sources": [
+  "campaign_14",
+  "delivery_2390",
+  "delivery_2391",
+  "delivery_2392",
+  "outcome-report_5016",
+  "outcome-report_5018",
+  "outcome-report_5020",
+  "scope_1392",
+  "scope_1393",
+  "secondary-report_2401",
+  "secondary-report_2402",
+  "secondary-report_2403"
+ ],
+ "creative_checks": {},
+ "contract_check": []
+}
